@@ -20,7 +20,12 @@ public final class SegurancaTeste {
 	}
 
 	public static RequestPostProcessor comoPerfil(Perfil perfil) {
-		UsuarioAutenticado usuario = new UsuarioAutenticado(UUID.randomUUID(), perfil);
+		return comoUsuario(UUID.randomUUID(), perfil);
+	}
+
+	/** Para operações que gravam o usuário do token (ex.: inspetor da inspeção, com FK para usuario). */
+	public static RequestPostProcessor comoUsuario(UUID idUsuario, Perfil perfil) {
+		UsuarioAutenticado usuario = new UsuarioAutenticado(idUsuario, perfil);
 		return SecurityMockMvcRequestPostProcessors.authentication(UsernamePasswordAuthenticationToken.authenticated(
 				usuario, null, List.of(new SimpleGrantedAuthority("ROLE_" + perfil.name()))));
 	}

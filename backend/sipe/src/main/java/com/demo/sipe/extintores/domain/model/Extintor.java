@@ -79,6 +79,31 @@ public final class Extintor {
     }
 
     /**
+     * Extintor após uma inspeção registrada (SIPE-21). Cada data só avança: inspeções sincronizadas fora de ordem
+     * (offline) não fazem uma referência voltar no tempo. A situação é recalculada pelos vencimentos; "pendente de
+     * recarga" (vinda de ocorrência) só é resolvida quando a inspeção informa a recarga realizada.
+     */
+    public Extintor inspecionado(EfeitosInspecao efeitos, ParametrosVencimento parametros, LocalDate hoje) {
+        LocalDate inspecao = maisRecente(dataUltimaInspecao, efeitos.dataInspecao());
+        LocalDate recarga = maisRecente(dataUltimaRecarga, efeitos.recargaRealizadaEm());
+        LocalDate teste = maisRecente(dataUltimoTesteHidrostatico, efeitos.testeHidrostaticoRealizadoEm());
+        Vencimentos vencimentos = CalculadoraVencimentos.calcular(
+                new ReferenciasVencimento(tipoAgente, dataFabricacao, recarga, teste, inspecao), parametros);
+        boolean continuaPendente = situacao == SituacaoExtintor.PENDENTE_RECARGA
+                && efeitos.recargaRealizadaEm() == null;
+        SituacaoExtintor novaSituacao = continuaPendente ? situacao : situacaoPorVencimentos(vencimentos, hoje);
+        return new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, recarga, teste, inspecao,
+                localizacao, posicaoX, posicaoY, novaSituacao, ativo, criadoEm);
+    }
+
+    private static LocalDate maisRecente(LocalDate atual, LocalDate informada) {
+        if (informada == null) {
+            return atual;
+        }
+        return atual == null || informada.isAfter(atual) ? informada : atual;
+    }
+
+    /**
      * Posição na planta, relativa à imagem (0 a 1 em cada eixo; 0,0 é o canto superior esquerdo). Substitui a anterior.
      */
     public Extintor posicionado(BigDecimal x, BigDecimal y) {
