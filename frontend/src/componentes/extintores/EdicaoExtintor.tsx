@@ -7,14 +7,17 @@ import type { Extintor } from "@/lib/cliente/modelos";
 
 import { TituloPagina } from "../TituloPagina";
 import estilos from "./CadastroExtintor.module.css";
+import { DesativarExtintor } from "./DesativarExtintor";
 import { dadosDe, FormularioExtintor } from "./FormularioExtintor";
 import { ResumoExtintor } from "./ResumoExtintor";
+import { SeloDesativado } from "./SeloDesativado";
 
 /**
  * Edição do extintor (SIPE-13). O UUID não muda: o QR impresso continua válido.
  */
 export function EdicaoExtintor({ extintor }: { extintor: Extintor }) {
   const [salvo, setSalvo] = useState<Extintor | null>(null);
+  const [ativo, setAtivo] = useState(extintor.ativo);
 
   return (
     <>
@@ -37,6 +40,23 @@ export function EdicaoExtintor({ extintor }: { extintor: Extintor }) {
           setSalvo(await enviarJson<Extintor>(`extintores/${extintor.id_extintor}`, "PUT", corpo))
         }
       />
+      <section className="cartao" style={{ marginTop: 20, maxWidth: 640, display: "grid", gap: 10 }} aria-labelledby="titulo-desativar">
+        <h2 id="titulo-desativar" style={{ fontSize: "1.05rem" }}>
+          Extintor fora de uso
+        </h2>
+        {ativo ? (
+          <>
+            <p style={{ margin: 0, color: "var(--texto-suave)" }}>
+              Desative quando o extintor for retirado do campus. O histórico é mantido.
+            </p>
+            <DesativarExtintor extintor={extintor} aoDesativar={(e) => setAtivo(e.ativo)} />
+          </>
+        ) : (
+          <p role="status" style={{ margin: 0 }}>
+            <SeloDesativado /> Este extintor está desativado.
+          </p>
+        )}
+      </section>
     </>
   );
 }

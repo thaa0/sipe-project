@@ -70,6 +70,15 @@ public final class Extintor {
                 dados.localizacao(), posicaoX, posicaoY, novaSituacao, ativo, criadoEm);
     }
 
+    /**
+     * Extintor fora de uso. Nada é apagado: o histórico de inspeções e ocorrências continua. Não há reativação no MVP.
+     */
+    public Extintor desativado() {
+        return ativo ? new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,
+                dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao, posicaoX, posicaoY, situacao, false,
+                criadoEm) : this;
+    }
+
     private static SituacaoExtintor situacaoPorVencimentos(Vencimentos vencimentos, LocalDate hoje) {
         return vencimentos.algumVencidoEm(hoje) ? SituacaoExtintor.VENCIDO : SituacaoExtintor.EM_DIA;
     }

@@ -25,6 +25,7 @@ import com.demo.sipe.compartilhado.domain.acesso.Permissao;
 import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
 import com.demo.sipe.extintores.application.port.in.CadastrarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
+import com.demo.sipe.extintores.application.port.in.DesativarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.EditarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
 import com.demo.sipe.extintores.domain.exception.ExtintorNaoEncontradoException;
@@ -41,13 +42,16 @@ class ExtintoresController {
     private final ImportarExtintoresUseCase importarExtintores;
     private final EditarExtintorUseCase editarExtintor;
     private final ConsultarExtintorUseCase consultarExtintor;
+    private final DesativarExtintorUseCase desativarExtintor;
 
     ExtintoresController(CadastrarExtintorUseCase cadastrarExtintor, ImportarExtintoresUseCase importarExtintores,
-            EditarExtintorUseCase editarExtintor, ConsultarExtintorUseCase consultarExtintor) {
+            EditarExtintorUseCase editarExtintor, ConsultarExtintorUseCase consultarExtintor,
+            DesativarExtintorUseCase desativarExtintor) {
         this.cadastrarExtintor = cadastrarExtintor;
         this.importarExtintores = importarExtintores;
         this.editarExtintor = editarExtintor;
         this.consultarExtintor = consultarExtintor;
+        this.desativarExtintor = desativarExtintor;
     }
 
     @GetMapping("/{idExtintor}")
@@ -65,6 +69,12 @@ class ExtintoresController {
     @PutMapping("/{idExtintor}")
     ExtintorResposta editar(@PathVariable UUID idExtintor, @RequestBody DadosExtintorRequisicao requisicao) {
         return ExtintorResposta.de(editarExtintor.editar(idExtintor, requisicao.paraDados()));
+    }
+
+    /** Idempotente: desativar de novo devolve 200 com o mesmo extintor. */
+    @PostMapping("/{idExtintor}/desativar")
+    ExtintorResposta desativar(@PathVariable UUID idExtintor) {
+        return ExtintorResposta.de(desativarExtintor.desativar(idExtintor));
     }
 
     @PostMapping(path = "/lote", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
