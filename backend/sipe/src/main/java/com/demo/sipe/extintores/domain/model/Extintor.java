@@ -1,17 +1,25 @@
 package com.demo.sipe.extintores.domain.model;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import com.demo.sipe.compartilhado.domain.exception.DetalheErro;
 import com.demo.sipe.configuracao.domain.model.TipoAgente;
+import com.demo.sipe.extintores.domain.exception.PosicaoInvalidaException;
 
 /**
  * Extintor do campus. O {@code id} (UUID) é o conteúdo do QR; o {@code codExtintor} segue a convenção do campus.
  */
 public final class Extintor {
+
+    /** Casas decimais da posição relativa (numeric(9,6) no banco). */
+    public static final int ESCALA_POSICAO = 6;
 
     private final UUID id;
     private final String codExtintor;
@@ -68,6 +76,32 @@ public final class Extintor {
         return new Extintor(id, dados.codExtintor(), dados.tipoAgente(), dados.capacidade(), dados.dataFabricacao(),
                 dados.dataUltimaRecarga(), dados.dataUltimoTesteHidrostatico(), dados.dataUltimaInspecao(),
                 dados.localizacao(), posicaoX, posicaoY, novaSituacao, ativo, criadoEm);
+    }
+
+    /**
+     * Posição na planta, relativa à imagem (0 a 1 em cada eixo; 0,0 é o canto superior esquerdo). Substitui a anterior.
+     */
+    public Extintor posicionado(BigDecimal x, BigDecimal y) {
+        List<DetalheErro> problemas = new ArrayList<>();
+        validarCoordenada(x, "posicao_x", problemas);
+        validarCoordenada(y, "posicao_y", problemas);
+        if (!problemas.isEmpty()) {
+            throw new PosicaoInvalidaException(problemas);
+        }
+        return new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,
+                dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao,
+                x.setScale(ESCALA_POSICAO, RoundingMode.HALF_UP), y.setScale(ESCALA_POSICAO, RoundingMode.HALF_UP),
+                situacao, ativo, criadoEm);
+    }
+
+    private static void validarCoordenada(BigDecimal valor, String campo, List<DetalheErro> problemas) {
+        if (valor == null || valor.signum() < 0 || valor.compareTo(BigDecimal.ONE) > 0) {
+            problemas.add(new DetalheErro(campo, "Informe um número entre 0 e 1."));
+        }
+    }
+
+    public boolean posicionado() {
+        return posicaoX != null && posicaoY != null;
     }
 
     /**

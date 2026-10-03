@@ -1,6 +1,7 @@
 package com.demo.sipe.extintores.adapter.in.web;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
@@ -22,20 +23,25 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.demo.sipe.compartilhado.adapter.in.web.CamposJson;
 import com.demo.sipe.compartilhado.domain.acesso.Permissao;
 import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
+import com.demo.sipe.compartilhado.domain.paginacao.Paginacao;
+import com.demo.sipe.configuracao.domain.model.TipoAgente;
 import com.demo.sipe.extintores.application.port.in.CadastrarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.DesativarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.EditarExtintorUseCase;
-import com.demo.sipe.compartilhado.domain.paginacao.Paginacao;
-import com.demo.sipe.configuracao.domain.model.TipoAgente;
 import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.in.ListarExtintoresUseCase;
+import com.demo.sipe.extintores.application.port.in.PosicionarExtintorUseCase;
 import com.demo.sipe.extintores.domain.exception.ExtintorNaoEncontradoException;
 import com.demo.sipe.extintores.domain.exception.FiltroInvalidoException;
+import com.demo.sipe.extintores.domain.exception.PosicaoInvalidaException;
 import com.demo.sipe.extintores.domain.model.FiltroExtintores;
 import com.demo.sipe.extintores.domain.model.SituacaoExtintor;
+
+import tools.jackson.databind.JsonNode;
 
 @RestController
 @RequestMapping("/api/v1/extintores")
@@ -51,16 +57,19 @@ class ExtintoresController {
     private final ConsultarExtintorUseCase consultarExtintor;
     private final DesativarExtintorUseCase desativarExtintor;
     private final ListarExtintoresUseCase listarExtintores;
+    private final PosicionarExtintorUseCase posicionarExtintor;
 
     ExtintoresController(CadastrarExtintorUseCase cadastrarExtintor, ImportarExtintoresUseCase importarExtintores,
             EditarExtintorUseCase editarExtintor, ConsultarExtintorUseCase consultarExtintor,
-            DesativarExtintorUseCase desativarExtintor, ListarExtintoresUseCase listarExtintores) {
+            DesativarExtintorUseCase desativarExtintor, ListarExtintoresUseCase listarExtintores,
+            PosicionarExtintorUseCase posicionarExtintor) {
         this.cadastrarExtintor = cadastrarExtintor;
         this.importarExtintores = importarExtintores;
         this.editarExtintor = editarExtintor;
         this.consultarExtintor = consultarExtintor;
         this.desativarExtintor = desativarExtintor;
         this.listarExtintores = listarExtintores;
+        this.posicionarExtintor = posicionarExtintor;
     }
 
     /**
@@ -92,6 +101,15 @@ class ExtintoresController {
     @PutMapping("/{idExtintor}")
     ExtintorResposta editar(@PathVariable UUID idExtintor, @RequestBody DadosExtintorRequisicao requisicao) {
         return ExtintorResposta.de(editarExtintor.editar(idExtintor, requisicao.paraDados()));
+    }
+
+    /** Posição relativa na planta (0 a 1). Marcar de novo substitui. */
+    @PutMapping("/{idExtintor}/posicao")
+    @RequerPermissao(Permissao.POSICIONAR_EXTINTOR_PLANTA)
+    ExtintorResposta posicionar(@PathVariable UUID idExtintor, @RequestBody JsonNode corpo) {
+        BigDecimal x = CamposJson.decimalObrigatorio(corpo, "posicao_x", PosicaoInvalidaException::doCampo);
+        BigDecimal y = CamposJson.decimalObrigatorio(corpo, "posicao_y", PosicaoInvalidaException::doCampo);
+        return ExtintorResposta.de(posicionarExtintor.posicionar(idExtintor, x, y));
     }
 
     /** Idempotente: desativar de novo devolve 200 com o mesmo extintor. */

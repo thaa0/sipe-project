@@ -1,5 +1,6 @@
 package com.demo.sipe.compartilhado.adapter.in.web;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -34,5 +35,14 @@ public final class CamposJson {
     public static int inteiroObrigatorio(JsonNode corpo, String campo,
             Function<String, ? extends RuntimeException> erro) {
         return inteiroOpcional(corpo, campo, erro).orElseThrow(() -> erro.apply(campo));
+    }
+
+    /** Número (inteiro ou decimal) obrigatório; texto, null ou ausente → exceção do campo. */
+    public static BigDecimal decimalObrigatorio(JsonNode corpo, String campo,
+            Function<String, ? extends RuntimeException> erro) {
+        if (corpo == null || !corpo.isObject() || !corpo.has(campo) || !corpo.get(campo).isNumber()) {
+            throw erro.apply(campo);
+        }
+        return corpo.get(campo).decimalValue();
     }
 }

@@ -56,3 +56,152 @@
 .quadro {
   padding: 8px;
 }
+
+/* Posicionar (SIPE-17) */
+.abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.abas button {
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--texto-suave);
+  background: none;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  cursor: pointer;
+}
+
+.abas button[aria-selected="true"] {
+  background: var(--superficie);
+  color: var(--primaria);
+  box-shadow: var(--sombra);
+}
+
+.posicionar {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .posicionar {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+}
+
+.escolha {
+  display: grid;
+  gap: 12px;
+}
+
+.resultados {
+  display: grid;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resultados button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "cod pos" "local local";
+  gap: 2px 8px;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  cursor: pointer;
+}
+
+.resultados button[aria-pressed="true"] {
+  border-color: var(--primaria);
+  background: var(--erro-fundo);
+}
+
+.resultados strong {
+  grid-area: cod;
+}
+
+.resultados span {
+  grid-area: local;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.resultados small {
+  grid-area: pos;
+  justify-self: end;
+  color: var(--texto-suave);
+}
+
+.semResultado {
+  color: var(--texto-suave);
+}
+
+.area {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+}
+
+.areaAtiva {
+  cursor: crosshair;
+}
+
+.marcador {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+
+.marcadorAtual {
+  background: var(--texto-suave);
+  opacity: 0.7;
+}
+
+.marcadorNovo {
+  background: var(--primaria);
+  cursor: grab;
+  animation: pulsar 1.4s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  50% {
+    box-shadow: 0 0 0 8px rgb(205 25 30 / 0.25), 0 2px 6px rgb(0 0 0 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcadorNovo {
+    animation: none;
+  }
+}
+
+.acoesPosicao {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  margin-top: 12px;
+}
