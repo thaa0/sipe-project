@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { destinoDoCodigo, destinoDoQr, ehUuid } from "./inspecao";
+import { agoraComFuso, destinoDoCodigo, destinoDoQr, ehUuid, itensSemResposta } from "./inspecao";
 
 describe("ehUuid", () => {
   it.each([
@@ -26,5 +26,32 @@ describe("destinos do formulário", () => {
   it("código digitado abre pelo código, sem espaços nas pontas", () => {
     expect(destinoDoCodigo("  EXT 01/A ")).toBe("/inspecoes/nova?cod=EXT%2001%2FA");
     expect(destinoDoCodigo("   ")).toBeNull();
+  });
+});
+
+describe("itensSemResposta", () => {
+  it("lista os itens sem status, na ordem do checklist", () => {
+    expect(
+      itensSemResposta(["a", "b", "c"], {
+        a: { status: "conforme", observacao: "" },
+        b: { status: null, observacao: "anotado" },
+      }),
+    ).toEqual(["b", "c"]);
+  });
+});
+
+describe("agoraComFuso", () => {
+  it("usa a hora do aparelho com o fuso local", () => {
+    const data = new Date(2026, 9, 3, 9, 5, 7);
+    vi.spyOn(data, "getTimezoneOffset").mockReturnValue(180);
+
+    expect(agoraComFuso(data)).toBe("2026-10-03T09:05:07-03:00");
+  });
+
+  it("formata fusos positivos e com meia hora", () => {
+    const data = new Date(2026, 0, 1, 23, 0, 0);
+    vi.spyOn(data, "getTimezoneOffset").mockReturnValue(-330);
+
+    expect(agoraComFuso(data)).toBe("2026-01-01T23:00:00+05:30");
   });
 });

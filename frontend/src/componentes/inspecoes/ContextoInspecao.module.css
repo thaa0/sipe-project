@@ -54,25 +54,3 @@
     grid-column: auto;
   }
 }
-
-.subtitulo {
-  margin-bottom: var(--e-3);
-  font-size: var(--t-md);
-  font-weight: 700;
-}
-
-.itens {
-  display: grid;
-  gap: var(--e-2);
-  margin: 0;
-  padding-left: var(--e-6);
-}
-
-.itens li {
-  padding: var(--e-2) 0;
-  border-bottom: 1px solid var(--borda);
-}
-
-.itens li:last-child {
-  border-bottom: 0;
-}

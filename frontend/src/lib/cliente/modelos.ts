@@ -93,3 +93,16 @@ export type ContextoInspecao = {
   localizacao: string;
   checklist: { id_item_checklist: string; descricao: string; ordem: number }[];
 };
+
+export type StatusItem = "conforme" | "nao_conforme" | "nao_aplicavel";
+
+export const NOME_STATUS_ITEM: Record<StatusItem, string> = {
+  conforme: "Conforme",
+  nao_conforme: "Não conforme",
+  nao_aplicavel: "Não aplicável",
+};
+
+export type StatusGeral = "conforme" | "nao_conforme";
+
+/** Resposta do registro de inspeção (SIPE-21). */
+export type InspecaoRegistrada = { id_inspecao: string; status_geral: StatusGeral };

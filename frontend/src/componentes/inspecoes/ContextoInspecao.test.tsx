@@ -1,10 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ContextoInspecao } from "./ContextoInspecao";
 
 describe("ContextoInspecao", () => {
-  it("mostra o extintor e os itens do checklist na ordem recebida", () => {
+  it("mostra o extintor e o formulário com os itens do checklist na ordem recebida", () => {
     render(
       <ContextoInspecao
         contexto={{
@@ -24,7 +24,8 @@ describe("ContextoInspecao", () => {
     expect(screen.getByRole("heading", { level: 1, name: "EXT-001" })).toBeInTheDocument();
     expect(screen.getByText("CO2")).toBeInTheDocument();
     expect(screen.getByText("Bloco A, térreo")).toBeInTheDocument();
-    const itens = within(screen.getByRole("list")).getAllByRole("listitem").map((li) => li.textContent);
-    expect(itens).toEqual(["Lacre intacto", "Manômetro na faixa verde"]);
+    const grupos = screen.getAllByRole("group").map((g) => g.querySelector("legend")?.textContent);
+    expect(grupos).toEqual(["1. Lacre intacto", "2. Manômetro na faixa verde"]);
+    expect(screen.getByRole("button", { name: "Registrar inspeção" })).toBeInTheDocument();
   });
 });
