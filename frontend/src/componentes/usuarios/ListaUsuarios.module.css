@@ -1,0 +1,132 @@
+.vazio {
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* Celular: cada linha é um cartão. */
+.tabela,
+.tabela tbody {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.tabela thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.tabela tr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "nome situacao"
+    "email situacao"
+    "data situacao";
+  column-gap: 12px;
+  align-items: center;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--verde-if);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 14px 16px;
+}
+
+.tabela tr.inativo {
+  border-left-color: var(--borda);
+}
+
+.tabela tr.inativo .nome,
+.tabela tr.inativo .email {
+  color: var(--texto-suave);
+}
+
+.tabela td {
+  padding: 0;
+}
+
+.nome {
+  grid-area: nome;
+  font-weight: 700;
+}
+
+.email {
+  grid-area: email;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.data {
+  grid-area: data;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+.data::before {
+  content: attr(data-rotulo) ": ";
+}
+
+.situacao {
+  grid-area: situacao;
+}
+
+/* Telas maiores: tabela de verdade. */
+@media (min-width: 768px) {
+  .tabela {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+  }
+
+  .tabela thead {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    display: table-header-group;
+  }
+
+  .tabela tbody {
+    display: table-row-group;
+  }
+
+  .tabela tr {
+    display: table-row;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .tabela th {
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texto-suave);
+    background: var(--superficie-2);
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .tabela tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .data::before {
+    content: none;
+  }
+}

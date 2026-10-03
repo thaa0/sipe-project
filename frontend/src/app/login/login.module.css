@@ -1,0 +1,52 @@
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 24px;
+  background: linear-gradient(180deg, var(--marca) 0 260px, var(--fundo) 260px);
+}
+
+.marca {
+  color: var(--marca-texto);
+  text-align: center;
+  padding: 40px 0 28px;
+}
+
+.marca h1 {
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+}
+
+.marca p {
+  margin: 4px 0 0;
+  opacity: 0.9;
+}
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--vermelho-extintor);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+
+.cartao {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  gap: 16px;
+}
+
+.rodape {
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}

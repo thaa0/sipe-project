@@ -1,0 +1,209 @@
+/*
+ * SIPE — tema. Cores dos Institutos Federais (verde e vermelho), com o vermelho remetendo aos extintores.
+ * Mobile first: estilos base para celular; ajustes a partir de 768px.
+ */
+:root {
+  --verde-if: #2f9e41;
+  --verde-escuro: #1f6e2c;
+  --vermelho-extintor: #cd191e;
+  --vermelho-escuro: #a01318;
+
+  --fundo: #f4f6f4;
+  --superficie: #ffffff;
+  --superficie-2: #eef2ee;
+  --texto: #1b1f1c;
+  --texto-suave: #5b655d;
+  --borda: #d7ddd8;
+
+  --primaria: var(--vermelho-extintor);
+  --primaria-hover: var(--vermelho-escuro);
+  --primaria-texto: #ffffff;
+  --marca: var(--verde-escuro);
+  --marca-texto: #ffffff;
+
+  --sucesso: #1f7a32;
+  --sucesso-fundo: #e5f4e8;
+  --erro: #b3141a;
+  --erro-fundo: #fde8e8;
+  --aviso-fundo: #fff6dd;
+
+  --raio: 12px;
+  --raio-pequeno: 8px;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.05);
+  --foco: 0 0 0 3px rgb(205 25 30 / 0.35);
+  --altura-barra-inferior: 64px;
+  --largura-conteudo: 960px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #111512;
+    --superficie: #1a201b;
+    --superficie-2: #232b24;
+    --texto: #e9eee9;
+    --texto-suave: #a5b0a7;
+    --borda: #334036;
+    --marca: #17531f;
+    --primaria: #e0262c;
+    --primaria-hover: #f04a4f;
+    --sucesso: #6ccf7e;
+    --sucesso-fundo: #183520;
+    --erro: #ff8a8e;
+    --erro-fundo: #3a1517;
+    --aviso-fundo: #3a3214;
+    --foco: 0 0 0 3px rgb(240 74 79 / 0.45);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+
+/* Utilitários de formulário e botões, usados em todas as telas. */
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+}
+
+.campo input:focus-visible {
+  border-color: var(--primaria);
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+.campo .dica {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.campo .erro-campo {
+  color: var(--erro);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  font: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.botao-primario {
+  background: var(--primaria);
+  color: var(--primaria-texto);
+}
+
+.botao-primario:hover:not(:disabled) {
+  background: var(--primaria-hover);
+}
+
+.botao-secundario {
+  background: var(--superficie-2);
+  color: var(--texto);
+  border: 1.5px solid var(--borda);
+}
+
+.botao-bloco {
+  width: 100%;
+}
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+}
+
+.aviso {
+  padding: 12px 14px;
+  border-radius: var(--raio-pequeno);
+  font-weight: 500;
+}
+
+.aviso-sucesso {
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+
+.aviso-erro {
+  background: var(--erro-fundo);
+  color: var(--erro);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

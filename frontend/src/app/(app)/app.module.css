@@ -1,0 +1,16 @@
+.casco {
+  min-height: 100vh;
+}
+
+.conteudo {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--altura-barra-inferior) + 24px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .conteudo {
+    padding: 32px 24px 48px;
+  }
+}

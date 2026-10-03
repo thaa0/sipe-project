@@ -1,0 +1,99 @@
+import type { SVGProps } from "react";
+
+type Props = SVGProps<SVGSVGElement>;
+
+const base = {
+  width: 24,
+  height: 24,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+/** Marca do SIPE: um extintor estilizado. */
+export function IconeExtintor(props: Props) {
+  return (
+    <svg {...base} viewBox="0 0 32 32" stroke="none" {...props}>
+      <path d="M13 3h6v3h-6z" fill="currentColor" opacity="0.85" />
+      <path d="M19 4.5h4.5a2.5 2.5 0 0 1 2.5 2.5v2" stroke="currentColor" strokeWidth="2" fill="none" />
+      <rect x="9" y="7" width="14" height="22" rx="6" fill="currentColor" />
+      <rect x="11.5" y="14" width="9" height="6" rx="1.5" fill="#fff" opacity="0.9" />
+    </svg>
+  );
+}
+
+export function IconeInicio(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9.5V20h5v-6h4v6h5V9.5" />
+    </svg>
+  );
+}
+
+export function IconeConfiguracoes(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="10" cy="17" r="2" />
+    </svg>
+  );
+}
+
+export function IconeGestores(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
+      <path d="m15.5 3.5 1 1.5 1.8.3-1.3 1.3.3 1.8-1.8-.9" />
+    </svg>
+  );
+}
+
+export function IconeInspetores(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4V3h6v1" />
+      <path d="m9 13 2 2 4-4" />
+    </svg>
+  );
+}
+
+export function IconeSair(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+      <path d="M10 8l-4 4 4 4M6 12h10" />
+    </svg>
+  );
+}
+
+export function IconeMais(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+export function IconeCadeado(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
+export const ICONES_ROTA = {
+  inicio: IconeInicio,
+  configuracoes: IconeConfiguracoes,
+  gestores: IconeGestores,
+  inspetores: IconeInspetores,
+} as const;

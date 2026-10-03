@@ -37,5 +37,18 @@ services:
       postgres:
         condition: service_healthy
 
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8080
+      # Cookies de sessão com Secure: o navegador aceita em https e em http://localhost.
+      # Use "false" só para testar por IP na rede local sem HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      SESSAO_MAX_AGE_SEGUNDOS: ${SESSAO_MAX_AGE_SEGUNDOS:-604800}
+    ports:
+      - "${FRONTEND_PORT_HOST:-3000}:3000"
+    depends_on:
+      - api
+
 volumes:
   sipe-db:

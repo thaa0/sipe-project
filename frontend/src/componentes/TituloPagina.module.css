@@ -1,0 +1,30 @@
+/* Celular: ação abaixo do título, na largura toda. */
+.titulo {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.textos h1 {
+  font-size: 1.5rem;
+}
+
+.textos p {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+.acao :global(.botao) {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .titulo {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .acao :global(.botao) {
+    width: auto;
+  }
+}

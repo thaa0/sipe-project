@@ -1,0 +1,60 @@
+.pagina {
+  display: grid;
+  gap: 20px;
+}
+
+.saudacao {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.atalhos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .atalhos {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+.atalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  border-left: 4px solid var(--primaria);
+}
+
+.atalho strong {
+  display: block;
+}
+
+.atalho small {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.icone {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--erro-fundo);
+  color: var(--primaria);
+}
+
+.subtitulo {
+  font-size: 1.1rem;
+}
+
+.texto {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+}
