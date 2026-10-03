@@ -2,7 +2,9 @@ package com.demo.sipe.configuracao.config;
 
 import java.time.Clock;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.util.unit.DataSize;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -11,15 +13,20 @@ import com.demo.sipe.configuracao.application.port.in.AtualizarConfiguracaoUseCa
 import com.demo.sipe.configuracao.application.port.in.AtualizarRegraVencimentoUseCase;
 import com.demo.sipe.configuracao.application.port.in.ConsultarRegrasVencimentoUseCase;
 import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCase;
+import com.demo.sipe.configuracao.application.port.in.ConsultarPlantaBaixaUseCase;
+import com.demo.sipe.configuracao.application.port.in.EnviarPlantaBaixaUseCase;
 import com.demo.sipe.configuracao.application.port.in.ExecutarCargaInicialUseCase;
 import com.demo.sipe.configuracao.application.port.out.AdminInicialPort;
 import com.demo.sipe.configuracao.application.port.out.ConfiguracaoRepositoryPort;
 import com.demo.sipe.configuracao.application.port.out.FonteCargaInicialPort;
+import com.demo.sipe.configuracao.application.port.out.PlantaBaixaRepositoryPort;
 import com.demo.sipe.configuracao.application.port.out.RegraVencimentoRepositoryPort;
 import com.demo.sipe.configuracao.application.service.AtualizarConfiguracaoService;
 import com.demo.sipe.configuracao.application.service.AtualizarRegraVencimentoService;
 import com.demo.sipe.configuracao.application.service.CargaInicialService;
 import com.demo.sipe.configuracao.application.service.ConsultarConfiguracaoService;
+import com.demo.sipe.configuracao.application.service.ConsultarPlantaBaixaService;
+import com.demo.sipe.configuracao.application.service.EnviarPlantaBaixaService;
 import com.demo.sipe.configuracao.application.service.ConsultarRegrasVencimentoService;
 
 /**
@@ -55,5 +62,16 @@ public class ConfiguracaoConfig {
     @Bean
     AtualizarRegraVencimentoUseCase atualizarRegraVencimentoUseCase(RegraVencimentoRepositoryPort regras) {
         return new AtualizarRegraVencimentoService(regras);
+    }
+
+    @Bean
+    EnviarPlantaBaixaUseCase enviarPlantaBaixaUseCase(PlantaBaixaRepositoryPort plantas,
+            @Value("${sipe.planta-baixa.tamanho-maximo:5MB}") DataSize tamanhoMaximo, Clock relogio) {
+        return new EnviarPlantaBaixaService(plantas, tamanhoMaximo.toBytes(), relogio);
+    }
+
+    @Bean
+    ConsultarPlantaBaixaUseCase consultarPlantaBaixaUseCase(PlantaBaixaRepositoryPort plantas) {
+        return new ConsultarPlantaBaixaService(plantas);
     }
 }

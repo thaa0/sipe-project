@@ -18,6 +18,7 @@ public enum Permissao {
 
     // Admin e Gestor
     CONSULTAR_REGRAS_VENCIMENTO(Perfil.ADMIN, Perfil.GESTOR),
+    CONSULTAR_PLANTA_BAIXA(Perfil.ADMIN, Perfil.GESTOR),
     GERENCIAR_CHECKLIST(Perfil.ADMIN, Perfil.GESTOR),
 
     // Gestor

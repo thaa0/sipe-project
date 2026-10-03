@@ -7,6 +7,7 @@ import { obterUsuarioLogado } from "@/lib/servidor/usuario-logado";
 import estilos from "./inicio.module.css";
 
 const DESCRICOES: Record<string, string> = {
+  "/planta": "Planta baixa do campus com os extintores",
   "/extintores": "Lista, cadastro, importação e QR code",
   "/configuracoes": "Intervalo de inspeção e antecedência dos alertas",
   "/regras-vencimento": "Recarga e teste hidrostático por tipo",

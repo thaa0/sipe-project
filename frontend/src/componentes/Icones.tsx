@@ -38,6 +38,25 @@ export function IconeExtintorMenu(props: Props) {
   );
 }
 
+export function IconePlanta(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21z" />
+      <path d="M9 3v15.5M15 5.5V21" />
+    </svg>
+  );
+}
+
+export function IconeMaisMenu(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="5" cy="12" r="1.5" />
+      <circle cx="12" cy="12" r="1.5" />
+      <circle cx="19" cy="12" r="1.5" />
+    </svg>
+  );
+}
+
 export function IconeInicio(props: Props) {
   return (
     <svg {...base} {...props}>
@@ -151,6 +170,7 @@ export function IconeCadeado(props: Props) {
 export const ICONES_ROTA = {
   inicio: IconeInicio,
   extintores: IconeExtintorMenu,
+  planta: IconePlanta,
   configuracoes: IconeConfiguracoes,
   prazos: IconePrazos,
   gestores: IconeGestores,

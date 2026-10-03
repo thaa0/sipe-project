@@ -73,3 +73,5 @@ export type PaginaExtintores = {
   total: number;
   total_paginas: number;
 };
+
+export type MetadadosPlanta = { tipo_mime: string; tamanho_bytes: number; atualizado_em: string };

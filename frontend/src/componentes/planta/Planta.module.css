@@ -1,0 +1,58 @@
+.envio {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .envio {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.subtitulo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  margin-bottom: 12px;
+}
+
+.imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio-pequeno);
+  background: #fff;
+}
+
+.legenda {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.vazio {
+  margin: 0;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.formulario {
+  display: grid;
+  gap: 12px;
+}
+
+.arquivo {
+  min-height: 48px;
+  padding: 10px;
+  font: inherit;
+  background: var(--superficie-2);
+  border: 1.5px dashed var(--borda);
+  border-radius: var(--raio-pequeno);
+}
+
+.quadro {
+  padding: 8px;
+}

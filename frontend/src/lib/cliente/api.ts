@@ -56,8 +56,8 @@ export function enviarJson<T>(caminho: string, metodo: "POST" | "PATCH" | "PUT",
 }
 
 /** Envia um arquivo em multipart/form-data. */
-export function enviarArquivo<T>(caminho: string, campo: string, arquivo: File): Promise<T> {
+export function enviarArquivo<T>(caminho: string, campo: string, arquivo: File, metodo: "POST" | "PUT" = "POST"): Promise<T> {
   const dados = new FormData();
   dados.append(campo, arquivo);
-  return chamarApi<T>(caminho, { method: "POST", body: dados });
+  return chamarApi<T>(caminho, { method: metodo, body: dados });
 }

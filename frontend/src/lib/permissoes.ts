@@ -11,18 +11,20 @@ export type Rota = {
   rotulo: string;
   /** Rótulo curto para a barra de navegação, quando o rótulo não couber no celular. */
   rotuloMenu?: string;
-  icone: "inicio" | "extintores" | "configuracoes" | "prazos" | "gestores" | "inspetores" | "checklist";
+  icone: "inicio" | "extintores" | "planta" | "configuracoes" | "prazos" | "gestores" | "inspetores" | "checklist";
   perfis: readonly Perfil[];
 };
 
+/** A ordem define o menu: no celular aparecem os 4 primeiros do perfil e o restante fica em "Mais". */
 export const ROTAS: readonly Rota[] = [
   { caminho: "/", rotulo: "Início", icone: "inicio", perfis: PERFIS },
   { caminho: "/extintores", rotulo: "Extintores", icone: "extintores", perfis: ["gestor"] },
-  { caminho: "/configuracoes", rotulo: "Configurações", rotuloMenu: "Ajustes", icone: "configuracoes", perfis: ["admin"] },
-  { caminho: "/regras-vencimento", rotulo: "Prazos", icone: "prazos", perfis: ["admin", "gestor"] },
+  { caminho: "/planta", rotulo: "Planta", icone: "planta", perfis: ["admin", "gestor"] },
   { caminho: "/gestores", rotulo: "Gestores", icone: "gestores", perfis: ["admin"] },
   { caminho: "/inspetores", rotulo: "Inspetores", icone: "inspetores", perfis: ["gestor"] },
   { caminho: "/checklist", rotulo: "Checklist", icone: "checklist", perfis: ["admin", "gestor"] },
+  { caminho: "/configuracoes", rotulo: "Configurações", rotuloMenu: "Ajustes", icone: "configuracoes", perfis: ["admin"] },
+  { caminho: "/regras-vencimento", rotulo: "Prazos", icone: "prazos", perfis: ["admin", "gestor"] },
 ];
 
 /** Rotas abertas a qualquer pessoa, com ou sem sessão. */

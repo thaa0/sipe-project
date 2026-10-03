@@ -24,6 +24,7 @@ class PermissaoTests {
 			Map.entry(Permissao.ENVIAR_PLANTA_BAIXA, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.GERENCIAR_GESTORES, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.CONSULTAR_REGRAS_VENCIMENTO, EnumSet.of(ADMIN, GESTOR)),
+			Map.entry(Permissao.CONSULTAR_PLANTA_BAIXA, EnumSet.of(ADMIN, GESTOR)),
 			Map.entry(Permissao.GERENCIAR_CHECKLIST, EnumSet.of(ADMIN, GESTOR)),
 			Map.entry(Permissao.GERENCIAR_INSPETORES, EnumSet.of(GESTOR)),
 			Map.entry(Permissao.GERENCIAR_EXTINTORES, EnumSet.of(GESTOR)),

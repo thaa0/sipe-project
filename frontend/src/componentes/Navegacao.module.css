@@ -33,8 +33,58 @@
   text-decoration: none;
 }
 
-.navegacao a[aria-current="page"] {
+.navegacao a[aria-current="page"],
+.mais > button[aria-current="page"] {
   color: var(--primaria);
+}
+
+/* Itens que, no celular, ficam dentro de "Mais". */
+.extra {
+  display: none;
+}
+
+.mais {
+  position: relative;
+}
+
+.mais > button {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: var(--altura-barra-inferior);
+  padding: 10px 4px 8px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menuMais {
+  position: absolute;
+  right: 8px;
+  bottom: calc(100% + 8px);
+  min-width: 200px;
+  display: grid !important;
+  gap: 2px;
+  padding: 6px !important;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+.menuMais a {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px !important;
+  padding: 8px 12px !important;
+  font-size: 0.95rem !important;
+  border-radius: var(--raio-pequeno);
 }
 
 /* Telas maiores: links no cabeçalho. */
@@ -78,5 +128,14 @@
   .navegacao a svg {
     width: 20px;
     height: 20px;
+  }
+
+  /* No desktop todos os itens cabem no cabeçalho: sem "Mais". */
+  .extra {
+    display: list-item;
+  }
+
+  .mais {
+    display: none;
   }
 }

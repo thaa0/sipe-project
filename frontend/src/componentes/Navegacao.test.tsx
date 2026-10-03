@@ -1,34 +1,47 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { Navegacao } from "./Navegacao";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/gestores" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/regras-vencimento" }));
 
+const menu = () => screen.getByRole("navigation", { name: "Menu principal" });
 const itens = () =>
-  within(screen.getByRole("navigation", { name: "Menu principal" }))
+  within(menu())
     .getAllByRole("link")
     .map((link) => link.textContent);
 
 describe("Navegacao", () => {
-  it("Admin vê Início, Ajustes (configurações), Prazos, Gestores e Checklist", () => {
+  it("Admin vê só as rotas do perfil, na ordem", () => {
     render(<Navegacao perfil="admin" />);
-    expect(itens()).toEqual(["Início", "Ajustes", "Prazos", "Gestores", "Checklist"]);
+    expect(itens()).toEqual(["Início", "Planta", "Gestores", "Checklist", "Ajustes", "Prazos"]);
   });
 
-  it("Gestor vê Início, Extintores, Prazos, Inspetores e Checklist", () => {
+  it("Gestor vê só as rotas do perfil, na ordem", () => {
     render(<Navegacao perfil="gestor" />);
-    expect(itens()).toEqual(["Início", "Extintores", "Prazos", "Inspetores", "Checklist"]);
+    expect(itens()).toEqual(["Início", "Extintores", "Planta", "Inspetores", "Checklist", "Prazos"]);
   });
 
-  it("Inspetor vê só Início", () => {
+  it("Inspetor vê só Início e não tem Mais", () => {
     render(<Navegacao perfil="inspetor" />);
     expect(itens()).toEqual(["Início"]);
+    expect(screen.queryByRole("button", { name: "Mais" })).not.toBeInTheDocument();
   });
 
-  it("marca a página atual", () => {
-    render(<Navegacao perfil="admin" />);
-    expect(screen.getByRole("link", { name: "Gestores" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Início" })).not.toHaveAttribute("aria-current");
+  it("com mais de 5 itens, o botão Mais abre as rotas que não cabem na barra do celular", async () => {
+    render(<Navegacao perfil="gestor" />);
+
+    const mais = screen.getByRole("button", { name: "Mais" });
+    expect(mais).toHaveAttribute("aria-expanded", "false");
+    expect(mais).toHaveAttribute("aria-current", "page");
+    await userEvent.click(mais);
+
+    const lista = screen.getByRole("list", { name: "Mais opções" });
+    expect(within(lista).getAllByRole("link").map((l) => l.textContent)).toEqual(["Checklist", "Prazos"]);
+    expect(within(lista).getByRole("link", { name: "Prazos" })).toHaveAttribute("aria-current", "page");
+
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("list", { name: "Mais opções" })).not.toBeInTheDocument();
   });
 });

@@ -17,6 +17,11 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  servlet:
+    multipart:
+      # Acima do limite da planta (sipe.planta-baixa.tamanho-maximo) para o erro sair como 422 da regra.
+      max-file-size: 20MB
+      max-request-size: 20MB
   jackson:
     property-naming-strategy: SNAKE_CASE
     time-zone: America/Bahia
@@ -37,6 +42,8 @@ management:
       show-details: never
 
 sipe:
+  planta-baixa:
+    tamanho-maximo: ${SIPE_PLANTA_TAMANHO_MAXIMO:5MB}
   checklist:
     descricao-tamanho-maximo: ${SIPE_CHECKLIST_DESCRICAO_MAX:200}
   usuarios:
