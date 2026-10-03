@@ -8,5 +8,5 @@ import com.demo.sipe.configuracao.domain.model.TipoAgente;
  * O que o formulário de inspeção mostra do extintor. Só extintores ativos são inspecionáveis.
  */
 public record ExtintorInspecionavel(UUID idExtintor, String codExtintor, TipoAgente tipoAgente, String capacidade,
-        String localizacao) {
+        String localizacao, boolean posicionado) {
 }

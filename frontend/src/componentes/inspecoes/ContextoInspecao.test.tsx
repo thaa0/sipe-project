@@ -13,6 +13,7 @@ describe("ContextoInspecao", () => {
           tipo_agente: "co2",
           capacidade: "6 kg",
           localizacao: "Bloco A, térreo",
+          posicionado: true,
           checklist: [
             { id_item_checklist: "a", descricao: "Lacre intacto", ordem: 1 },
             { id_item_checklist: "b", descricao: "Manômetro na faixa verde", ordem: 2 },
@@ -27,5 +28,24 @@ describe("ContextoInspecao", () => {
     const grupos = screen.getAllByRole("group").map((g) => g.querySelector("legend")?.textContent);
     expect(grupos).toEqual(["1. Lacre intacto", "2. Manômetro na faixa verde"]);
     expect(screen.getByRole("button", { name: "Registrar inspeção" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Marcar na planta" })).not.toBeInTheDocument();
+  });
+
+  it("extintor sem ponto na planta oferece marcar (SIPE-31)", () => {
+    render(
+      <ContextoInspecao
+        contexto={{
+          id_extintor: "3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b",
+          cod_extintor: "EXT-002",
+          tipo_agente: "agua",
+          capacidade: "10 L",
+          localizacao: "Bloco B",
+          posicionado: false,
+          checklist: [{ id_item_checklist: "a", descricao: "Lacre intacto", ordem: 1 }],
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Marcar na planta" })).toBeInTheDocument();
   });
 });

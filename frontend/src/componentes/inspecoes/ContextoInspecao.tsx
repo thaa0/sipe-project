@@ -4,6 +4,7 @@ import { NOME_TIPO_AGENTE, type ContextoInspecao as Contexto } from "@/lib/clien
 
 import estilos from "./ContextoInspecao.module.css";
 import { FormularioInspecao } from "./FormularioInspecao";
+import { MarcarPontoNaPlanta } from "./MarcarPontoNaPlanta";
 
 /** Tela da inspeção: qual extintor está sendo inspecionado e o formulário do checklist (SIPE-21). */
 export function ContextoInspecao({ contexto }: { contexto: Contexto }) {
@@ -41,6 +42,10 @@ export function ContextoInspecao({ contexto }: { contexto: Contexto }) {
           </div>
         </dl>
       </header>
+
+      {!contexto.posicionado && (
+        <MarcarPontoNaPlanta idExtintor={contexto.id_extintor} codExtintor={contexto.cod_extintor} />
+      )}
 
       <FormularioInspecao contexto={contexto} />
     </div>

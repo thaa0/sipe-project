@@ -91,6 +91,8 @@ export type ContextoInspecao = {
   tipo_agente: TipoAgente;
   capacidade: string;
   localizacao: string;
+  /** Se já tem ponto na planta; sem ponto, o Inspetor pode marcar durante a inspeção (SIPE-31). */
+  posicionado: boolean;
   checklist: { id_item_checklist: string; descricao: string; ordem: number }[];
 };
 

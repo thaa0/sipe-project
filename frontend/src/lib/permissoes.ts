@@ -20,7 +20,7 @@ export const ROTAS: readonly Rota[] = [
   { caminho: "/", rotulo: "Início", icone: "inicio", perfis: PERFIS },
   { caminho: "/inspecoes/escanear", rotulo: "Escanear", icone: "escanear", perfis: ["inspetor"] },
   { caminho: "/extintores", rotulo: "Extintores", icone: "extintores", perfis: ["gestor"] },
-  { caminho: "/planta", rotulo: "Planta", icone: "planta", perfis: ["admin", "gestor"] },
+  { caminho: "/planta", rotulo: "Planta", icone: "planta", perfis: PERFIS },
   { caminho: "/gestores", rotulo: "Gestores", icone: "gestores", perfis: ["admin"] },
   { caminho: "/inspetores", rotulo: "Inspetores", icone: "inspetores", perfis: ["gestor"] },
   { caminho: "/checklist", rotulo: "Checklist", icone: "checklist", perfis: ["admin", "gestor"] },

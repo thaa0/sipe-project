@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { chamarApi, ErroApi } from "@/lib/cliente/api";
 import {
@@ -31,13 +31,31 @@ const RAIO_AGRUPAMENTO_PX = 30;
 const ZOOM_AO_ABRIR_GRUPO = 3;
 const GRAVIDADE: Record<SituacaoExtintor, number> = { vencido: 2, pendente_recarga: 1, em_dia: 0 };
 
-type Props = { urlImagem: string };
+type Props = {
+  urlImagem: string;
+  /** Ações no resumo do extintor aberto. Padrão (Gestor): "Ver detalhes". O Inspetor abre a inspeção (SIPE-31). */
+  acoes?: (extintor: Extintor) => ReactNode;
+  /** Texto quando ainda não há extintor posicionado. */
+  mensagemSemExtintores?: string;
+};
+
+function acoesDoGestor(extintor: Extintor) {
+  return (
+    <Link href={`/extintores/${extintor.id_extintor}`} className="botao botao-primario botao-bloco">
+      Ver detalhes
+    </Link>
+  );
+}
 
 /**
  * Planta com um marcador por extintor ativo posicionado (SIPE-18). Clicar abre o resumo do extintor.
  * Os marcadores usam porcentagem sobre a imagem: continuam no ponto certo quando ela reescala.
  */
-export function MapaPlanta({ urlImagem }: Props) {
+export function MapaPlanta({
+  urlImagem,
+  acoes = acoesDoGestor,
+  mensagemSemExtintores = "Nenhum extintor posicionado ainda. Use a aba Posicionar.",
+}: Props) {
   const [marcadores, setMarcadores] = useState<MarcadorPlanta[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [aberto, setAberto] = useState<Extintor | null>(null);
@@ -130,7 +148,7 @@ export function MapaPlanta({ urlImagem }: Props) {
           </p>
         )}
         {marcadores?.length === 0 && (
-          <p className={estilos.legenda}>Nenhum extintor posicionado ainda. Use a aba Posicionar.</p>
+          <p className={estilos.legenda}>{mensagemSemExtintores}</p>
         )}
       </section>
 
@@ -184,9 +202,7 @@ export function MapaPlanta({ urlImagem }: Props) {
             <dt>Próxima inspeção</dt>
             <dd>{formatarDataSimples(aberto.vencimentos.inspecao)}</dd>
           </dl>
-          <Link href={`/extintores/${aberto.id_extintor}`} className="botao botao-primario botao-bloco">
-            Ver detalhes
-          </Link>
+          {acoes(aberto)}
         </section>
       )}
     </div>

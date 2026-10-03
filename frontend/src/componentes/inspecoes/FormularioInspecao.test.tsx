@@ -19,6 +19,7 @@ const CONTEXTO: ContextoInspecao = {
   tipo_agente: "co2",
   capacidade: "6 kg",
   localizacao: "Bloco A",
+  posicionado: true,
   checklist: [
     { id_item_checklist: "item-lacre", descricao: "Lacre intacto", ordem: 1 },
     { id_item_checklist: "item-manometro", descricao: "Manômetro na faixa verde", ordem: 2 },

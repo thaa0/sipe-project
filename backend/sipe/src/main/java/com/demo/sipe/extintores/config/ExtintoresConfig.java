@@ -16,6 +16,7 @@ import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.in.ListarExtintoresNaPlantaUseCase;
 import com.demo.sipe.extintores.application.port.in.ListarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.in.MarcarPendenteRecargaUseCase;
+import com.demo.sipe.extintores.application.port.in.MarcarPrimeiraPosicaoUseCase;
 import com.demo.sipe.extintores.application.port.in.PosicionarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
 import com.demo.sipe.extintores.application.port.out.LeitorPlanilhaPort;
@@ -31,6 +32,7 @@ import com.demo.sipe.extintores.application.service.ImportarExtintoresService;
 import com.demo.sipe.extintores.application.service.ListarExtintoresNaPlantaService;
 import com.demo.sipe.extintores.application.service.ListarExtintoresService;
 import com.demo.sipe.extintores.application.service.MarcarPendenteRecargaService;
+import com.demo.sipe.extintores.application.service.MarcarPrimeiraPosicaoService;
 import com.demo.sipe.extintores.application.service.PosicionarExtintorService;
 
 /**
@@ -101,5 +103,10 @@ public class ExtintoresConfig {
     AcompanharVencimentosUseCase acompanharVencimentosUseCase(ExtintorRepositoryPort extintores,
             ParametrosVencimentoPort parametros, Clock relogio, ZoneId fusoHorario) {
         return new AcompanharVencimentosService(extintores, parametros, relogio, fusoHorario);
+    }
+
+    @Bean
+    MarcarPrimeiraPosicaoUseCase marcarPrimeiraPosicaoUseCase(ExtintorRepositoryPort extintores, PlantaBaixaPort planta) {
+        return new MarcarPrimeiraPosicaoService(extintores, planta);
     }
 }

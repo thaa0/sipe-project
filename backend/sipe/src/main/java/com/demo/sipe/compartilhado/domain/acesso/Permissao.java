@@ -18,7 +18,7 @@ public enum Permissao {
 
     // Admin e Gestor
     CONSULTAR_REGRAS_VENCIMENTO(Perfil.ADMIN, Perfil.GESTOR),
-    CONSULTAR_PLANTA_BAIXA(Perfil.ADMIN, Perfil.GESTOR),
+    CONSULTAR_PLANTA_BAIXA(Perfil.ADMIN, Perfil.GESTOR, Perfil.INSPETOR), // Inspetor: marcar ponto (SIPE-31)
     GERENCIAR_CHECKLIST(Perfil.ADMIN, Perfil.GESTOR),
 
     // Gestor
@@ -33,9 +33,11 @@ public enum Permissao {
     // Gestor e Inspetor
     ABRIR_OCORRENCIA(Perfil.GESTOR, Perfil.INSPETOR),
     CONSULTAR_INSPECOES(Perfil.GESTOR, Perfil.INSPETOR), // histórico, somente leitura
+    CONSULTAR_EXTINTOR(Perfil.GESTOR, Perfil.INSPETOR), // resumo e marcadores da planta, somente leitura (SIPE-31)
 
     // Inspetor (inclui sincronização offline e registro de recarga/teste hidrostático)
-    REGISTRAR_INSPECAO(Perfil.INSPETOR);
+    REGISTRAR_INSPECAO(Perfil.INSPETOR),
+    MARCAR_PONTO_EXTINTOR_SEM_POSICAO(Perfil.INSPETOR); // só extintor ainda sem posição (SIPE-31)
 
     private final Set<Perfil> perfis;
 

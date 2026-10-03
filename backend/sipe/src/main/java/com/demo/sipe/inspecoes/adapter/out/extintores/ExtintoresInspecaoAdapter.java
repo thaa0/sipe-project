@@ -68,6 +68,6 @@ class ExtintoresInspecaoAdapter implements ExtintoresInspecaoPort {
 
     private static ExtintorInspecionavel converter(Extintor e) {
         return new ExtintorInspecionavel(e.getId(), e.getCodExtintor(), e.getTipoAgente(), e.getCapacidade(),
-                e.getLocalizacao());
+                e.getLocalizacao(), e.posicionado());
     }
 }

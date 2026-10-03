@@ -1,0 +1,17 @@
+.convite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+
+.convite p {
+  margin: var(--e-1) 0 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--t-md);
+  font-weight: 700;
+}

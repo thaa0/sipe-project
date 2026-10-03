@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import com.demo.sipe.compartilhado.domain.exception.DetalheErro;
 import com.demo.sipe.configuracao.domain.model.TipoAgente;
+import com.demo.sipe.extintores.domain.exception.ExtintorJaPosicionadoException;
 import com.demo.sipe.extintores.domain.exception.PosicaoInvalidaException;
 
 /**
@@ -117,6 +118,17 @@ public final class Extintor {
                 dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao,
                 x.setScale(ESCALA_POSICAO, RoundingMode.HALF_UP), y.setScale(ESCALA_POSICAO, RoundingMode.HALF_UP),
                 situacao, ativo, criadoEm);
+    }
+
+    /**
+     * Primeira posição na planta, marcada pelo Inspetor durante a inspeção (SIPE-31). Já posicionado → recusa:
+     * corrigir posição é do Gestor ({@link #posicionado(BigDecimal, BigDecimal)}).
+     */
+    public Extintor posicionadoPelaPrimeiraVez(BigDecimal x, BigDecimal y) {
+        if (posicionado()) {
+            throw new ExtintorJaPosicionadoException();
+        }
+        return posicionado(x, y);
     }
 
     private static void validarCoordenada(BigDecimal valor, String campo, List<DetalheErro> problemas) {

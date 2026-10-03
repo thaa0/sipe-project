@@ -15,6 +15,9 @@ export default function PaginaEscanear() {
       <PrepararOffline />
       <LeitorQr />
       <p className="texto-auxiliar">
+        Prefere achar pelo mapa? <Link href="/planta">Escolher na planta</Link>
+      </p>
+      <p className="texto-auxiliar">
         Sem sinal no local? <Link href="/inspecoes/offline">Inspecionar sem internet</Link>
       </p>
     </>

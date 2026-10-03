@@ -87,6 +87,7 @@ export function InspecaoOffline() {
                 tipo_agente: "agua",
                 capacidade: "",
                 localizacao: "",
+                posicionado: true,
                 checklist: estado.checklist.itens,
               }}
               offline={{ identificador: extintor.valor, origem: extintor.origem, aoProximo: proximo }}

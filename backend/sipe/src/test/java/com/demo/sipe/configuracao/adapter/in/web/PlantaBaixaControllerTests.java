@@ -94,7 +94,8 @@ class PlantaBaixaControllerTests {
 	@Test
 	void permissoes() throws Exception {
 		enviar(Perfil.GESTOR, "planta.png", Imagens.png(Color.RED)).andExpect(status().isForbidden());
-		mockMvc.perform(get(URL).with(comoPerfil(Perfil.INSPETOR))).andExpect(status().isForbidden());
+		// SIPE-31: o Inspetor vê a planta (para marcar o ponto de extintor sem posição), mas não envia.
+		enviar(Perfil.INSPETOR, "planta.png", Imagens.png(Color.RED)).andExpect(status().isForbidden());
 		mockMvc.perform(get(URL)).andExpect(status().isUnauthorized());
 		mockMvc.perform(multipart(HttpMethod.PUT, URL).with(comoPerfil(Perfil.ADMIN)))
 				.andExpect(status().isBadRequest());
