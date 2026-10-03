@@ -22,6 +22,9 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-sipe}
       DB_USER: ${DB_USER:-sipe}
       DB_PASSWORD: ${DB_PASSWORD:-sipe}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET (pelo menos 32 bytes) no .env}
+      JWT_ACCESS_VALIDADE: ${JWT_ACCESS_VALIDADE:-15m}
+      JWT_REFRESH_VALIDADE: ${JWT_REFRESH_VALIDADE:-7d}
       # Carga inicial (exigidas só na primeira subida; ver SIPE-02)
       SIPE_ADMIN_NOME: ${SIPE_ADMIN_NOME:-}
       SIPE_ADMIN_EMAIL: ${SIPE_ADMIN_EMAIL:-}

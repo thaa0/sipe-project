@@ -20,7 +20,8 @@ class CargaInicialFalhaTests {
 	@Test
 	void subidaSemVariaveisFalhaListandoAsAusentes() {
 		assertThatThrownBy(() -> new SpringApplicationBuilder(SipeApplication.class, TestcontainersConfiguration.class)
-				.run("--server.port=0", "--SIPE_FREQUENCIA_INSPECAO_DIAS=0"))
+				.run("--server.port=0", "--SIPE_FREQUENCIA_INSPECAO_DIAS=0",
+						"--JWT_SECRET=segredo-de-teste-com-pelo-menos-32-bytes!"))
 				.isInstanceOf(CargaInicialException.class)
 				.hasMessageContaining("SIPE_ADMIN_NOME não definida")
 				.hasMessageContaining("SIPE_ADMIN_EMAIL não definida")

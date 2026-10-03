@@ -1,5 +1,8 @@
 package com.demo.sipe.usuarios;
 
+import java.util.Optional;
+import java.util.UUID;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +21,16 @@ public class UsuarioService {
     @Transactional(readOnly = true)
     public boolean existeAdmin() {
         return usuarioRepository.existsByPerfil(Perfil.ADMIN);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Usuario> buscarPorEmail(String email) {
+        return usuarioRepository.findByEmail(Usuario.normalizarEmail(email));
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Usuario> buscarPorId(UUID idUsuario) {
+        return usuarioRepository.findById(idUsuario);
     }
 
     /**

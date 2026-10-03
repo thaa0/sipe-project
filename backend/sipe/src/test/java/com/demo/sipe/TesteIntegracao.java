@@ -24,6 +24,7 @@ import org.springframework.test.context.TestPropertySource;
 		"SIPE_ADMIN_EMAIL=Admin@Teste.IFBA.edu.br",
 		"SIPE_ADMIN_SENHA=senha-teste-123",
 		"SIPE_FREQUENCIA_INSPECAO_DIAS=90",
-		"SIPE_DIAS_ANTECEDENCIA_ALERTA=15" })
+		"SIPE_DIAS_ANTECEDENCIA_ALERTA=15",
+		"JWT_SECRET=segredo-de-teste-com-pelo-menos-32-bytes!" })
 public @interface TesteIntegracao {
 }

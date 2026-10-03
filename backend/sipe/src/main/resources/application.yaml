@@ -3,6 +3,9 @@ spring:
     name: sipe
   profiles:
     default: dev
+  autoconfigure:
+    # Autenticação própria por JWT (SIPE-03); evita o usuário em memória com senha gerada.
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
   datasource:
     url: ${DB_URL}
     username: ${DB_USER}
@@ -34,6 +37,10 @@ management:
       show-details: never
 
 sipe:
+  jwt:
+    segredo: ${JWT_SECRET:}
+    access-validade: ${JWT_ACCESS_VALIDADE:15m}
+    refresh-validade: ${JWT_REFRESH_VALIDADE:7d}
   carga-inicial:
     admin-nome: ${SIPE_ADMIN_NOME:}
     admin-email: ${SIPE_ADMIN_EMAIL:}
