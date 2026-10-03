@@ -7,6 +7,7 @@ import { obterUsuarioLogado } from "@/lib/servidor/usuario-logado";
 import estilos from "./inicio.module.css";
 
 const DESCRICOES: Record<string, string> = {
+  "/inspecoes/escanear": "Ler o QR code do extintor e inspecionar",
   "/planta": "Planta baixa do campus com os extintores",
   "/extintores": "Lista, cadastro, importação e QR code",
   "/configuracoes": "Intervalo de inspeção e antecedência dos alertas",
@@ -26,33 +27,24 @@ export default async function PaginaInicio() {
         <h1>{usuario.nome.split(" ")[0]}</h1>
       </section>
 
-      {atalhos.length > 0 ? (
-        <ul className={estilos.atalhos}>
-          {atalhos.map((rota) => {
-            const Icone = ICONES_ROTA[rota.icone];
-            return (
-              <li key={rota.caminho}>
-                <Link href={rota.caminho} className={`cartao ${estilos.atalho}`}>
-                  <span className={estilos.icone}>
-                    <Icone />
-                  </span>
-                  <span>
-                    <strong>{rota.rotulo}</strong>
-                    <small>{DESCRICOES[rota.caminho]}</small>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <div className={`cartao ${estilos.vazio}`}>
-          <h2 className={estilos.subtitulo}>Inspeções</h2>
-          <p className={estilos.texto}>
-            Em breve você poderá ler o QR code do extintor e registrar a inspeção por aqui.
-          </p>
-        </div>
-      )}
+      <ul className={estilos.atalhos}>
+        {atalhos.map((rota) => {
+          const Icone = ICONES_ROTA[rota.icone];
+          return (
+            <li key={rota.caminho}>
+              <Link href={rota.caminho} className={`cartao ${estilos.atalho}`}>
+                <span className={estilos.icone}>
+                  <Icone />
+                </span>
+                <span>
+                  <strong>{rota.rotulo}</strong>
+                  <small>{DESCRICOES[rota.caminho]}</small>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

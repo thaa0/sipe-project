@@ -116,6 +116,16 @@ export function IconeChecklist(props: Props) {
   );
 }
 
+/** Leitura de QR code: moldura do visor com um código no centro. */
+export function IconeEscanear(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+      <path d="M9 9h2v2H9zM13 9h2v2h-2zM9 13h2v2H9zM13 13h2v2h-2z" />
+    </svg>
+  );
+}
+
 export function IconeSubir(props: Props) {
   return (
     <svg {...base} {...props}>
@@ -223,6 +233,7 @@ export function IconeRecarregar(props: Props) {
 
 export const ICONES_ROTA = {
   inicio: IconeInicio,
+  escanear: IconeEscanear,
   extintores: IconeExtintorMenu,
   planta: IconePlanta,
   configuracoes: IconeConfiguracoes,

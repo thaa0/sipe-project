@@ -11,6 +11,9 @@ public interface ConsultarExtintorUseCase {
 
     Optional<ExtintorDetalhado> buscarPorId(UUID idExtintor);
 
+    /** Busca pelo código do campus (sem espaços nas pontas). */
+    Optional<Extintor> buscarPorCodigo(String codExtintor);
+
     /** Os extintores encontrados entre os ids informados (ids inexistentes são ignorados). */
     List<Extintor> buscarPorIds(Collection<UUID> ids);
 }

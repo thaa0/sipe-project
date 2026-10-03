@@ -11,13 +11,14 @@ export type Rota = {
   rotulo: string;
   /** Rótulo curto para a barra de navegação, quando o rótulo não couber no celular. */
   rotuloMenu?: string;
-  icone: "inicio" | "extintores" | "planta" | "configuracoes" | "prazos" | "gestores" | "inspetores" | "checklist";
+  icone: "inicio" | "escanear" | "extintores" | "planta" | "configuracoes" | "prazos" | "gestores" | "inspetores" | "checklist";
   perfis: readonly Perfil[];
 };
 
 /** A ordem define o menu: no celular aparecem os 4 primeiros do perfil e o restante fica em "Mais". */
 export const ROTAS: readonly Rota[] = [
   { caminho: "/", rotulo: "Início", icone: "inicio", perfis: PERFIS },
+  { caminho: "/inspecoes/escanear", rotulo: "Escanear", icone: "escanear", perfis: ["inspetor"] },
   { caminho: "/extintores", rotulo: "Extintores", icone: "extintores", perfis: ["gestor"] },
   { caminho: "/planta", rotulo: "Planta", icone: "planta", perfis: ["admin", "gestor"] },
   { caminho: "/gestores", rotulo: "Gestores", icone: "gestores", perfis: ["admin"] },

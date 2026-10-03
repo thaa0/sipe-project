@@ -83,3 +83,13 @@ export type MarcadorPlanta = {
   posicao_y: number;
   situacao: SituacaoExtintor;
 };
+
+/** O que o formulário de inspeção recebe ao ler o QR ou digitar o código (SIPE-20). */
+export type ContextoInspecao = {
+  id_extintor: string;
+  cod_extintor: string;
+  tipo_agente: TipoAgente;
+  capacidade: string;
+  localizacao: string;
+  checklist: { id_item_checklist: string; descricao: string; ordem: number }[];
+};

@@ -1,0 +1,78 @@
+.contexto {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 720px;
+}
+
+.extintor h1 {
+  font-size: var(--t-2xl);
+  overflow-wrap: anywhere;
+}
+
+.rotulo {
+  margin: 0 0 var(--e-1);
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2);
+  margin: var(--e-4) 0 0;
+}
+
+.dados div {
+  min-width: 0;
+  padding: var(--e-3);
+  background: var(--superficie-2);
+  border-radius: var(--raio-controle);
+}
+
+.dados .local {
+  grid-column: 1 / -1;
+}
+
+.dados dt {
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+}
+
+.dados dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .dados {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dados .local {
+    grid-column: auto;
+  }
+}
+
+.subtitulo {
+  margin-bottom: var(--e-3);
+  font-size: var(--t-md);
+  font-weight: 700;
+}
+
+.itens {
+  display: grid;
+  gap: var(--e-2);
+  margin: 0;
+  padding-left: var(--e-6);
+}
+
+.itens li {
+  padding: var(--e-2) 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.itens li:last-child {
+  border-bottom: 0;
+}

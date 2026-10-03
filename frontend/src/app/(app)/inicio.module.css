@@ -102,23 +102,3 @@
   background: var(--acao-suave);
   color: var(--acao);
 }
-
-/* Inspetor: ainda sem atalhos. */
-.vazio {
-  display: grid;
-  justify-items: start;
-  gap: var(--e-2);
-  border-style: dashed;
-  box-shadow: none;
-  background: transparent;
-}
-
-.subtitulo {
-  font-size: var(--t-lg);
-}
-
-.texto {
-  margin: 0;
-  max-width: 60ch;
-  color: var(--texto-suave);
-}

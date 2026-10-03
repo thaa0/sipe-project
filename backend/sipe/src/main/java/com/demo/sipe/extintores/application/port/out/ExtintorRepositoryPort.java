@@ -23,6 +23,8 @@ public interface ExtintorRepositoryPort {
 
     Optional<Extintor> buscarPorId(UUID idExtintor);
 
+    Optional<Extintor> buscarPorCodigo(String codExtintor);
+
     List<Extintor> buscarPorIds(Collection<UUID> ids);
 
     List<Extintor> listarAtivosPosicionados();

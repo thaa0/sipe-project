@@ -2,6 +2,7 @@ package com.demo.sipe.extintores.adapter.out.persistence;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,6 +13,8 @@ interface ExtintorJpaRepository extends JpaRepository<ExtintorJpaEntity, UUID>,
         JpaSpecificationExecutor<ExtintorJpaEntity> {
 
     boolean existsByCodExtintor(String codExtintor);
+
+    Optional<ExtintorJpaEntity> findByCodExtintor(String codExtintor);
 
     List<ExtintorJpaEntity> findByAtivoTrueAndPosicaoXNotNullAndPosicaoYNotNullOrderByCodExtintor();
 
