@@ -11,6 +11,7 @@ const DESCRICOES: Record<string, string> = {
   "/regras-vencimento": "Recarga e teste hidrostático por tipo",
   "/gestores": "Cadastrar e ativar Gestores",
   "/inspetores": "Cadastrar e ativar Inspetores",
+  "/checklist": "Itens verificados em cada inspeção",
 };
 
 export default async function PaginaInicio() {

@@ -44,3 +44,12 @@ export function validarInteiroMinimo(valor: string, minimo: number, unidade: Uni
   if (Number(valor) < minimo) return `O mínimo é ${minimo} ${minimo === 1 ? unidade.singular : unidade.plural}.`;
   return null;
 }
+
+export const TAMANHO_MAXIMO_DESCRICAO_ITEM = 200;
+
+export function validarDescricaoItem(descricao: string): string | null {
+  if (!descricao.trim()) return "Informe a descrição do item.";
+  if (descricao.trim().length > TAMANHO_MAXIMO_DESCRICAO_ITEM)
+    return `Use no máximo ${TAMANHO_MAXIMO_DESCRICAO_ITEM} caracteres.`;
+  return null;
+}

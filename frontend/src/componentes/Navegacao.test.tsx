@@ -11,14 +11,14 @@ const itens = () =>
     .map((link) => link.textContent);
 
 describe("Navegacao", () => {
-  it("Admin vê Início, Configurações, Prazos e Gestores", () => {
+  it("Admin vê Início, Ajustes (configurações), Prazos, Gestores e Checklist", () => {
     render(<Navegacao perfil="admin" />);
-    expect(itens()).toEqual(["Início", "Configurações", "Prazos", "Gestores"]);
+    expect(itens()).toEqual(["Início", "Ajustes", "Prazos", "Gestores", "Checklist"]);
   });
 
-  it("Gestor vê Início, Prazos e Inspetores", () => {
+  it("Gestor vê Início, Prazos, Inspetores e Checklist", () => {
     render(<Navegacao perfil="gestor" />);
-    expect(itens()).toEqual(["Início", "Prazos", "Inspetores"]);
+    expect(itens()).toEqual(["Início", "Prazos", "Inspetores", "Checklist"]);
   });
 
   it("Inspetor vê só Início", () => {

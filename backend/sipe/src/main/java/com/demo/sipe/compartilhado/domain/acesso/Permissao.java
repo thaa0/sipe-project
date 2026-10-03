@@ -26,6 +26,9 @@ public enum Permissao {
     POSICIONAR_EXTINTOR_PLANTA(Perfil.GESTOR),
     GERAR_ETIQUETAS(Perfil.GESTOR),
 
+    // Todos (o Inspetor só os itens ativos, que formam o formulário de inspeção)
+    CONSULTAR_CHECKLIST(Perfil.ADMIN, Perfil.GESTOR, Perfil.INSPETOR),
+
     // Gestor e Inspetor
     ABRIR_OCORRENCIA(Perfil.GESTOR, Perfil.INSPETOR),
 

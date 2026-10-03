@@ -37,6 +37,8 @@ management:
       show-details: never
 
 sipe:
+  checklist:
+    descricao-tamanho-maximo: ${SIPE_CHECKLIST_DESCRICAO_MAX:200}
   usuarios:
     senha-tamanho-minimo: ${SIPE_SENHA_TAMANHO_MINIMO:8}
   jwt:

@@ -24,7 +24,7 @@ export function Navegacao({ perfil }: { perfil: Perfil }) {
             <li key={rota.caminho}>
               <Link href={rota.caminho} aria-current={ativa ? "page" : undefined}>
                 <Icone />
-                <span>{rota.rotulo}</span>
+                <span>{rota.rotuloMenu ?? rota.rotulo}</span>
               </Link>
             </li>
           );

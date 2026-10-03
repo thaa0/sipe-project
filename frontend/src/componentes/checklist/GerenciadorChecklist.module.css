@@ -1,0 +1,154 @@
+.novo {
+  margin-bottom: 16px;
+  border-top: 4px solid var(--primaria);
+}
+
+.vazio {
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.lista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "numero descricao"
+    "acoes acoes";
+  align-items: center;
+  gap: 10px 12px;
+  padding: 14px;
+}
+
+.numero {
+  grid-area: numero;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--erro-fundo);
+  color: var(--primaria);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.descricao {
+  grid-area: descricao;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.edicao {
+  grid-column: 1 / -1;
+}
+
+.acoes {
+  grid-area: acoes;
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--borda);
+  padding-top: 8px;
+}
+
+.icone,
+.texto {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.texto {
+  padding: 0 14px;
+}
+
+.icone:disabled,
+.texto:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.barraOrdem {
+  position: sticky;
+  top: 64px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--aviso-fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  font-weight: 700;
+}
+
+.barraOrdem div {
+  display: flex;
+  gap: 8px;
+}
+
+.inativos {
+  margin-top: 28px;
+}
+
+.inativos h2 {
+  font-size: 1.1rem;
+}
+
+.inativos p {
+  margin: 4px 0 12px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.itemInativo {
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "descricao acoes";
+  box-shadow: none;
+  background: var(--superficie-2);
+}
+
+.itemInativo .descricao {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.itemInativo .acoes {
+  border: none;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .item {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "numero descricao acoes";
+  }
+
+  .acoes {
+    border: none;
+    padding: 0;
+  }
+
+  .edicao {
+    grid-column: 2 / -1;
+  }
+}

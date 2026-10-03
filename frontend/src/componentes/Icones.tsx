@@ -75,6 +75,41 @@ export function IconeInspetores(props: Props) {
   );
 }
 
+export function IconeChecklist(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M10 6h10M10 12h10M10 18h10" />
+      <path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11" />
+      <circle cx="5.5" cy="18" r="1.5" />
+    </svg>
+  );
+}
+
+export function IconeSubir(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="m6 15 6-6 6 6" />
+    </svg>
+  );
+}
+
+export function IconeDescer(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+export function IconeEditar(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="m13.5 6.5 4 4" />
+    </svg>
+  );
+}
+
 export function IconeSair(props: Props) {
   return (
     <svg {...base} {...props}>
@@ -107,4 +142,5 @@ export const ICONES_ROTA = {
   prazos: IconePrazos,
   gestores: IconeGestores,
   inspetores: IconeInspetores,
+  checklist: IconeChecklist,
 } as const;

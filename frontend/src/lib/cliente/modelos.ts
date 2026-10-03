@@ -31,3 +31,11 @@ export const NOME_TIPO_AGENTE: Record<TipoAgente, string> = {
   agua: "Água",
   co2: "CO2",
 };
+
+export type ItemChecklist = {
+  id_item_checklist: string;
+  descricao: string;
+  ordem: number;
+  ativo: boolean;
+  criado_em: string;
+};

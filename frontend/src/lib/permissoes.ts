@@ -9,16 +9,19 @@ export const PERFIS: readonly Perfil[] = ["admin", "gestor", "inspetor"];
 export type Rota = {
   caminho: string;
   rotulo: string;
-  icone: "inicio" | "configuracoes" | "prazos" | "gestores" | "inspetores";
+  /** Rótulo curto para a barra de navegação, quando o rótulo não couber no celular. */
+  rotuloMenu?: string;
+  icone: "inicio" | "configuracoes" | "prazos" | "gestores" | "inspetores" | "checklist";
   perfis: readonly Perfil[];
 };
 
 export const ROTAS: readonly Rota[] = [
   { caminho: "/", rotulo: "Início", icone: "inicio", perfis: PERFIS },
-  { caminho: "/configuracoes", rotulo: "Configurações", icone: "configuracoes", perfis: ["admin"] },
+  { caminho: "/configuracoes", rotulo: "Configurações", rotuloMenu: "Ajustes", icone: "configuracoes", perfis: ["admin"] },
   { caminho: "/regras-vencimento", rotulo: "Prazos", icone: "prazos", perfis: ["admin", "gestor"] },
   { caminho: "/gestores", rotulo: "Gestores", icone: "gestores", perfis: ["admin"] },
   { caminho: "/inspetores", rotulo: "Inspetores", icone: "inspetores", perfis: ["gestor"] },
+  { caminho: "/checklist", rotulo: "Checklist", icone: "checklist", perfis: ["admin", "gestor"] },
 ];
 
 /** Rotas abertas a qualquer pessoa, com ou sem sessão. */

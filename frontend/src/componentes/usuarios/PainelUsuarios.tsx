@@ -7,7 +7,7 @@ import type { Usuario } from "@/lib/cliente/modelos";
 
 import { IconeMais } from "../Icones";
 import { TituloPagina } from "../TituloPagina";
-import { DialogoConfirmacao } from "./DialogoConfirmacao";
+import { DialogoConfirmacao } from "../DialogoConfirmacao";
 import { FormularioUsuario } from "./FormularioUsuario";
 import { ListaUsuarios } from "./ListaUsuarios";
 import { TEXTOS, type Recurso } from "./textos";
