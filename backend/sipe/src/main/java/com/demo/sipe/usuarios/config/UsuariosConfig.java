@@ -6,12 +6,14 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import com.demo.sipe.usuarios.application.port.in.AlterarSituacaoUsuarioUseCase;
 import com.demo.sipe.usuarios.application.port.in.CadastrarUsuarioUseCase;
 import com.demo.sipe.usuarios.application.port.in.ConsultarUsuarioUseCase;
 import com.demo.sipe.usuarios.application.port.in.CriarAdminInicialUseCase;
 import com.demo.sipe.usuarios.application.port.in.ListarUsuariosUseCase;
 import com.demo.sipe.usuarios.application.port.out.CodificadorSenhaPort;
 import com.demo.sipe.usuarios.application.port.out.UsuarioRepositoryPort;
+import com.demo.sipe.usuarios.application.service.AlterarSituacaoUsuarioService;
 import com.demo.sipe.usuarios.application.service.CadastrarUsuarioService;
 import com.demo.sipe.usuarios.application.service.ConsultarUsuarioService;
 import com.demo.sipe.usuarios.application.service.CriarAdminInicialService;
@@ -46,5 +48,10 @@ public class UsuariosConfig {
     @Bean
     ListarUsuariosUseCase listarUsuariosUseCase(UsuarioRepositoryPort usuarioRepository) {
         return new ListarUsuariosService(usuarioRepository);
+    }
+
+    @Bean
+    AlterarSituacaoUsuarioUseCase alterarSituacaoUsuarioUseCase(UsuarioRepositoryPort usuarioRepository) {
+        return new AlterarSituacaoUsuarioService(usuarioRepository);
     }
 }

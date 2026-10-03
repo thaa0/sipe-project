@@ -45,6 +45,13 @@ public final class Usuario {
         return new Usuario(id, nome, email, senhaHash, perfil, ativo, criadoEm);
     }
 
+    /**
+     * Devolve o usuário com a situação informada (ativo ou não). O usuário nunca é excluído.
+     */
+    public Usuario comSituacao(boolean ativo) {
+        return new Usuario(id, nome, email, senhaHash, perfil, ativo, criadoEm);
+    }
+
     public static String normalizarEmail(String email) {
         return email == null ? null : email.trim().toLowerCase();
     }
