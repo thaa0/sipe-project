@@ -1,10 +1,33 @@
 package com.demo.sipe.extintores.config;
 
+import java.time.Clock;
+import java.time.ZoneId;
+
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import com.demo.sipe.extintores.application.port.in.CadastrarExtintorUseCase;
+import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
+import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
+import com.demo.sipe.extintores.application.port.out.ParametrosVencimentoPort;
+import com.demo.sipe.extintores.application.service.CadastrarExtintorService;
+import com.demo.sipe.extintores.application.service.ConsultarExtintorService;
+
 /**
- * Configuração do módulo extintores: liga os ports às implementações (preenchido na tarefa do módulo).
+ * Configuração do módulo extintores: liga os casos de uso (ports de entrada) às implementações.
  */
 @Configuration(proxyBeanMethods = false)
 public class ExtintoresConfig {
+
+    @Bean
+    CadastrarExtintorUseCase cadastrarExtintorUseCase(ExtintorRepositoryPort extintores,
+            ParametrosVencimentoPort parametros, Clock relogio, ZoneId fusoHorario) {
+        return new CadastrarExtintorService(extintores, parametros, relogio, fusoHorario);
+    }
+
+    @Bean
+    ConsultarExtintorUseCase consultarExtintorUseCase(ExtintorRepositoryPort extintores,
+            ParametrosVencimentoPort parametros) {
+        return new ConsultarExtintorService(extintores, parametros);
+    }
 }

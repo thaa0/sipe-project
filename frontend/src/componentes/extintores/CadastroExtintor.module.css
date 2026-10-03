@@ -1,0 +1,156 @@
+.formulario {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.grupo {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.grupo legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  margin-bottom: 12px;
+}
+
+.rotulo {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.tipos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tipo input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tipo span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 6px;
+  text-align: center;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tipo input:checked + span {
+  border-color: var(--primaria);
+  background: var(--erro-fundo);
+  color: var(--primaria);
+}
+
+.tipo input:focus-visible + span {
+  box-shadow: var(--foco);
+}
+
+.datas {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .datas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.dica {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.sucesso {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sucesso h1 {
+  font-size: 1.6rem;
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.qr {
+  width: 220px;
+  height: 220px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  image-rendering: pixelated;
+}
+
+.vencimentos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.vencimentos div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.vencimentos dt {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.vencimentos dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.tituloVencimentos {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.acoes > * {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}

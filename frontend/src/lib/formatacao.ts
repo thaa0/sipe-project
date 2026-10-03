@@ -12,3 +12,9 @@ export function formatarDataHora(iso: string): string {
   const data = new Date(iso);
   return `${DATA.format(data)} às ${HORA.format(data)}`;
 }
+
+/** Data sem hora vinda da API (AAAA-MM-DD) → "03/10/2026", sem conversão de fuso. */
+export function formatarDataSimples(data: string): string {
+  const [ano, mes, dia] = data.split("-");
+  return `${dia}/${mes}/${ano}`;
+}

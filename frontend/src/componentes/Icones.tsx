@@ -26,6 +26,18 @@ export function IconeExtintor(props: Props) {
   );
 }
 
+/** Extintor em traço, no estilo dos ícones do menu. */
+export function IconeExtintorMenu(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M10 3h4v2.5h-4z" />
+      <path d="M14 4h3.5a2 2 0 0 1 2 2v1.5" />
+      <rect x="7.5" y="6" width="9" height="15" rx="4" />
+      <path d="M10 11.5h4v3h-4z" />
+    </svg>
+  );
+}
+
 export function IconeInicio(props: Props) {
   return (
     <svg {...base} {...props}>
@@ -138,6 +150,7 @@ export function IconeCadeado(props: Props) {
 
 export const ICONES_ROTA = {
   inicio: IconeInicio,
+  extintores: IconeExtintorMenu,
   configuracoes: IconeConfiguracoes,
   prazos: IconePrazos,
   gestores: IconeGestores,

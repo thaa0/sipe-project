@@ -16,9 +16,9 @@ describe("Navegacao", () => {
     expect(itens()).toEqual(["Início", "Ajustes", "Prazos", "Gestores", "Checklist"]);
   });
 
-  it("Gestor vê Início, Prazos, Inspetores e Checklist", () => {
+  it("Gestor vê Início, Extintores, Prazos, Inspetores e Checklist", () => {
     render(<Navegacao perfil="gestor" />);
-    expect(itens()).toEqual(["Início", "Prazos", "Inspetores", "Checklist"]);
+    expect(itens()).toEqual(["Início", "Extintores", "Prazos", "Inspetores", "Checklist"]);
   });
 
   it("Inspetor vê só Início", () => {

@@ -1,0 +1,131 @@
+package com.demo.sipe.extintores.domain.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.util.Objects;
+import java.util.UUID;
+
+import com.demo.sipe.configuracao.domain.model.TipoAgente;
+
+/**
+ * Extintor do campus. O {@code id} (UUID) é o conteúdo do QR; o {@code codExtintor} segue a convenção do campus.
+ */
+public final class Extintor {
+
+    private final UUID id;
+    private final String codExtintor;
+    private final TipoAgente tipoAgente;
+    private final String capacidade;
+    private final LocalDate dataFabricacao;
+    private final LocalDate dataUltimaRecarga;
+    private final LocalDate dataUltimoTesteHidrostatico;
+    private final LocalDate dataUltimaInspecao;
+    private final String localizacao;
+    private final BigDecimal posicaoX;
+    private final BigDecimal posicaoY;
+    private final SituacaoExtintor situacao;
+    private final boolean ativo;
+    private final OffsetDateTime criadoEm;
+
+    private Extintor(UUID id, String codExtintor, TipoAgente tipoAgente, String capacidade, LocalDate dataFabricacao,
+            LocalDate dataUltimaRecarga, LocalDate dataUltimoTesteHidrostatico, LocalDate dataUltimaInspecao,
+            String localizacao, BigDecimal posicaoX, BigDecimal posicaoY, SituacaoExtintor situacao, boolean ativo,
+            OffsetDateTime criadoEm) {
+        this.id = Objects.requireNonNull(id);
+        this.codExtintor = Objects.requireNonNull(codExtintor);
+        this.tipoAgente = Objects.requireNonNull(tipoAgente);
+        this.capacidade = Objects.requireNonNull(capacidade);
+        this.dataFabricacao = Objects.requireNonNull(dataFabricacao);
+        this.dataUltimaRecarga = dataUltimaRecarga;
+        this.dataUltimoTesteHidrostatico = dataUltimoTesteHidrostatico;
+        this.dataUltimaInspecao = Objects.requireNonNull(dataUltimaInspecao);
+        this.localizacao = Objects.requireNonNull(localizacao);
+        this.posicaoX = posicaoX;
+        this.posicaoY = posicaoY;
+        this.situacao = Objects.requireNonNull(situacao);
+        this.ativo = ativo;
+        this.criadoEm = Objects.requireNonNull(criadoEm);
+    }
+
+    /**
+     * Novo extintor, ativo, com UUID gerado e situação inicial: vencido se algum vencimento já passou.
+     */
+    public static Extintor novo(DadosExtintor dados, Vencimentos vencimentos, LocalDate hoje, OffsetDateTime agora) {
+        SituacaoExtintor situacao = vencimentos.algumVencidoEm(hoje) ? SituacaoExtintor.VENCIDO
+                : SituacaoExtintor.EM_DIA;
+        return new Extintor(UUID.randomUUID(), dados.codExtintor(), dados.tipoAgente(), dados.capacidade(),
+                dados.dataFabricacao(), dados.dataUltimaRecarga(), dados.dataUltimoTesteHidrostatico(),
+                dados.dataUltimaInspecao(), dados.localizacao(), null, null, situacao, true, agora);
+    }
+
+    public static Extintor reconstituir(UUID id, String codExtintor, TipoAgente tipoAgente, String capacidade,
+            LocalDate dataFabricacao, LocalDate dataUltimaRecarga, LocalDate dataUltimoTesteHidrostatico,
+            LocalDate dataUltimaInspecao, String localizacao, BigDecimal posicaoX, BigDecimal posicaoY,
+            SituacaoExtintor situacao, boolean ativo, OffsetDateTime criadoEm) {
+        return new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,
+                dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao, posicaoX, posicaoY, situacao, ativo,
+                criadoEm);
+    }
+
+    public ReferenciasVencimento referencias() {
+        return new ReferenciasVencimento(tipoAgente, dataFabricacao, dataUltimaRecarga, dataUltimoTesteHidrostatico,
+                dataUltimaInspecao);
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getCodExtintor() {
+        return codExtintor;
+    }
+
+    public TipoAgente getTipoAgente() {
+        return tipoAgente;
+    }
+
+    public String getCapacidade() {
+        return capacidade;
+    }
+
+    public LocalDate getDataFabricacao() {
+        return dataFabricacao;
+    }
+
+    public LocalDate getDataUltimaRecarga() {
+        return dataUltimaRecarga;
+    }
+
+    public LocalDate getDataUltimoTesteHidrostatico() {
+        return dataUltimoTesteHidrostatico;
+    }
+
+    public LocalDate getDataUltimaInspecao() {
+        return dataUltimaInspecao;
+    }
+
+    public String getLocalizacao() {
+        return localizacao;
+    }
+
+    public BigDecimal getPosicaoX() {
+        return posicaoX;
+    }
+
+    public BigDecimal getPosicaoY() {
+        return posicaoY;
+    }
+
+    public SituacaoExtintor getSituacao() {
+        return situacao;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public OffsetDateTime getCriadoEm() {
+        return criadoEm;
+    }
+}

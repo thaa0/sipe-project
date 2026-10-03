@@ -39,3 +39,29 @@ export type ItemChecklist = {
   ativo: boolean;
   criado_em: string;
 };
+
+export type SituacaoExtintor = "em_dia" | "vencido" | "pendente_recarga";
+
+export const NOME_SITUACAO: Record<SituacaoExtintor, string> = {
+  em_dia: "Em dia",
+  vencido: "Vencido",
+  pendente_recarga: "Pendente de recarga",
+};
+
+export type Extintor = {
+  id_extintor: string;
+  cod_extintor: string;
+  tipo_agente: TipoAgente;
+  capacidade: string;
+  data_fabricacao: string;
+  data_ultima_recarga: string | null;
+  data_ultimo_teste_hidrostatico: string | null;
+  data_ultima_inspecao: string;
+  localizacao: string;
+  posicao_x: number | null;
+  posicao_y: number | null;
+  situacao: SituacaoExtintor;
+  ativo: boolean;
+  criado_em: string;
+  vencimentos: { recarga: string; teste_hidrostatico: string; inspecao: string };
+};
