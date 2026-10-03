@@ -1,6 +1,6 @@
 package com.demo.sipe.usuarios.adapter.out.persistence;
 
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;

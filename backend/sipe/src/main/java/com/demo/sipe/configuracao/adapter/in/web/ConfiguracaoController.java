@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.demo.sipe.autenticacao.domain.model.Permissao;
-import com.demo.sipe.autenticacao.domain.model.RequerPermissao;
+import com.demo.sipe.compartilhado.domain.acesso.Permissao;
+import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
 import com.demo.sipe.configuracao.application.port.in.AtualizarFrequenciaInspecaoUseCase;
 import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCase;
 

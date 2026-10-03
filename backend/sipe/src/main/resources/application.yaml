@@ -37,6 +37,8 @@ management:
       show-details: never
 
 sipe:
+  usuarios:
+    senha-tamanho-minimo: ${SIPE_SENHA_TAMANHO_MINIMO:8}
   jwt:
     segredo: ${JWT_SECRET:}
     access-validade: ${JWT_ACCESS_VALIDADE:15m}

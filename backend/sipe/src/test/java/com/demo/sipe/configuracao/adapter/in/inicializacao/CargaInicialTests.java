@@ -11,7 +11,7 @@ import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCa
 import com.demo.sipe.configuracao.application.port.in.ExecutarCargaInicialUseCase;
 import com.demo.sipe.usuarios.application.port.in.ConsultarUsuarioUseCase;
 import com.demo.sipe.usuarios.application.port.out.UsuarioRepositoryPort;
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 import com.demo.sipe.usuarios.domain.model.Usuario;
 
 @TesteIntegracao

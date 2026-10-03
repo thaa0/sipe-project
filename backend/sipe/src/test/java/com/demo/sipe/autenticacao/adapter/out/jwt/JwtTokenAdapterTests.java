@@ -14,9 +14,9 @@ import org.junit.jupiter.api.Test;
 
 import com.demo.sipe.autenticacao.domain.exception.TokenExpiradoException;
 import com.demo.sipe.autenticacao.domain.exception.TokenInvalidoException;
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticavel;
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 
 class JwtTokenAdapterTests {
 

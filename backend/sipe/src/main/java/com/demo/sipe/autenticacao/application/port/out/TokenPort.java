@@ -2,7 +2,7 @@ package com.demo.sipe.autenticacao.application.port.out;
 
 import java.util.UUID;
 
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticavel;
 
 /**

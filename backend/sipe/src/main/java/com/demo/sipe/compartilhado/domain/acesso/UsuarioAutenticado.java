@@ -1,8 +1,6 @@
-package com.demo.sipe.autenticacao.domain.model;
+package com.demo.sipe.compartilhado.domain.acesso;
 
 import java.util.UUID;
-
-import com.demo.sipe.usuarios.domain.model.Perfil;
 
 /**
  * Identidade comprovada por um access token válido.

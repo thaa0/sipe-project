@@ -1,6 +1,6 @@
 package com.demo.sipe.autenticacao.application.port.in;
 
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 
 public interface ValidarAccessTokenUseCase {
 

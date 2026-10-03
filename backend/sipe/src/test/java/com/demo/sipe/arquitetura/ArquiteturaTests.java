@@ -13,7 +13,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.demo.sipe.autenticacao.domain.model.RequerPermissao;
+import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.core.importer.ImportOption;

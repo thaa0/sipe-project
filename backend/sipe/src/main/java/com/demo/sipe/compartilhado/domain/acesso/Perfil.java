@@ -1,4 +1,4 @@
-package com.demo.sipe.usuarios.domain.model;
+package com.demo.sipe.compartilhado.domain.acesso;
 
 /**
  * Perfis independentes (sem herança). O código é o valor usado na persistência e na API.
@@ -17,6 +17,13 @@ public enum Perfil {
 
     public String getCodigo() {
         return codigo;
+    }
+
+    /**
+     * Hierarquia de criação e gestão (Fonte §2): Admin gerencia Gestores e Gestor gerencia Inspetores.
+     */
+    public boolean gerencia(Perfil outro) {
+        return (this == ADMIN && outro == GESTOR) || (this == GESTOR && outro == INSPETOR);
     }
 
     public static Perfil deCodigo(String codigo) {

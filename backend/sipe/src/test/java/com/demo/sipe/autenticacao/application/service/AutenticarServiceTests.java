@@ -20,7 +20,7 @@ import com.demo.sipe.autenticacao.application.port.out.VerificadorSenhaPort;
 import com.demo.sipe.autenticacao.domain.exception.CredenciaisInvalidasException;
 import com.demo.sipe.autenticacao.domain.model.Sessao;
 import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticavel;
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 
 class AutenticarServiceTests {
 

@@ -3,7 +3,7 @@ package com.demo.sipe.usuarios.adapter.out.persistence;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 import com.demo.sipe.usuarios.domain.model.Usuario;
 
 import jakarta.persistence.Column;

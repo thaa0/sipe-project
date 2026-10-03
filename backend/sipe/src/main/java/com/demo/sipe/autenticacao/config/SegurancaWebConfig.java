@@ -24,7 +24,7 @@ import com.demo.sipe.autenticacao.adapter.in.web.AutorizacaoPorPermissaoManager;
 import com.demo.sipe.autenticacao.adapter.in.web.JwtAutenticacaoFiltro;
 import com.demo.sipe.autenticacao.application.port.in.AutorizarUseCase;
 import com.demo.sipe.autenticacao.application.port.in.ValidarAccessTokenUseCase;
-import com.demo.sipe.autenticacao.domain.model.RequerPermissao;
+import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
 import com.demo.sipe.compartilhado.adapter.in.web.erro.ErroResposta;
 import com.demo.sipe.compartilhado.adapter.in.web.erro.EscritorErroHttp;
 

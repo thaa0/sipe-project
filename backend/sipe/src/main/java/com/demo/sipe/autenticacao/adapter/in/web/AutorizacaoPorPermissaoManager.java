@@ -12,8 +12,8 @@ import org.springframework.security.authorization.AuthorizationResult;
 import org.springframework.security.core.Authentication;
 
 import com.demo.sipe.autenticacao.application.port.in.AutorizarUseCase;
-import com.demo.sipe.autenticacao.domain.model.RequerPermissao;
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 
 /**
  * Aplica {@link RequerPermissao} nas chamadas de método: lê a permissão exigida e consulta o caso de uso de

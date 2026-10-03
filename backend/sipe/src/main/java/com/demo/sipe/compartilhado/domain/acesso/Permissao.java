@@ -1,9 +1,7 @@
-package com.demo.sipe.autenticacao.domain.model;
+package com.demo.sipe.compartilhado.domain.acesso;
 
 import java.util.EnumSet;
 import java.util.Set;
-
-import com.demo.sipe.usuarios.domain.model.Perfil;
 
 /**
  * Matriz de permissões por perfil (Fonte da Verdade §2). Único ponto de configuração do controle de acesso.
@@ -17,13 +15,13 @@ public enum Permissao {
     GERENCIAR_REGRAS_VENCIMENTO(Perfil.ADMIN),
     CONFIGURAR_ANTECEDENCIA_ALERTA(Perfil.ADMIN),
     ENVIAR_PLANTA_BAIXA(Perfil.ADMIN),
-    CADASTRAR_GESTOR(Perfil.ADMIN),
+    GERENCIAR_GESTORES(Perfil.ADMIN), // cadastrar, listar, ativar e desativar
 
     // Admin e Gestor
     GERENCIAR_CHECKLIST(Perfil.ADMIN, Perfil.GESTOR),
 
     // Gestor
-    CADASTRAR_INSPETOR(Perfil.GESTOR),
+    GERENCIAR_INSPETORES(Perfil.GESTOR), // cadastrar, listar, ativar e desativar
     GERENCIAR_EXTINTORES(Perfil.GESTOR),
     POSICIONAR_EXTINTOR_PLANTA(Perfil.GESTOR),
     GERAR_ETIQUETAS(Perfil.GESTOR),

@@ -8,8 +8,8 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 
 /**
  * Autentica uma requisição do MockMvc com o mesmo principal que o filtro JWT produz.

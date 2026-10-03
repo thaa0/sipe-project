@@ -2,8 +2,11 @@ package com.demo.sipe.compartilhado.adapter.in.web.erro;
 
 import org.springframework.http.HttpStatus;
 
+import com.demo.sipe.compartilhado.domain.exception.AcessoNegadoException;
+import com.demo.sipe.compartilhado.domain.exception.ConflitoException;
 import com.demo.sipe.compartilhado.domain.exception.DominioException;
 import com.demo.sipe.compartilhado.domain.exception.NaoAutenticadoException;
+import com.demo.sipe.compartilhado.domain.exception.RecursoNaoEncontradoException;
 import com.demo.sipe.compartilhado.domain.exception.RegraNegocioException;
 
 /**
@@ -17,6 +20,15 @@ public final class StatusHttpDeExcecao {
     public static HttpStatus de(DominioException excecao) {
         if (excecao instanceof NaoAutenticadoException) {
             return HttpStatus.UNAUTHORIZED;
+        }
+        if (excecao instanceof AcessoNegadoException) {
+            return HttpStatus.FORBIDDEN;
+        }
+        if (excecao instanceof RecursoNaoEncontradoException) {
+            return HttpStatus.NOT_FOUND;
+        }
+        if (excecao instanceof ConflitoException) {
+            return HttpStatus.CONFLICT;
         }
         if (excecao instanceof RegraNegocioException) {
             return HttpStatus.UNPROCESSABLE_CONTENT;

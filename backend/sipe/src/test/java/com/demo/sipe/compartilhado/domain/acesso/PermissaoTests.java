@@ -1,8 +1,8 @@
-package com.demo.sipe.autenticacao.domain.model;
+package com.demo.sipe.compartilhado.domain.acesso;
 
-import static com.demo.sipe.usuarios.domain.model.Perfil.ADMIN;
-import static com.demo.sipe.usuarios.domain.model.Perfil.GESTOR;
-import static com.demo.sipe.usuarios.domain.model.Perfil.INSPETOR;
+import static com.demo.sipe.compartilhado.domain.acesso.Perfil.ADMIN;
+import static com.demo.sipe.compartilhado.domain.acesso.Perfil.GESTOR;
+import static com.demo.sipe.compartilhado.domain.acesso.Perfil.INSPETOR;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.EnumSet;
@@ -11,7 +11,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 
 /**
  * A matriz do código deve ser exatamente a da Fonte da Verdade §2 (perfis independentes, sem herança).
@@ -23,9 +23,9 @@ class PermissaoTests {
 			Map.entry(Permissao.GERENCIAR_REGRAS_VENCIMENTO, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.CONFIGURAR_ANTECEDENCIA_ALERTA, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.ENVIAR_PLANTA_BAIXA, EnumSet.of(ADMIN)),
-			Map.entry(Permissao.CADASTRAR_GESTOR, EnumSet.of(ADMIN)),
+			Map.entry(Permissao.GERENCIAR_GESTORES, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.GERENCIAR_CHECKLIST, EnumSet.of(ADMIN, GESTOR)),
-			Map.entry(Permissao.CADASTRAR_INSPETOR, EnumSet.of(GESTOR)),
+			Map.entry(Permissao.GERENCIAR_INSPETORES, EnumSet.of(GESTOR)),
 			Map.entry(Permissao.GERENCIAR_EXTINTORES, EnumSet.of(GESTOR)),
 			Map.entry(Permissao.POSICIONAR_EXTINTOR_PLANTA, EnumSet.of(GESTOR)),
 			Map.entry(Permissao.GERAR_ETIQUETAS, EnumSet.of(GESTOR)),
@@ -47,7 +47,7 @@ class PermissaoTests {
 	@Test
 	void semHerancaAdminNaoRegistraInspecaoNemCadastraInspetor() {
 		assertThat(Permissao.REGISTRAR_INSPECAO.permite(ADMIN)).isFalse();
-		assertThat(Permissao.CADASTRAR_INSPETOR.permite(ADMIN)).isFalse();
+		assertThat(Permissao.GERENCIAR_INSPETORES.permite(ADMIN)).isFalse();
 		assertThat(Permissao.ABRIR_OCORRENCIA.permite(ADMIN)).isFalse();
 	}
 

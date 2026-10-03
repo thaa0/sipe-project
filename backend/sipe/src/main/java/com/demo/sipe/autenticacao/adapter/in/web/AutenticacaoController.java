@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.demo.sipe.autenticacao.application.port.in.AutenticarUseCase;
 import com.demo.sipe.autenticacao.application.port.in.ConsultarUsuarioLogadoUseCase;
 import com.demo.sipe.autenticacao.application.port.in.RenovarSessaoUseCase;
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 
 import jakarta.validation.Valid;
 

@@ -11,7 +11,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.demo.sipe.autenticacao.application.port.in.ValidarAccessTokenUseCase;
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 import com.demo.sipe.compartilhado.adapter.in.web.erro.ErroResposta;
 import com.demo.sipe.compartilhado.adapter.in.web.erro.EscritorErroHttp;
 import com.demo.sipe.compartilhado.adapter.in.web.erro.StatusHttpDeExcecao;

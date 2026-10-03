@@ -2,7 +2,7 @@ package com.demo.sipe.autenticacao.domain.model;
 
 import java.util.UUID;
 
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 
 /**
  * Visão do usuário de que a autenticação precisa (inclui o hash para conferir a senha).

@@ -2,7 +2,7 @@ package com.demo.sipe.autenticacao.application.service;
 
 import com.demo.sipe.autenticacao.application.port.in.ValidarAccessTokenUseCase;
 import com.demo.sipe.autenticacao.application.port.out.TokenPort;
-import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticado;
+import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 
 /**
  * Valida o access token sem consultar o banco (stateless).

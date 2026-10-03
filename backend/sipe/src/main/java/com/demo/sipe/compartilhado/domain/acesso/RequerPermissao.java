@@ -1,4 +1,4 @@
-package com.demo.sipe.autenticacao.domain.model;
+package com.demo.sipe.compartilhado.domain.acesso;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

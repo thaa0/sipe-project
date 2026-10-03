@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.demo.sipe.usuarios.application.port.in.CriarAdminInicialUseCase;
 import com.demo.sipe.usuarios.application.port.out.CodificadorSenhaPort;
 import com.demo.sipe.usuarios.application.port.out.UsuarioRepositoryPort;
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 import com.demo.sipe.usuarios.domain.model.Usuario;
 
 public class CriarAdminInicialService implements CriarAdminInicialUseCase {

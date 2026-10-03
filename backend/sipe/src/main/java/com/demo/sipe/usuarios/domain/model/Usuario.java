@@ -4,6 +4,8 @@ import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
+
 /**
  * Usuário do sistema. A senha só existe aqui como hash.
  */

@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.demo.sipe.autenticacao.domain.model.Permissao;
-import com.demo.sipe.autenticacao.domain.model.RequerPermissao;
+import com.demo.sipe.compartilhado.domain.acesso.Permissao;
+import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
 
 /**
  * Controller só de teste: uma rota exclusiva de cada perfil e rotas compartilhadas. A permissão da classe vale
@@ -24,7 +24,7 @@ class AcessoTesteController {
 	}
 
 	@GetMapping("/gestor")
-	@RequerPermissao(Permissao.CADASTRAR_INSPETOR)
+	@RequerPermissao(Permissao.GERENCIAR_INSPETORES)
 	Map<String, String> gestor() {
 		return Map.of("rota", "gestor");
 	}

@@ -16,7 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.demo.sipe.TesteIntegracao;
 import com.demo.sipe.autenticacao.application.port.out.TokenPort;
 import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticavel;
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 
 /**
  * Matriz perfil × rota com tokens reais (filtro JWT + @RequerPermissao).

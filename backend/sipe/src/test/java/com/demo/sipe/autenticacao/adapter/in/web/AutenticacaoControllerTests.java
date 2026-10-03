@@ -26,7 +26,7 @@ import com.demo.sipe.autenticacao.adapter.out.jwt.JwtProperties;
 import com.demo.sipe.autenticacao.adapter.out.jwt.JwtTokenAdapter;
 import com.demo.sipe.autenticacao.domain.model.UsuarioAutenticavel;
 import com.demo.sipe.usuarios.application.port.out.UsuarioRepositoryPort;
-import com.demo.sipe.usuarios.domain.model.Perfil;
+import com.demo.sipe.compartilhado.domain.acesso.Perfil;
 import com.demo.sipe.usuarios.domain.model.Usuario;
 import com.jayway.jsonpath.JsonPath;
 
