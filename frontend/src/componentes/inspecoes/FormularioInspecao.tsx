@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { chamarApi, ErroApi } from "@/lib/cliente/api";
 import {
@@ -10,9 +10,9 @@ import {
   type InspecaoRegistrada,
   type StatusItem,
 } from "@/lib/cliente/modelos";
-import { FotoNaoPreparada, prepararFoto } from "@/lib/foto";
 import { agoraComFuso, hojeLocal, itensSemResposta, MENSAGEM_NAO_ENCONTRADO, type Resposta } from "@/lib/inspecao";
 
+import { CampoFoto } from "../CampoFoto";
 import estilos from "./FormularioInspecao.module.css";
 import { SeloStatusInspecao } from "./SeloStatusInspecao";
 
@@ -34,15 +34,11 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
   const [recarga, setRecarga] = useState<Manutencao>({ realizada: false, data: "" });
   const [teste, setTeste] = useState<Manutencao>({ realizada: false, data: "" });
   const [foto, setFoto] = useState<Blob | null>(null);
-  const [previa, setPrevia] = useState<string | null>(null);
   const [preparandoFoto, setPreparandoFoto] = useState(false);
-  const [erroFoto, setErroFoto] = useState<string | null>(null);
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [registrada, setRegistrada] = useState<InspecaoRegistrada | null>(null);
   const resumoErro = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => () => void (previa && URL.revokeObjectURL(previa)), [previa]);
 
   if (ids.length === 0) {
     return (
@@ -87,28 +83,6 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
       return novas;
     });
     setFaltando([]);
-  }
-
-  async function escolherFoto(arquivo: File | undefined) {
-    setErroFoto(null);
-    if (!arquivo) {
-      return;
-    }
-    setPreparandoFoto(true);
-    try {
-      const preparada = await prepararFoto(arquivo);
-      setFoto(preparada);
-      setPrevia(URL.createObjectURL(preparada));
-    } catch (erro) {
-      setErroFoto(erro instanceof FotoNaoPreparada ? erro.message : "Não foi possível usar esta foto.");
-    } finally {
-      setPreparandoFoto(false);
-    }
-  }
-
-  function removerFoto() {
-    setFoto(null);
-    setPrevia(null);
   }
 
   async function registrar(evento: React.FormEvent) {
@@ -264,41 +238,7 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
         {campoManutencao("recarga", "Recarga realizada", recarga, setRecarga)}
         {campoManutencao("teste", "Teste hidrostático realizado", teste, setTeste)}
 
-        <div className="campo">
-          <span className={estilos.rotulo}>
-            Foto <span className={estilos.opcional}>(opcional)</span>
-          </span>
-          {previa ? (
-            <div className={estilos.foto}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) */}
-              <img src={previa} alt="Prévia da foto anexada" />
-              <button type="button" className="botao botao-perigo-contorno" onClick={removerFoto}>
-                Remover foto
-              </button>
-            </div>
-          ) : (
-            <label className={`botao botao-secundario ${estilos.escolherFoto}`}>
-              {preparandoFoto ? "Preparando foto..." : "Tirar ou escolher foto"}
-              <input
-                type="file"
-                accept="image/*"
-                capture="environment"
-                className="visualmente-oculto"
-                disabled={preparandoFoto}
-                aria-describedby={erroFoto ? "erro-foto" : undefined}
-                onChange={(e) => {
-                  void escolherFoto(e.target.files?.[0]);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-          )}
-          {erroFoto && (
-            <span id="erro-foto" className="erro-campo">
-              {erroFoto}
-            </span>
-          )}
-        </div>
+        <CampoFoto aoMudar={setFoto} aoPreparar={setPreparandoFoto} />
       </section>
 
       <button type="submit" className={`botao botao-primario ${estilos.registrar}`} disabled={enviando || preparandoFoto}>

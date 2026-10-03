@@ -14,6 +14,7 @@ import com.demo.sipe.extintores.application.port.in.EditarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.in.ListarExtintoresNaPlantaUseCase;
 import com.demo.sipe.extintores.application.port.in.ListarExtintoresUseCase;
+import com.demo.sipe.extintores.application.port.in.MarcarPendenteRecargaUseCase;
 import com.demo.sipe.extintores.application.port.in.PosicionarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
 import com.demo.sipe.extintores.application.port.out.LeitorPlanilhaPort;
@@ -27,6 +28,7 @@ import com.demo.sipe.extintores.application.service.EditarExtintorService;
 import com.demo.sipe.extintores.application.service.ImportarExtintoresService;
 import com.demo.sipe.extintores.application.service.ListarExtintoresNaPlantaService;
 import com.demo.sipe.extintores.application.service.ListarExtintoresService;
+import com.demo.sipe.extintores.application.service.MarcarPendenteRecargaService;
 import com.demo.sipe.extintores.application.service.PosicionarExtintorService;
 
 /**
@@ -86,5 +88,10 @@ public class ExtintoresConfig {
     AplicarInspecaoNoExtintorUseCase aplicarInspecaoNoExtintorUseCase(ExtintorRepositoryPort extintores,
             ParametrosVencimentoPort parametros, Clock relogio, ZoneId fusoHorario) {
         return new AplicarInspecaoNoExtintorService(extintores, parametros, relogio, fusoHorario);
+    }
+
+    @Bean
+    MarcarPendenteRecargaUseCase marcarPendenteRecargaUseCase(ExtintorRepositoryPort extintores) {
+        return new MarcarPendenteRecargaService(extintores);
     }
 }

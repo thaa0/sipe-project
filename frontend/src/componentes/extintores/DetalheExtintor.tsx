@@ -90,6 +90,9 @@ export function DetalheExtintor({ inicial }: { inicial: Extintor }) {
         </Link>
         {extintor.ativo && (
           <>
+            <Link href={`/ocorrencias/nova?extintor=${extintor.id_extintor}`} className="botao botao-secundario">
+              Registrar ocorrência
+            </Link>
             <Link href={`/extintores/${extintor.id_extintor}/editar`} className="botao botao-primario">
               Editar
             </Link>

@@ -2,7 +2,6 @@ package com.demo.sipe.inspecoes.adapter.in.web;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.CacheControl;
@@ -19,17 +18,16 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.demo.sipe.compartilhado.adapter.in.web.ParteJson;
 import com.demo.sipe.compartilhado.domain.acesso.Permissao;
 import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
 import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
-import com.demo.sipe.compartilhado.domain.exception.DetalheErro;
 import com.demo.sipe.compartilhado.domain.foto.FotoJpeg;
 import com.demo.sipe.inspecoes.application.port.in.ConsultarInspecoesUseCase;
 import com.demo.sipe.inspecoes.application.port.in.RegistrarInspecaoUseCase;
 import com.demo.sipe.inspecoes.domain.exception.DadosInspecaoInvalidosException;
 import com.demo.sipe.inspecoes.domain.model.Inspecao;
 
-import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
@@ -91,15 +89,6 @@ class InspecoesController {
     }
 
     private DadosInspecaoRequisicao ler(String dados) {
-        try {
-            DadosInspecaoRequisicao requisicao = jsonMapper.readValue(dados, DadosInspecaoRequisicao.class);
-            if (requisicao == null) {
-                throw new IllegalArgumentException();
-            }
-            return requisicao;
-        } catch (JacksonException | IllegalArgumentException e) {
-            throw new DadosInspecaoInvalidosException(
-                    List.of(new DetalheErro("dados", "Os dados da inspeção não estão em JSON válido.")));
-        }
+        return ParteJson.ler(jsonMapper, dados, DadosInspecaoRequisicao.class, DadosInspecaoInvalidosException::new);
     }
 }

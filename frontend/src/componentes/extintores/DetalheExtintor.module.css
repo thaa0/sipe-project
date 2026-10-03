@@ -140,11 +140,12 @@
 
 .acoes {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--e-2);
 }
 
 .acoes > * {
-  flex: 1;
+  flex: 1 1 140px;
 }
 
 @media (min-width: 768px) {

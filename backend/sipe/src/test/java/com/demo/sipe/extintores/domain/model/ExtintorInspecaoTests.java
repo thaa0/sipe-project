@@ -59,4 +59,12 @@ class ExtintorInspecaoTests {
 		assertThat(pendente.inspecionado(new EfeitosInspecao(HOJE, HOJE, null), PARAMETROS, HOJE).getSituacao())
 				.isEqualTo(SituacaoExtintor.EM_DIA);
 	}
+
+	@Test
+	void usoEmergencialDeixaPendenteDeRecarga() {
+		Extintor pendente = extintor(SituacaoExtintor.EM_DIA, HOJE).pendenteDeRecarga();
+
+		assertThat(pendente.getSituacao()).isEqualTo(SituacaoExtintor.PENDENTE_RECARGA);
+		assertThat(pendente.isAtivo()).isTrue();
+	}
 }

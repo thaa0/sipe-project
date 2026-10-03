@@ -131,3 +131,12 @@ export type DetalheInspecao = {
   criado_em: string;
   itens: { id_item_checklist: string; descricao_item: string; status: StatusItem; observacao: string | null }[];
 };
+
+export type TipoOcorrencia = "uso_emergencial" | "dano" | "extravio_furto" | "outro";
+
+export const NOME_TIPO_OCORRENCIA: Record<TipoOcorrencia, string> = {
+  uso_emergencial: "Uso emergencial",
+  dano: "Dano",
+  extravio_furto: "Extravio ou furto",
+  outro: "Outro",
+};

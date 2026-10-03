@@ -129,6 +129,13 @@ public final class Extintor {
         return posicaoX != null && posicaoY != null;
     }
 
+    /** Após uso emergencial (ocorrência): fica "pendente de recarga" até a recarga ser informada numa inspeção. */
+    public Extintor pendenteDeRecarga() {
+        return new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,
+                dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao, posicaoX, posicaoY,
+                SituacaoExtintor.PENDENTE_RECARGA, ativo, criadoEm);
+    }
+
     /**
      * Extintor fora de uso. Nada é apagado: o histórico de inspeções e ocorrências continua. Não há reativação no MVP.
      */

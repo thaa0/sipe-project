@@ -44,6 +44,7 @@ describe("DetalheExtintor", () => {
     expect(screen.getByText("Não houve")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "QR code do extintor EXT-010" })).toHaveAttribute("src", "/api/extintores/abc/qrcode");
     expect(screen.getByRole("link", { name: "Editar" })).toHaveAttribute("href", "/extintores/abc/editar");
+    expect(screen.getByRole("link", { name: "Registrar ocorrência" })).toHaveAttribute("href", "/ocorrencias/nova?extintor=abc");
     expect(screen.getByRole("link", { name: "Histórico de inspeções" })).toHaveAttribute("href", "/inspecoes/historico/abc");
   });
 
@@ -56,6 +57,7 @@ describe("DetalheExtintor", () => {
 
     expect(await screen.findByText("Desativado")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Editar" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Registrar ocorrência" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Histórico de inspeções" })).toHaveAttribute("href", "/inspecoes/historico/abc");
   });
 });

@@ -71,3 +71,9 @@
   font-size: var(--t-sm);
   font-weight: 600;
 }
+
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e-4);
+}

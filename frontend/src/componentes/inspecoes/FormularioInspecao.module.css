@@ -156,10 +156,6 @@
   color: var(--texto-suave);
 }
 
-.rotulo {
-  font-weight: 600;
-}
-
 .final {
   display: grid;
   gap: var(--e-4);
@@ -183,29 +179,6 @@
   width: 22px;
   height: 22px;
   accent-color: var(--acao);
-}
-
-.escolherFoto {
-  justify-self: start;
-  cursor: pointer;
-}
-
-.escolherFoto:focus-within {
-  outline: 3px solid var(--cor-foco);
-  outline-offset: 2px;
-}
-
-.foto {
-  display: grid;
-  gap: var(--e-2);
-  justify-items: start;
-}
-
-.foto img {
-  max-width: 100%;
-  max-height: 240px;
-  border-radius: var(--raio-controle);
-  border: 1px solid var(--borda);
 }
 
 .registrar {

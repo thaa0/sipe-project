@@ -13,9 +13,14 @@ export function ContextoInspecao({ contexto }: { contexto: Contexto }) {
         <Link href="/inspecoes/escanear" className="link-voltar">
           Escanear outro
         </Link>
-        <Link href={`/inspecoes/historico/${contexto.id_extintor}`} className={estilos.historico}>
-          Ver inspeções anteriores
-        </Link>
+        <div className={estilos.atalhos}>
+          <Link href={`/inspecoes/historico/${contexto.id_extintor}`} className={estilos.historico}>
+            Ver inspeções anteriores
+          </Link>
+          <Link href={`/ocorrencias/nova?extintor=${contexto.id_extintor}`} className={estilos.historico}>
+            Registrar ocorrência
+          </Link>
+        </div>
       </div>
 
       <header className={`cartao ${estilos.extintor}`}>
