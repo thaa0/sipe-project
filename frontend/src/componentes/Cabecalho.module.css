@@ -9,7 +9,7 @@
 }
 
 .barra {
-  max-width: var(--largura-conteudo);
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   align-items: center;

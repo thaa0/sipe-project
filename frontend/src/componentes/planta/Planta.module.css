@@ -205,3 +205,127 @@
   gap: 8px;
   margin-top: 12px;
 }
+
+/* Visualizar (SIPE-18) */
+.mapa {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .mapaComPainel {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.pino,
+.pinoLegenda {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  color: #fff;
+  font-weight: 900;
+  line-height: 1;
+  background: var(--verde-if);
+}
+
+.pino {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+
+.pino[aria-pressed="true"] {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+.pinoLegenda {
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  border-width: 2px;
+}
+
+.pino[data-situacao="vencido"],
+.pinoLegenda[data-situacao="vencido"] {
+  background: var(--vermelho-extintor);
+}
+
+.pino[data-situacao="pendente_recarga"],
+.pinoLegenda[data-situacao="pendente_recarga"] {
+  background: #c99a06;
+}
+
+.legendaSituacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.legendaSituacoes li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.painel {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.painelCabecalho {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.painelCabecalho h2 {
+  font-size: 1.3rem;
+}
+
+.fechar {
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--texto-suave);
+  background: none;
+  border: none;
+  border-radius: var(--raio-pequeno);
+  cursor: pointer;
+}
+
+.resumo {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.resumo dt {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.resumo dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}

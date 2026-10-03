@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { MetadadosPlanta } from "@/lib/cliente/modelos";
 
 import { TituloPagina } from "../TituloPagina";
+import { MapaPlanta } from "./MapaPlanta";
 import estilos from "./Planta.module.css";
 import { Posicionamento } from "./Posicionamento";
 
@@ -40,14 +41,7 @@ export function VisualizacaoPlanta({ metadados }: { metadados: MetadadosPlanta |
           </button>
         ))}
       </div>
-      {modo === "posicionar" ? (
-        <Posicionamento urlImagem={urlImagem} />
-      ) : (
-        <div className={`cartao ${estilos.quadro}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- imagem da API via BFF, com sessão */}
-          <img src={urlImagem} alt="Planta baixa do campus" className={estilos.imagem} />
-        </div>
-      )}
+      {modo === "posicionar" ? <Posicionamento urlImagem={urlImagem} /> : <MapaPlanta urlImagem={urlImagem} />}
     </>
   );
 }

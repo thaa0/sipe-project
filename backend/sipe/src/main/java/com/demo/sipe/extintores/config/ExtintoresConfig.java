@@ -11,6 +11,7 @@ import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.DesativarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.EditarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
+import com.demo.sipe.extintores.application.port.in.ListarExtintoresNaPlantaUseCase;
 import com.demo.sipe.extintores.application.port.in.ListarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.in.PosicionarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
@@ -22,6 +23,7 @@ import com.demo.sipe.extintores.application.service.ConsultarExtintorService;
 import com.demo.sipe.extintores.application.service.DesativarExtintorService;
 import com.demo.sipe.extintores.application.service.EditarExtintorService;
 import com.demo.sipe.extintores.application.service.ImportarExtintoresService;
+import com.demo.sipe.extintores.application.service.ListarExtintoresNaPlantaService;
 import com.demo.sipe.extintores.application.service.ListarExtintoresService;
 import com.demo.sipe.extintores.application.service.PosicionarExtintorService;
 
@@ -71,5 +73,10 @@ public class ExtintoresConfig {
     PosicionarExtintorUseCase posicionarExtintorUseCase(ExtintorRepositoryPort extintores, PlantaBaixaPort planta,
             ParametrosVencimentoPort parametros) {
         return new PosicionarExtintorService(extintores, planta, parametros);
+    }
+
+    @Bean
+    ListarExtintoresNaPlantaUseCase listarExtintoresNaPlantaUseCase(ExtintorRepositoryPort extintores) {
+        return new ListarExtintoresNaPlantaService(extintores);
     }
 }

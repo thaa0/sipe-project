@@ -94,6 +94,12 @@ h3 {
   box-shadow: var(--foco);
 }
 
+/* Elementos que só recebem foco por código (ex.: título de um painel recém-aberto, para leitores de tela). */
+[tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 /* Utilitários de formulário e botões, usados em todas as telas. */
 .campo {
   display: grid;

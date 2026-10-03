@@ -75,3 +75,11 @@ export type PaginaExtintores = {
 };
 
 export type MetadadosPlanta = { tipo_mime: string; tamanho_bytes: number; atualizado_em: string };
+
+export type MarcadorPlanta = {
+  id_extintor: string;
+  cod_extintor: string;
+  posicao_x: number;
+  posicao_y: number;
+  situacao: SituacaoExtintor;
+};
