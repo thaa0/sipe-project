@@ -13,25 +13,25 @@ class FonteCargaInicialAmbienteAdapterTests {
 	@Test
 	void valoresValidosSaoConvertidos() {
 		var fonte = new FonteCargaInicialAmbienteAdapter(
-				new CargaInicialProperties("Admin", "admin@ifba.edu.br", "senha", " 30 ", "0"));
+				new CargaInicialProperties("Admin", "admin@ifba.edu.br", "senha", " 30 ", "1"));
 
 		ValoresCargaInicial valores = fonte.ler(true, true);
 
 		assertThat(valores.admin().email()).isEqualTo("admin@ifba.edu.br");
 		assertThat(valores.configuracao().frequenciaInspecaoDias()).isEqualTo(30);
-		assertThat(valores.configuracao().diasAntecedenciaAlerta()).isZero();
+		assertThat(valores.configuracao().diasAntecedenciaAlerta()).isEqualTo(1);
 	}
 
 	@Test
 	void acumulaTodosOsProblemasNumaUnicaFalha() {
-		var fonte = new FonteCargaInicialAmbienteAdapter(new CargaInicialProperties(" ", "sem-arroba", null, "abc", "-2"));
+		var fonte = new FonteCargaInicialAmbienteAdapter(new CargaInicialProperties(" ", "sem-arroba", null, "abc", "0"));
 
 		assertThatThrownBy(() -> fonte.ler(true, true))
 				.isInstanceOf(CargaInicialException.class)
 				.extracting("problemas").asList()
 				.containsExactly("SIPE_ADMIN_NOME não definida", "SIPE_ADMIN_SENHA não definida",
 						"SIPE_ADMIN_EMAIL não é um e-mail válido", "SIPE_FREQUENCIA_INSPECAO_DIAS deve ser um número inteiro",
-						"SIPE_DIAS_ANTECEDENCIA_ALERTA deve ser maior ou igual a 0");
+						"SIPE_DIAS_ANTECEDENCIA_ALERTA deve ser maior ou igual a 1");
 	}
 
 	@Test

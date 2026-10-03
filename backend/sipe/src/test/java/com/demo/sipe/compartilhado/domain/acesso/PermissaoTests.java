@@ -21,7 +21,6 @@ class PermissaoTests {
 	private static final Map<Permissao, Set<Perfil>> MATRIZ_ESPERADA = Map.ofEntries(
 			Map.entry(Permissao.CONFIGURAR_INSTANCIA, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.GERENCIAR_REGRAS_VENCIMENTO, EnumSet.of(ADMIN)),
-			Map.entry(Permissao.CONFIGURAR_ANTECEDENCIA_ALERTA, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.ENVIAR_PLANTA_BAIXA, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.GERENCIAR_GESTORES, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.CONSULTAR_REGRAS_VENCIMENTO, EnumSet.of(ADMIN, GESTOR)),

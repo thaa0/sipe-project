@@ -5,18 +5,18 @@ import java.time.OffsetDateTime;
 
 import org.springframework.transaction.annotation.Transactional;
 
-import com.demo.sipe.configuracao.application.port.in.AtualizarFrequenciaInspecaoUseCase;
+import com.demo.sipe.configuracao.application.port.in.AtualizarConfiguracaoUseCase;
 import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCase;
 import com.demo.sipe.configuracao.application.port.out.ConfiguracaoRepositoryPort;
 import com.demo.sipe.configuracao.domain.model.Configuracao;
 
-public class AtualizarFrequenciaInspecaoService implements AtualizarFrequenciaInspecaoUseCase {
+public class AtualizarConfiguracaoService implements AtualizarConfiguracaoUseCase {
 
     private final ConsultarConfiguracaoUseCase consultarConfiguracao;
     private final ConfiguracaoRepositoryPort configuracaoRepository;
     private final Clock relogio;
 
-    public AtualizarFrequenciaInspecaoService(ConsultarConfiguracaoUseCase consultarConfiguracao,
+    public AtualizarConfiguracaoService(ConsultarConfiguracaoUseCase consultarConfiguracao,
             ConfiguracaoRepositoryPort configuracaoRepository, Clock relogio) {
         this.consultarConfiguracao = consultarConfiguracao;
         this.configuracaoRepository = configuracaoRepository;
@@ -25,9 +25,10 @@ public class AtualizarFrequenciaInspecaoService implements AtualizarFrequenciaIn
 
     @Override
     @Transactional
-    public Configuracao atualizar(Integer frequenciaInspecaoDias) {
+    public Configuracao atualizar(AtualizarConfiguracaoComando comando) {
         Configuracao configuracao = consultarConfiguracao.consultar();
-        configuracao.alterarFrequenciaInspecao(frequenciaInspecaoDias, OffsetDateTime.now(relogio));
+        configuracao.alterar(comando.frequenciaInspecaoDias(), comando.diasAntecedenciaAlerta(),
+                OffsetDateTime.now(relogio));
         return configuracaoRepository.salvar(configuracao);
     }
 }

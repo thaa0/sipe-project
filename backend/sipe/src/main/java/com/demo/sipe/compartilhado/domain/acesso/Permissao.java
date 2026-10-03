@@ -11,9 +11,8 @@ import java.util.Set;
 public enum Permissao {
 
     // Admin
-    CONFIGURAR_INSTANCIA(Perfil.ADMIN),
+    CONFIGURAR_INSTANCIA(Perfil.ADMIN), // intervalo de inspeção e antecedência do alerta
     GERENCIAR_REGRAS_VENCIMENTO(Perfil.ADMIN),
-    CONFIGURAR_ANTECEDENCIA_ALERTA(Perfil.ADMIN),
     ENVIAR_PLANTA_BAIXA(Perfil.ADMIN),
     GERENCIAR_GESTORES(Perfil.ADMIN), // cadastrar, listar, ativar e desativar
 

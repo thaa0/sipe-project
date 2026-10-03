@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.demo.sipe.configuracao.adapter.out.ambiente.CargaInicialProperties;
-import com.demo.sipe.configuracao.application.port.in.AtualizarFrequenciaInspecaoUseCase;
+import com.demo.sipe.configuracao.application.port.in.AtualizarConfiguracaoUseCase;
 import com.demo.sipe.configuracao.application.port.in.AtualizarRegraVencimentoUseCase;
 import com.demo.sipe.configuracao.application.port.in.ConsultarRegrasVencimentoUseCase;
 import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCase;
@@ -16,7 +16,7 @@ import com.demo.sipe.configuracao.application.port.out.AdminInicialPort;
 import com.demo.sipe.configuracao.application.port.out.ConfiguracaoRepositoryPort;
 import com.demo.sipe.configuracao.application.port.out.FonteCargaInicialPort;
 import com.demo.sipe.configuracao.application.port.out.RegraVencimentoRepositoryPort;
-import com.demo.sipe.configuracao.application.service.AtualizarFrequenciaInspecaoService;
+import com.demo.sipe.configuracao.application.service.AtualizarConfiguracaoService;
 import com.demo.sipe.configuracao.application.service.AtualizarRegraVencimentoService;
 import com.demo.sipe.configuracao.application.service.CargaInicialService;
 import com.demo.sipe.configuracao.application.service.ConsultarConfiguracaoService;
@@ -35,10 +35,10 @@ public class ConfiguracaoConfig {
     }
 
     @Bean
-    AtualizarFrequenciaInspecaoUseCase atualizarFrequenciaInspecaoUseCase(
+    AtualizarConfiguracaoUseCase atualizarConfiguracaoUseCase(
             ConsultarConfiguracaoUseCase consultarConfiguracao, ConfiguracaoRepositoryPort configuracaoRepository,
             Clock relogio) {
-        return new AtualizarFrequenciaInspecaoService(consultarConfiguracao, configuracaoRepository, relogio);
+        return new AtualizarConfiguracaoService(consultarConfiguracao, configuracaoRepository, relogio);
     }
 
     @Bean

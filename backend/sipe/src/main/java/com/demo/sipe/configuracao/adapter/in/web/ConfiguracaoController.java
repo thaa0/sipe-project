@@ -1,5 +1,7 @@
 package com.demo.sipe.configuracao.adapter.in.web;
 
+import static com.demo.sipe.compartilhado.adapter.in.web.CamposJson.inteiroOpcional;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -8,8 +10,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.demo.sipe.compartilhado.domain.acesso.Permissao;
 import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
-import com.demo.sipe.configuracao.application.port.in.AtualizarFrequenciaInspecaoUseCase;
+import com.demo.sipe.configuracao.application.port.in.AtualizarConfiguracaoUseCase;
+import com.demo.sipe.configuracao.application.port.in.AtualizarConfiguracaoUseCase.AtualizarConfiguracaoComando;
 import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCase;
+import com.demo.sipe.configuracao.domain.exception.ConfiguracaoInvalidaException;
+
+import tools.jackson.databind.JsonNode;
 
 @RestController
 @RequestMapping("/api/v1/configuracao")
@@ -17,12 +23,12 @@ import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCa
 class ConfiguracaoController {
 
     private final ConsultarConfiguracaoUseCase consultarConfiguracao;
-    private final AtualizarFrequenciaInspecaoUseCase atualizarFrequenciaInspecao;
+    private final AtualizarConfiguracaoUseCase atualizarConfiguracao;
 
     ConfiguracaoController(ConsultarConfiguracaoUseCase consultarConfiguracao,
-            AtualizarFrequenciaInspecaoUseCase atualizarFrequenciaInspecao) {
+            AtualizarConfiguracaoUseCase atualizarConfiguracao) {
         this.consultarConfiguracao = consultarConfiguracao;
-        this.atualizarFrequenciaInspecao = atualizarFrequenciaInspecao;
+        this.atualizarConfiguracao = atualizarConfiguracao;
     }
 
     @GetMapping
@@ -30,8 +36,16 @@ class ConfiguracaoController {
         return ConfiguracaoResposta.de(consultarConfiguracao.consultar());
     }
 
+    /**
+     * Atualização parcial: aceita frequencia_inspecao_dias e/ou dias_antecedencia_alerta.
+     */
     @PatchMapping
-    ConfiguracaoResposta atualizar(@RequestBody AtualizarConfiguracaoRequisicao requisicao) {
-        return ConfiguracaoResposta.de(atualizarFrequenciaInspecao.atualizar(requisicao.frequenciaInspecaoDias()));
+    ConfiguracaoResposta atualizar(@RequestBody JsonNode corpo) {
+        Integer frequencia = inteiroOpcional(corpo, "frequencia_inspecao_dias", ConfiguracaoInvalidaException::doCampo)
+                .orElse(null);
+        Integer antecedencia = inteiroOpcional(corpo, "dias_antecedencia_alerta",
+                ConfiguracaoInvalidaException::doCampo).orElse(null);
+        return ConfiguracaoResposta.de(
+                atualizarConfiguracao.atualizar(new AtualizarConfiguracaoComando(frequencia, antecedencia)));
     }
 }
