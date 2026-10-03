@@ -129,6 +129,21 @@ public final class Extintor {
         return posicaoX != null && posicaoY != null;
     }
 
+    /**
+     * Situação atualizada pela passagem do tempo (rotina diária, RF14): vencido se algum vencimento passou; senão em
+     * dia. "Pendente de recarga" (vinda de ocorrência) não é sobrescrita.
+     */
+    public Extintor comSituacaoEm(Vencimentos vencimentos, LocalDate hoje) {
+        if (situacao == SituacaoExtintor.PENDENTE_RECARGA) {
+            return this;
+        }
+        SituacaoExtintor nova = situacaoPorVencimentos(vencimentos, hoje);
+        return nova == situacao ? this
+                : new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,
+                        dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao, posicaoX, posicaoY, nova, ativo,
+                        criadoEm);
+    }
+
     /** Após uso emergencial (ocorrência): fica "pendente de recarga" até a recarga ser informada numa inspeção. */
     public Extintor pendenteDeRecarga() {
         return new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,

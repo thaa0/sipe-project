@@ -6,6 +6,7 @@ import java.time.ZoneId;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import com.demo.sipe.extintores.application.port.in.AcompanharVencimentosUseCase;
 import com.demo.sipe.extintores.application.port.in.AplicarInspecaoNoExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.CadastrarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
@@ -20,6 +21,7 @@ import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
 import com.demo.sipe.extintores.application.port.out.LeitorPlanilhaPort;
 import com.demo.sipe.extintores.application.port.out.ParametrosVencimentoPort;
 import com.demo.sipe.extintores.application.port.out.PlantaBaixaPort;
+import com.demo.sipe.extintores.application.service.AcompanharVencimentosService;
 import com.demo.sipe.extintores.application.service.AplicarInspecaoNoExtintorService;
 import com.demo.sipe.extintores.application.service.CadastrarExtintorService;
 import com.demo.sipe.extintores.application.service.ConsultarExtintorService;
@@ -93,5 +95,11 @@ public class ExtintoresConfig {
     @Bean
     MarcarPendenteRecargaUseCase marcarPendenteRecargaUseCase(ExtintorRepositoryPort extintores) {
         return new MarcarPendenteRecargaService(extintores);
+    }
+
+    @Bean
+    AcompanharVencimentosUseCase acompanharVencimentosUseCase(ExtintorRepositoryPort extintores,
+            ParametrosVencimentoPort parametros, Clock relogio, ZoneId fusoHorario) {
+        return new AcompanharVencimentosService(extintores, parametros, relogio, fusoHorario);
     }
 }

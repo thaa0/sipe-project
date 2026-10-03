@@ -6,10 +6,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableAsync;
 
+import com.demo.sipe.notificacao.application.port.in.NotificarAlertasVencimentoUseCase;
 import com.demo.sipe.notificacao.application.port.in.NotificarOcorrenciaUseCase;
 import com.demo.sipe.notificacao.application.port.out.EnvioEmailPort;
 import com.demo.sipe.notificacao.application.port.out.ExtintoresNotificacaoPort;
 import com.demo.sipe.notificacao.application.port.out.UsuariosNotificacaoPort;
+import com.demo.sipe.notificacao.application.service.NotificarAlertasVencimentoService;
 import com.demo.sipe.notificacao.application.service.NotificarOcorrenciaService;
 
 /**
@@ -24,5 +26,11 @@ public class NotificacaoConfig {
     NotificarOcorrenciaUseCase notificarOcorrenciaUseCase(UsuariosNotificacaoPort usuarios,
             ExtintoresNotificacaoPort extintores, EnvioEmailPort envio, ZoneId fusoHorario) {
         return new NotificarOcorrenciaService(usuarios, extintores, envio, fusoHorario);
+    }
+
+    @Bean
+    NotificarAlertasVencimentoUseCase notificarAlertasVencimentoUseCase(UsuariosNotificacaoPort usuarios,
+            EnvioEmailPort envio) {
+        return new NotificarAlertasVencimentoService(usuarios, envio);
     }
 }

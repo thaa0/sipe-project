@@ -68,6 +68,11 @@ class ExtintorPersistenceAdapter implements ExtintorRepositoryPort {
     }
 
     @Override
+    public List<Extintor> listarAtivos() {
+        return jpaRepository.findByAtivoTrueOrderByCodExtintor().stream().map(ExtintorJpaEntity::paraDominio).toList();
+    }
+
+    @Override
     public Pagina<Extintor> listar(FiltroExtintores filtro, Paginacao paginacao) {
         Page<ExtintorJpaEntity> pagina = jpaRepository.findAll(ExtintorEspecificacoes.de(filtro),
                 PageRequest.of(paginacao.numero() - 1, paginacao.tamanho(), Sort.by("codExtintor")));

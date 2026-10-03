@@ -54,6 +54,9 @@ management:
       show-details: never
 
 sipe:
+  alertas:
+    # Rotina diária de alertas de vencimento (segundo minuto hora dia mês dia-da-semana), no fuso do campus.
+    cron: ${SIPE_ALERTAS_CRON:0 0 7 * * *}
   email:
     remetente: ${SMTP_REMETENTE:SIPE <nao-responda@sipe.local>}
   etiquetas:

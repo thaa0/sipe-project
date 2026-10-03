@@ -29,6 +29,9 @@ public interface ExtintorRepositoryPort {
 
     List<Extintor> listarAtivosPosicionados();
 
+    /** Todos os ativos, em ordem de código (rotina diária de vencimentos). */
+    List<Extintor> listarAtivos();
+
     /** Em ordem crescente de código. */
     Pagina<Extintor> listar(FiltroExtintores filtro, Paginacao paginacao);
 
