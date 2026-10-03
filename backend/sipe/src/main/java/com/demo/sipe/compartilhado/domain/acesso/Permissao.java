@@ -32,6 +32,7 @@ public enum Permissao {
 
     // Gestor e Inspetor
     ABRIR_OCORRENCIA(Perfil.GESTOR, Perfil.INSPETOR),
+    CONSULTAR_INSPECOES(Perfil.GESTOR, Perfil.INSPETOR), // histórico, somente leitura
 
     // Inspetor (inclui sincronização offline e registro de recarga/teste hidrostático)
     REGISTRAR_INSPECAO(Perfil.INSPETOR);

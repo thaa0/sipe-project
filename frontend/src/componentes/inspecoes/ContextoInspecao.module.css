@@ -54,3 +54,20 @@
     grid-column: auto;
   }
 }
+
+.navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.historico {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-min);
+  color: var(--acao);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}

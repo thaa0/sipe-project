@@ -32,6 +32,7 @@ class PermissaoTests {
 			Map.entry(Permissao.GERAR_ETIQUETAS, EnumSet.of(GESTOR)),
 			Map.entry(Permissao.CONSULTAR_CHECKLIST, EnumSet.of(ADMIN, GESTOR, INSPETOR)),
 			Map.entry(Permissao.ABRIR_OCORRENCIA, EnumSet.of(GESTOR, INSPETOR)),
+			Map.entry(Permissao.CONSULTAR_INSPECOES, EnumSet.of(GESTOR, INSPETOR)),
 			Map.entry(Permissao.REGISTRAR_INSPECAO, EnumSet.of(INSPETOR)));
 
 	@Test

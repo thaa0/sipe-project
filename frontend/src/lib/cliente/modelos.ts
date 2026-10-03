@@ -106,3 +106,28 @@ export type StatusGeral = "conforme" | "nao_conforme";
 
 /** Resposta do registro de inspeção (SIPE-21). */
 export type InspecaoRegistrada = { id_inspecao: string; status_geral: StatusGeral };
+
+/** Página do histórico de inspeções de um extintor (SIPE-22). */
+export type HistoricoInspecoes = {
+  extintor: { id_extintor: string; cod_extintor: string };
+  itens: { id_inspecao: string; data_inspecao: string; inspetor: { nome: string }; status_geral: StatusGeral }[];
+  pagina: number;
+  tamanho: number;
+  total: number;
+  total_paginas: number;
+};
+
+/** Inspeção completa: itens com o texto da época (SIPE-22). */
+export type DetalheInspecao = {
+  id_inspecao: string;
+  extintor: { id_extintor: string; cod_extintor: string };
+  inspetor: { nome: string };
+  data_inspecao: string;
+  status_geral: StatusGeral;
+  observacao_geral: string | null;
+  recarga_realizada_em: string | null;
+  teste_hidrostatico_realizado_em: string | null;
+  tem_foto: boolean;
+  criado_em: string;
+  itens: { id_item_checklist: string; descricao_item: string; status: StatusItem; observacao: string | null }[];
+};

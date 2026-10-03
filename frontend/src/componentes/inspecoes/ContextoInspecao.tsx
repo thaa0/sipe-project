@@ -9,9 +9,14 @@ import { FormularioInspecao } from "./FormularioInspecao";
 export function ContextoInspecao({ contexto }: { contexto: Contexto }) {
   return (
     <div className={estilos.contexto}>
-      <Link href="/inspecoes/escanear" className="link-voltar">
-        Escanear outro
-      </Link>
+      <div className={estilos.navegacao}>
+        <Link href="/inspecoes/escanear" className="link-voltar">
+          Escanear outro
+        </Link>
+        <Link href={`/inspecoes/historico/${contexto.id_extintor}`} className={estilos.historico}>
+          Ver inspeções anteriores
+        </Link>
+      </div>
 
       <header className={`cartao ${estilos.extintor}`}>
         <p className={estilos.rotulo}>Inspeção do extintor</p>

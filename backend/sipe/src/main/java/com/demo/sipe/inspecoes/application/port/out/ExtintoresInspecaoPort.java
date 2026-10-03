@@ -15,6 +15,9 @@ public interface ExtintoresInspecaoPort {
 
     Optional<ExtintorInspecionavel> ativoPorCodigo(String codExtintor);
 
+    /** Código do extintor, ativo ou desativado (o histórico continua após a desativação). */
+    Optional<String> codigoDe(UUID idExtintor);
+
     /**
      * Leva a inspeção ao extintor: datas de inspeção, recarga e teste (só avançam) e situação recalculada.
      * Recarga e teste podem ser nulos (não informados).

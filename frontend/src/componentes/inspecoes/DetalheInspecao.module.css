@@ -1,0 +1,134 @@
+.detalhe {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 720px;
+}
+
+.cabecalho h1 {
+  font-size: var(--t-xl);
+}
+
+.rotulo {
+  margin: 0 0 var(--e-1);
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resultado {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin: var(--e-2) 0 0;
+  font-weight: 600;
+}
+
+.dados {
+  display: grid;
+  gap: var(--e-2);
+  margin: var(--e-4) 0 0;
+}
+
+.dados div {
+  min-width: 0;
+  padding: var(--e-3);
+  background: var(--superficie-2);
+  border-radius: var(--raio-controle);
+}
+
+.dados dt {
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+}
+
+.dados dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .dados {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.subtitulo {
+  margin-bottom: var(--e-3);
+  font-size: var(--t-md);
+  font-weight: 700;
+}
+
+.itens {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--e-1) var(--e-3);
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.descricao {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.observacao {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--e-2) var(--e-3);
+  background: var(--superficie-2);
+  border-radius: var(--raio-controle);
+  font-size: var(--t-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.final {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.final .subtitulo {
+  margin-bottom: 0;
+}
+
+.textoLivre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.foto {
+  display: grid;
+  gap: var(--e-1);
+  justify-items: start;
+  color: var(--acao);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.foto img {
+  max-width: 100%;
+  max-height: 320px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-controle);
+}
+
+.foto:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}

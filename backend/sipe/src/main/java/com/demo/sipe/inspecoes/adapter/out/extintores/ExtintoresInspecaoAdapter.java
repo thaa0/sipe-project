@@ -38,6 +38,11 @@ class ExtintoresInspecaoAdapter implements ExtintoresInspecaoPort {
     }
 
     @Override
+    public Optional<String> codigoDe(UUID idExtintor) {
+        return consultarExtintor.buscarPorId(idExtintor).map(d -> d.extintor().getCodExtintor());
+    }
+
+    @Override
     public void aplicarInspecao(UUID idExtintor, LocalDate dataInspecao, LocalDate recargaRealizadaEm,
             LocalDate testeHidrostaticoRealizadoEm) {
         aplicarInspecao.aplicar(idExtintor,

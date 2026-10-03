@@ -44,9 +44,10 @@ describe("DetalheExtintor", () => {
     expect(screen.getByText("Não houve")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "QR code do extintor EXT-010" })).toHaveAttribute("src", "/api/extintores/abc/qrcode");
     expect(screen.getByRole("link", { name: "Editar" })).toHaveAttribute("href", "/extintores/abc/editar");
+    expect(screen.getByRole("link", { name: "Histórico de inspeções" })).toHaveAttribute("href", "/inspecoes/historico/abc");
   });
 
-  it("depois de desativar mostra o selo e some com as ações", async () => {
+  it("depois de desativar mostra o selo e some com editar e desativar, mantendo o histórico", async () => {
     fetchMock.mockResolvedValueOnce(json({ ...EXTINTOR, ativo: false }));
     render(<DetalheExtintor inicial={EXTINTOR} />);
 
@@ -55,5 +56,6 @@ describe("DetalheExtintor", () => {
 
     expect(await screen.findByText("Desativado")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Editar" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Histórico de inspeções" })).toHaveAttribute("href", "/inspecoes/historico/abc");
   });
 });

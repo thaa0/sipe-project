@@ -1,11 +1,17 @@
 package com.demo.sipe.inspecoes.adapter.in.web;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.List;
+import java.util.UUID;
 
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -17,6 +23,8 @@ import com.demo.sipe.compartilhado.domain.acesso.Permissao;
 import com.demo.sipe.compartilhado.domain.acesso.RequerPermissao;
 import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 import com.demo.sipe.compartilhado.domain.exception.DetalheErro;
+import com.demo.sipe.compartilhado.domain.foto.FotoJpeg;
+import com.demo.sipe.inspecoes.application.port.in.ConsultarInspecoesUseCase;
 import com.demo.sipe.inspecoes.application.port.in.RegistrarInspecaoUseCase;
 import com.demo.sipe.inspecoes.domain.exception.DadosInspecaoInvalidosException;
 import com.demo.sipe.inspecoes.domain.model.Inspecao;
@@ -25,7 +33,8 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Registro de inspeção (SIPE-21). Inspeções são imutáveis: não há PUT, PATCH nem DELETE.
+ * Registro (SIPE-21, Inspetor) e consulta (SIPE-22, Gestor e Inspetor) de inspeções. Inspeções são imutáveis:
+ * não há PUT, PATCH nem DELETE.
  */
 @RestController
 @RequestMapping("/api/v1/inspecoes")
@@ -41,11 +50,31 @@ class InspecoesController {
     }
 
     private final RegistrarInspecaoUseCase registrarInspecao;
+    private final ConsultarInspecoesUseCase consultarInspecoes;
     private final JsonMapper jsonMapper;
 
-    InspecoesController(RegistrarInspecaoUseCase registrarInspecao, JsonMapper jsonMapper) {
+    InspecoesController(RegistrarInspecaoUseCase registrarInspecao, ConsultarInspecoesUseCase consultarInspecoes,
+            JsonMapper jsonMapper) {
         this.registrarInspecao = registrarInspecao;
+        this.consultarInspecoes = consultarInspecoes;
         this.jsonMapper = jsonMapper;
+    }
+
+    @GetMapping("/{idInspecao}")
+    @RequerPermissao(Permissao.CONSULTAR_INSPECOES)
+    DetalheInspecaoResposta detalhar(@PathVariable UUID idInspecao) {
+        return DetalheInspecaoResposta.de(consultarInspecoes.detalhar(idInspecao));
+    }
+
+    /** A foto de uma inspeção nunca muda: o navegador pode guardá-la em cache. */
+    @GetMapping("/{idInspecao}/foto")
+    @RequerPermissao(Permissao.CONSULTAR_INSPECOES)
+    ResponseEntity<byte[]> foto(@PathVariable UUID idInspecao) {
+        FotoJpeg foto = consultarInspecoes.foto(idInspecao);
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(Duration.ofDays(1)).cachePrivate())
+                .contentType(MediaType.IMAGE_JPEG)
+                .body(foto.getConteudo());
     }
 
     /**

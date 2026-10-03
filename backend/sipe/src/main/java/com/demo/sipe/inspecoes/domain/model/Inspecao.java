@@ -3,6 +3,7 @@ package com.demo.sipe.inspecoes.domain.model;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -79,6 +80,12 @@ public final class Inspecao {
             LocalDate testeHidrostaticoRealizadoEm, OffsetDateTime criadoEm, List<ItemInspecionado> itens) {
         return new Inspecao(id, extintorId, inspetorId, dataInspecao, statusGeral, observacaoGeral, foto,
                 recargaRealizadaEm, testeHidrostaticoRealizadoEm, criadoEm, itens);
+    }
+
+    /** A mesma inspeção com os itens em outra ordem de exibição (ex.: a ordem atual do checklist). */
+    public Inspecao comItensOrdenados(Comparator<ItemInspecionado> ordem) {
+        return new Inspecao(id, extintorId, inspetorId, dataInspecao, statusGeral, observacaoGeral, foto,
+                recargaRealizadaEm, testeHidrostaticoRealizadoEm, criadoEm, itens.stream().sorted(ordem).toList());
     }
 
     private static void conferirDesconhecidos(List<RespostaItem> respostas, Map<UUID, ItemDoChecklist> ativos) {
