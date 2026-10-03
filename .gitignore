@@ -1,0 +1,9 @@
+# Ambiente
+.env
+*.env.local
+
+# IDEs / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
