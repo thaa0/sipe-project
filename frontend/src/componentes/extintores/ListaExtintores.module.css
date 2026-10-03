@@ -1,0 +1,142 @@
+.acoesTopo {
+  display: flex;
+  gap: 8px;
+}
+
+.acoesTopo > * {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.busca {
+  grid-column: 1 / -1;
+}
+
+.select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+}
+
+.botoesFiltro {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+
+.botoesFiltro > * {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .filtros {
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    align-items: end;
+  }
+
+  .busca,
+  .botoesFiltro {
+    grid-column: auto;
+  }
+}
+
+.vazio {
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .lista {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.item {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-left: 4px solid var(--verde-if);
+}
+
+.item[data-situacao="vencido"] {
+  border-left-color: var(--vermelho-extintor);
+}
+
+.item[data-situacao="pendente_recarga"] {
+  border-left-color: #c99a06;
+}
+
+.item[data-situacao="desativado"] {
+  border-left-color: var(--borda);
+  background: var(--superficie-2);
+  box-shadow: none;
+}
+
+.cabecalhoItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.codigo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.local {
+  margin: 0;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.acoesItem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.acoesItem > * {
+  flex: 1 1 auto;
+}
+
+.paginacao {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.paginacao > :last-child {
+  justify-self: end;
+}

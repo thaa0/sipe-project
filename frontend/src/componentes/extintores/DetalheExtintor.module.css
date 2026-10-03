@@ -1,0 +1,127 @@
+.detalhe {
+  display: grid;
+  gap: 16px;
+}
+
+.voltar {
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cabecalho h1 {
+  font-size: 1.6rem;
+  overflow-wrap: anywhere;
+}
+
+.cabecalho > :last-child {
+  flex: none;
+}
+
+.cabecalho p {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+.vencimentos {
+  border-top: 4px solid var(--primaria);
+}
+
+.vencimentos h2,
+.subtitulo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  margin-bottom: 12px;
+}
+
+.vencimentos dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.vencimentos div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.vencimentos dt {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.vencimentos dd {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+@media (min-width: 480px) {
+  .vencimentos dd {
+    font-size: 1.1rem;
+  }
+}
+
+.colunas {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .colunas {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.dados dt {
+  color: var(--texto-suave);
+}
+
+.dados dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.qr {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.qr img {
+  width: 180px;
+  height: 180px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  image-rendering: pixelated;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.acoes > * {
+  flex: 1;
+}

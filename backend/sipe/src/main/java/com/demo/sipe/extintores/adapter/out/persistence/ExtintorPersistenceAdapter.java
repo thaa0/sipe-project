@@ -8,11 +8,17 @@ import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
+import com.demo.sipe.compartilhado.domain.paginacao.Pagina;
+import com.demo.sipe.compartilhado.domain.paginacao.Paginacao;
 import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
 import com.demo.sipe.extintores.domain.exception.CodExtintorDuplicadoException;
 import com.demo.sipe.extintores.domain.model.Extintor;
+import com.demo.sipe.extintores.domain.model.FiltroExtintores;
 
 @Component
 class ExtintorPersistenceAdapter implements ExtintorRepositoryPort {
@@ -43,6 +49,14 @@ class ExtintorPersistenceAdapter implements ExtintorRepositoryPort {
     @Override
     public Optional<Extintor> buscarPorId(UUID idExtintor) {
         return jpaRepository.findById(idExtintor).map(ExtintorJpaEntity::paraDominio);
+    }
+
+    @Override
+    public Pagina<Extintor> listar(FiltroExtintores filtro, Paginacao paginacao) {
+        Page<ExtintorJpaEntity> pagina = jpaRepository.findAll(ExtintorEspecificacoes.de(filtro),
+                PageRequest.of(paginacao.numero() - 1, paginacao.tamanho(), Sort.by("codExtintor")));
+        return new Pagina<>(pagina.getContent().stream().map(ExtintorJpaEntity::paraDominio).toList(),
+                paginacao.numero(), paginacao.tamanho(), pagina.getTotalElements());
     }
 
     @Override

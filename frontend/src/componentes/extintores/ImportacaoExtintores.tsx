@@ -102,7 +102,8 @@ export function ImportacaoExtintores() {
 
       {resultado?.tipo === "sucesso" && (
         <p role="status" className="aviso aviso-sucesso">
-          {resultado.total === 1 ? "1 extintor importado." : `${resultado.total} extintores importados.`}
+          {resultado.total === 1 ? "1 extintor importado." : `${resultado.total} extintores importados.`}{" "}
+          <Link href="/extintores">Ver a lista</Link>
         </p>
       )}
       {resultado?.tipo === "falha" && (

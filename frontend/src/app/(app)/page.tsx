@@ -7,7 +7,7 @@ import { obterUsuarioLogado } from "@/lib/servidor/usuario-logado";
 import estilos from "./inicio.module.css";
 
 const DESCRICOES: Record<string, string> = {
-  "/extintores": "Cadastrar extintores e gerar o QR code",
+  "/extintores": "Lista, cadastro, importação e QR code",
   "/configuracoes": "Intervalo de inspeção e antecedência dos alertas",
   "/regras-vencimento": "Recarga e teste hidrostático por tipo",
   "/gestores": "Cadastrar e ativar Gestores",

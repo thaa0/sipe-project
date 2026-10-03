@@ -6,7 +6,10 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
+import com.demo.sipe.compartilhado.domain.paginacao.Pagina;
+import com.demo.sipe.compartilhado.domain.paginacao.Paginacao;
 import com.demo.sipe.extintores.domain.model.Extintor;
+import com.demo.sipe.extintores.domain.model.FiltroExtintores;
 
 public interface ExtintorRepositoryPort {
 
@@ -19,6 +22,9 @@ public interface ExtintorRepositoryPort {
     Set<String> codigosExistentes(Collection<String> codigos);
 
     Optional<Extintor> buscarPorId(UUID idExtintor);
+
+    /** Em ordem crescente de código. */
+    Pagina<Extintor> listar(FiltroExtintores filtro, Paginacao paginacao);
 
     /**
      * @throws com.demo.sipe.extintores.domain.exception.CodExtintorDuplicadoException se o código já estiver em uso

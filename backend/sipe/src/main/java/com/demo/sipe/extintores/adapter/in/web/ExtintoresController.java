@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,8 +28,14 @@ import com.demo.sipe.extintores.application.port.in.CadastrarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.DesativarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.EditarExtintorUseCase;
+import com.demo.sipe.compartilhado.domain.paginacao.Paginacao;
+import com.demo.sipe.configuracao.domain.model.TipoAgente;
 import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
+import com.demo.sipe.extintores.application.port.in.ListarExtintoresUseCase;
 import com.demo.sipe.extintores.domain.exception.ExtintorNaoEncontradoException;
+import com.demo.sipe.extintores.domain.exception.FiltroInvalidoException;
+import com.demo.sipe.extintores.domain.model.FiltroExtintores;
+import com.demo.sipe.extintores.domain.model.SituacaoExtintor;
 
 @RestController
 @RequestMapping("/api/v1/extintores")
@@ -43,15 +50,31 @@ class ExtintoresController {
     private final EditarExtintorUseCase editarExtintor;
     private final ConsultarExtintorUseCase consultarExtintor;
     private final DesativarExtintorUseCase desativarExtintor;
+    private final ListarExtintoresUseCase listarExtintores;
 
     ExtintoresController(CadastrarExtintorUseCase cadastrarExtintor, ImportarExtintoresUseCase importarExtintores,
             EditarExtintorUseCase editarExtintor, ConsultarExtintorUseCase consultarExtintor,
-            DesativarExtintorUseCase desativarExtintor) {
+            DesativarExtintorUseCase desativarExtintor, ListarExtintoresUseCase listarExtintores) {
         this.cadastrarExtintor = cadastrarExtintor;
         this.importarExtintores = importarExtintores;
         this.editarExtintor = editarExtintor;
         this.consultarExtintor = consultarExtintor;
         this.desativarExtintor = desativarExtintor;
+        this.listarExtintores = listarExtintores;
+    }
+
+    /**
+     * Lista paginada (page a partir de 1). Por padrão só ativos; {@code ativo=todos} inclui os desativados.
+     */
+    @GetMapping
+    PaginaExtintoresResposta listar(@RequestParam(defaultValue = "true") String ativo,
+            @RequestParam(required = false) String situacao,
+            @RequestParam(name = "tipo_agente", required = false) String tipoAgente,
+            @RequestParam(required = false) String q,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "" + Paginacao.TAMANHO_PADRAO) int size) {
+        FiltroExtintores filtro = new FiltroExtintores(ativo(ativo), situacao(situacao), tipo(tipoAgente), q);
+        return PaginaExtintoresResposta.de(listarExtintores.listar(filtro, new Paginacao(page, size)));
     }
 
     @GetMapping("/{idExtintor}")
@@ -91,5 +114,24 @@ class ExtintoresController {
                 .header(HttpHeaders.CONTENT_DISPOSITION,
                         ContentDisposition.attachment().filename("modelo-extintores.csv").build().toString())
                 .body(conteudo);
+    }
+
+    private static Boolean ativo(String valor) {
+        return switch (valor) {
+            case "true" -> true;
+            case "false" -> false;
+            case "todos" -> null;
+            default -> throw new FiltroInvalidoException("ativo", "Use true, false ou todos.");
+        };
+    }
+
+    private static SituacaoExtintor situacao(String codigo) {
+        return codigo == null || codigo.isBlank() ? null : SituacaoExtintor.deCodigo(codigo).orElseThrow(
+                () -> new FiltroInvalidoException("situacao", "Use em_dia, vencido ou pendente_recarga."));
+    }
+
+    private static TipoAgente tipo(String codigo) {
+        return codigo == null || codigo.isBlank() ? null : TipoAgente.deCodigo(codigo).orElseThrow(
+                () -> new FiltroInvalidoException("tipo_agente", "Use po_quimico, agua ou co2."));
     }
 }

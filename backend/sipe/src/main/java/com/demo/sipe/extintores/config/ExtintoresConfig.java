@@ -11,6 +11,7 @@ import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.DesativarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.EditarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
+import com.demo.sipe.extintores.application.port.in.ListarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
 import com.demo.sipe.extintores.application.port.out.LeitorPlanilhaPort;
 import com.demo.sipe.extintores.application.port.out.ParametrosVencimentoPort;
@@ -19,6 +20,7 @@ import com.demo.sipe.extintores.application.service.ConsultarExtintorService;
 import com.demo.sipe.extintores.application.service.DesativarExtintorService;
 import com.demo.sipe.extintores.application.service.EditarExtintorService;
 import com.demo.sipe.extintores.application.service.ImportarExtintoresService;
+import com.demo.sipe.extintores.application.service.ListarExtintoresService;
 
 /**
  * Configuração do módulo extintores: liga os casos de uso (ports de entrada) às implementações.
@@ -54,5 +56,11 @@ public class ExtintoresConfig {
     DesativarExtintorUseCase desativarExtintorUseCase(ExtintorRepositoryPort extintores,
             ParametrosVencimentoPort parametros) {
         return new DesativarExtintorService(extintores, parametros);
+    }
+
+    @Bean
+    ListarExtintoresUseCase listarExtintoresUseCase(ExtintorRepositoryPort extintores,
+            ParametrosVencimentoPort parametros) {
+        return new ListarExtintoresService(extintores, parametros);
     }
 }

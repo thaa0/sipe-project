@@ -65,3 +65,11 @@ export type Extintor = {
   criado_em: string;
   vencimentos: { recarga: string; teste_hidrostatico: string; inspecao: string };
 };
+
+export type PaginaExtintores = {
+  itens: Extintor[];
+  pagina: number;
+  tamanho: number;
+  total: number;
+  total_paginas: number;
+};

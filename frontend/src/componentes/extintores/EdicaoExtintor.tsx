@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { enviarJson } from "@/lib/cliente/api";
@@ -21,6 +22,12 @@ export function EdicaoExtintor({ extintor }: { extintor: Extintor }) {
 
   return (
     <>
+      <Link
+        href={`/extintores/${extintor.id_extintor}`}
+        style={{ color: "var(--texto-suave)", textDecoration: "none", fontWeight: 600 }}
+      >
+        ← {extintor.cod_extintor}
+      </Link>
       <TituloPagina
         titulo={`Editar ${extintor.cod_extintor}`}
         descricao="Vencimentos e situação são recalculados ao salvar. O QR code continua o mesmo."

@@ -32,8 +32,8 @@ export function CadastroExtintor() {
           <a href={qr} download={`qr-${criado.cod_extintor}.png`} className="botao botao-secundario">
             Baixar QR
           </a>
-          <Link href={`/extintores/${criado.id_extintor}/editar`} className="botao botao-secundario">
-            Editar
+          <Link href={`/extintores/${criado.id_extintor}`} className="botao botao-secundario">
+            Ver extintor
           </Link>
           <button
             type="button"
@@ -52,6 +52,9 @@ export function CadastroExtintor() {
 
   return (
     <>
+      <Link href="/extintores" style={{ color: "var(--texto-suave)", textDecoration: "none", fontWeight: 600 }}>
+        ← Extintores
+      </Link>
       <TituloPagina
         titulo="Novo extintor"
         descricao="O QR code é gerado automaticamente ao salvar."
