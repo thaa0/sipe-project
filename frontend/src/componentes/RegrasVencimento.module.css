@@ -6,51 +6,69 @@
   list-style: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 640px) {
   .lista {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 }
 
 .regra {
   display: grid;
-  gap: 14px;
-  border-top: 4px solid var(--primaria);
+  align-content: start;
+  gap: var(--e-4);
 }
 
 .regra h2 {
-  font-size: 1.15rem;
+  font-size: var(--t-lg);
 }
 
 .formulario {
   display: grid;
-  gap: 14px;
+  gap: var(--e-4);
+}
+
+.formulario > p {
+  margin: 0;
 }
 
 .campos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--e-3);
+}
+
+/* Rótulos de até 2 linhas reservam o mesmo espaço: os campos lado a lado ficam alinhados, mesmo com erro embaixo. */
+.campos label {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(2 * 1.35em);
+  line-height: 1.35;
 }
 
 .campos label {
-  font-size: 0.85rem;
+  font-size: var(--t-sm);
 }
 
 .leitura {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--e-2);
   margin: 0;
 }
 
+.leitura div {
+  padding: var(--e-3);
+  background: var(--superficie-2);
+  border-radius: var(--raio-controle);
+}
+
 .leitura dt {
-  font-size: 0.85rem;
+  font-size: var(--t-sm);
   color: var(--texto-suave);
 }
 
 .leitura dd {
   margin: 2px 0 0;
-  font-size: 1.25rem;
+  font-size: var(--t-xl);
   font-weight: 700;
 }

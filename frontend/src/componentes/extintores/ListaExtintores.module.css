@@ -1,195 +1,335 @@
 .acoesTopo {
   display: flex;
-  gap: 8px;
+  gap: var(--e-2);
 }
 
 .acoesTopo > * {
   flex: 1 1 auto;
-  white-space: nowrap;
 }
 
+/* Filtros. Celular: busca + botão "Filtros"; os selects abrem abaixo. Desktop: tudo numa linha. */
 .filtros {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--e-3);
+  margin-bottom: var(--e-4);
 }
 
-.busca {
+.extras {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e-3);
 }
 
-.select {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
-  font: inherit;
-  color: var(--texto);
-  background: var(--superficie);
-  border: 1.5px solid var(--borda);
-  border-radius: var(--raio-pequeno);
+.extras > :last-child {
+  grid-column: 1 / -1;
 }
 
 .botoesFiltro {
   grid-column: 1 / -1;
   display: flex;
-  gap: 8px;
+  gap: var(--e-2);
 }
 
 .botoesFiltro > * {
   flex: 1;
 }
 
+@media (max-width: 767px) {
+  .filtros[data-aberto="false"] .extras {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .filtros {
-    grid-template-columns: 2fr 1fr 1fr 1fr auto;
-    align-items: end;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto;
   }
 
-  .busca,
+  .alternarFiltros {
+    display: none;
+  }
+
+  .extras {
+    display: contents;
+  }
+
+  .extras > :last-child {
+    grid-column: auto;
+  }
+
   .botoesFiltro {
     grid-column: auto;
   }
 }
 
-.vazio {
-  color: var(--texto-suave);
-  text-align: center;
-}
-
-.lista {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 900px) {
-  .lista {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.item {
-  display: grid;
-  gap: 6px;
-  padding: 16px;
-  border-left: 4px solid var(--verde-if);
-}
-
-.item[data-situacao="vencido"] {
-  border-left-color: var(--vermelho-extintor);
-}
-
-.item[data-situacao="pendente_recarga"] {
-  border-left-color: #c99a06;
-}
-
-.item[data-situacao="desativado"] {
-  border-left-color: var(--borda);
-  background: var(--superficie-2);
-  box-shadow: none;
-}
-
-.cabecalhoItem {
-  display: flex;
+/* Seleção para etiquetas */
+.selecionarTodos {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.marcar {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin: -4px 0 -4px -6px;
+  gap: var(--e-3);
+  min-height: var(--alvo-min);
+  margin-bottom: var(--e-2);
+  padding-right: var(--e-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--texto-suave);
+  cursor: pointer;
 }
 
 .marcar input,
 .selecionarTodos input {
   width: 20px;
   height: 20px;
-  accent-color: var(--primaria);
+  margin: 0;
+  accent-color: var(--acao);
+  cursor: pointer;
 }
 
-.selecionarTodos {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  margin-bottom: 8px;
-  font-weight: 600;
+.vazio {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-3);
+  margin: 0;
+  padding: var(--e-10) var(--e-4);
   color: var(--texto-suave);
+  text-align: center;
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
 }
 
-.barraSelecao {
-  position: sticky;
-  bottom: calc(var(--altura-barra-inferior) + 8px + env(safe-area-inset-bottom));
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
+/* Lista. Celular: um cartão por extintor. */
+.cabecalhoLista {
+  display: none;
+}
+
+.lista {
+  display: grid;
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "marcar codigo selo"
+    "local local local"
+    "meta meta meta"
+    "acoes acoes acoes";
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 10px 12px;
-  background: var(--superficie);
-  border: 1.5px solid var(--primaria);
-  border-radius: var(--raio);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
-  font-weight: 700;
+  column-gap: var(--e-2);
 }
 
-.barraSelecao > span {
-  flex: 1 1 auto;
+/* Os filhos do cabeçalho do item entram direto no grid da linha. */
+.cabecalhoItem {
+  display: contents;
 }
 
-@media (min-width: 768px) {
-  .barraSelecao {
-    bottom: 16px;
-  }
+.marcar {
+  grid-area: marcar;
+  display: inline-grid;
+  place-items: center;
+  width: var(--alvo-min);
+  height: var(--alvo-min);
+  margin: -10px 0 -10px -12px;
+  cursor: pointer;
 }
 
 .codigo {
-  margin-right: auto;
-  font-size: 1.1rem;
-  font-weight: 800;
+  grid-area: codigo;
+  justify-self: start;
+  font-size: var(--t-lg);
+  font-weight: 700;
   text-decoration: none;
+  border-radius: 4px;
+}
+
+.codigo:hover {
+  color: var(--acao);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.item > .cabecalhoItem > :last-child {
+  grid-area: selo;
 }
 
 .local {
-  margin: 0;
+  grid-area: local;
+  margin: var(--e-2) 0 0;
   font-weight: 600;
 }
 
 .meta {
-  margin: 0;
+  grid-area: meta;
+  margin: 2px 0 0;
   color: var(--texto-suave);
-  font-size: 0.875rem;
+  font-size: var(--t-sm);
 }
 
 .acoesItem {
+  grid-area: acoes;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--borda);
 }
 
 .acoesItem > * {
   flex: 1 1 auto;
 }
 
+.item[data-situacao="desativado"] {
+  background: var(--superficie-2);
+  box-shadow: none;
+}
+
+.item[data-situacao="desativado"] .codigo,
+.item[data-situacao="desativado"] .local {
+  color: var(--texto-suave);
+}
+
+/* Desktop: uma tabela (linhas com as mesmas colunas), mantendo a lista semântica. */
+@media (min-width: 1024px) {
+  .tabela {
+    overflow: hidden;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-cartao);
+    box-shadow: var(--sombra-1);
+  }
+
+  .cabecalhoLista,
+  .lista .item {
+    grid-template-columns: 32px minmax(96px, 0.8fr) minmax(0, 1.5fr) minmax(0, 1.5fr) 190px auto;
+    grid-template-areas: "marcar codigo local meta selo acoes";
+    column-gap: var(--e-4);
+    padding: 0 var(--e-4) 0 var(--e-3);
+  }
+
+  .cabecalhoLista {
+    display: grid;
+    min-height: 40px;
+    align-items: center;
+    background: var(--superficie-2);
+    border-bottom: 1px solid var(--borda);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+
+  .lista {
+    gap: 0;
+  }
+
+  .lista .item {
+    min-height: 64px;
+    border: none;
+    border-bottom: 1px solid var(--borda);
+    border-radius: 0;
+    box-shadow: none;
+    transition: background-color var(--transicao);
+  }
+
+  .lista .item:last-child {
+    border-bottom: none;
+  }
+
+  .lista .item:hover {
+    background: color-mix(in srgb, var(--superficie-2) 60%, var(--superficie));
+  }
+
+  .lista .item[data-situacao="desativado"] {
+    background: var(--superficie-2);
+  }
+
+  .marcar {
+    width: 32px;
+    height: var(--alvo-min);
+    margin: 0;
+  }
+
+  .codigo {
+    font-size: var(--t-md);
+  }
+
+  .local,
+  .meta {
+    margin: 0;
+  }
+
+  .local {
+    font-weight: 500;
+  }
+
+  .acoesItem {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    margin: 0;
+    padding: var(--e-2) 0;
+    border: none;
+  }
+
+  .acoesItem > * {
+    flex: none;
+    padding: 0 var(--e-3);
+  }
+}
+
+/* Paginação */
 .paginacao {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: var(--e-2);
+  margin-top: var(--e-5);
+  font-size: var(--t-sm);
   font-weight: 600;
+  color: var(--texto-suave);
 }
 
 .paginacao > :last-child {
   justify-self: end;
+}
+
+/* Barra flutuante da seleção de etiquetas: acima da barra de navegação inferior. */
+.barraSelecao {
+  position: sticky;
+  bottom: calc(var(--altura-barra-inferior) + var(--e-3) + env(safe-area-inset-bottom));
+  z-index: var(--z-flutuante);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-4);
+  padding: var(--e-3);
+  background: var(--superficie);
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-2);
+  font-weight: 700;
+}
+
+.barraSelecao > span {
+  flex: 1 1 auto;
+  padding-left: var(--e-1);
+}
+
+.barraSelecao > p {
+  width: 100%;
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .barraSelecao {
+    bottom: var(--e-4);
+  }
 }

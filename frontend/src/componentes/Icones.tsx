@@ -167,6 +167,60 @@ export function IconeCadeado(props: Props) {
   );
 }
 
+/* Situação do extintor: sempre junto do texto (cor + ícone + texto). */
+export function IconeEmDia(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12.5 2.5 2.5L16 9.5" />
+    </svg>
+  );
+}
+
+export function IconeAlerta(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z" />
+      <path d="M12 9.5v4.5M12 17.5h.01" />
+    </svg>
+  );
+}
+
+export function IconeRelogio(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+export function IconeInativo(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m5.6 5.6 12.8 12.8" />
+    </svg>
+  );
+}
+
+export function IconeFechar(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}
+
+export function IconeRecarregar(props: Props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+      <path d="M20 4v5h-5" />
+    </svg>
+  );
+}
+
 export const ICONES_ROTA = {
   inicio: IconeInicio,
   extintores: IconeExtintorMenu,

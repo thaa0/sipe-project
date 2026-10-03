@@ -1,16 +1,22 @@
 .novo {
-  margin-bottom: 16px;
-  border-top: 4px solid var(--primaria);
+  margin-bottom: var(--e-5);
+  border-color: color-mix(in srgb, var(--acao) 40%, var(--borda));
+  box-shadow: var(--sombra-2);
 }
 
 .vazio {
+  margin: 0;
+  padding: var(--e-8) var(--e-4);
   color: var(--texto-suave);
   text-align: center;
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
 }
 
 .lista {
   display: grid;
-  gap: 10px;
+  gap: var(--e-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -23,8 +29,8 @@
     "numero descricao"
     "acoes acoes";
   align-items: center;
-  gap: 10px 12px;
-  padding: 14px;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
 }
 
 .numero {
@@ -34,10 +40,10 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--erro-fundo);
-  color: var(--primaria);
-  font-weight: 800;
-  font-size: 0.9rem;
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+  font-weight: 700;
+  font-size: var(--t-sm);
 }
 
 .descricao {
@@ -56,7 +62,7 @@
   gap: 6px;
   justify-content: flex-end;
   border-top: 1px solid var(--borda);
-  padding-top: 8px;
+  padding-top: var(--e-2);
 }
 
 .icone,
@@ -65,13 +71,19 @@
   min-height: 44px;
   display: inline-grid;
   place-items: center;
-  border: 1.5px solid var(--borda);
-  border-radius: var(--raio-pequeno);
+  border: 1.5px solid var(--borda-controle);
+  border-radius: var(--raio-controle);
   background: var(--superficie);
   color: var(--texto);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.icone:hover:not(:disabled),
+.texto:hover:not(:disabled) {
+  background: var(--superficie-2);
 }
 
 .texto {
@@ -80,25 +92,36 @@
 
 .icone:disabled,
 .texto:disabled {
-  opacity: 0.4;
+  color: var(--texto-suave);
+  border-color: var(--borda);
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
+/* Fica logo abaixo do cabeçalho (celular/tablet); com a barra lateral, encosta no topo. */
 .barraOrdem {
   position: sticky;
-  top: 64px;
-  z-index: 5;
+  top: calc(var(--altura-cabecalho) + env(safe-area-inset-top) + var(--e-2));
+  z-index: var(--z-flutuante);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 12px;
-  padding: 10px 12px;
-  background: var(--aviso-fundo);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  padding: var(--e-2) var(--e-2) var(--e-2) var(--e-4);
+  color: var(--recarga);
+  background: var(--recarga-fundo);
+  border: 1px solid color-mix(in srgb, var(--recarga) 30%, transparent);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-2);
   font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .barraOrdem {
+    top: var(--e-4);
+  }
 }
 
 .barraOrdem div {
@@ -107,17 +130,19 @@
 }
 
 .inativos {
-  margin-top: 28px;
+  margin-top: var(--e-8);
+  padding-top: var(--e-6);
+  border-top: 1px solid var(--borda);
 }
 
 .inativos h2 {
-  font-size: 1.1rem;
+  font-size: var(--t-lg);
 }
 
 .inativos p {
-  margin: 4px 0 12px;
+  margin: var(--e-1) 0 var(--e-3);
   color: var(--texto-suave);
-  font-size: 0.9rem;
+  font-size: var(--t-sm);
 }
 
 .itemInativo {

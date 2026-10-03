@@ -21,7 +21,7 @@ export default async function PaginaInicio() {
   const atalhos = rotasDoPerfil(usuario.perfil).filter((rota) => rota.caminho !== "/");
   return (
     <div className={estilos.pagina}>
-      <section>
+      <section className={estilos.boasVindas}>
         <p className={estilos.saudacao}>Olá,</p>
         <h1>{usuario.nome.split(" ")[0]}</h1>
       </section>
@@ -46,7 +46,7 @@ export default async function PaginaInicio() {
           })}
         </ul>
       ) : (
-        <div className="cartao">
+        <div className={`cartao ${estilos.vazio}`}>
           <h2 className={estilos.subtitulo}>Inspeções</h2>
           <p className={estilos.texto}>
             Em breve você poderá ler o QR code do extintor e registrar a inspeção por aqui.

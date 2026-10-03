@@ -79,7 +79,7 @@ export function FormularioConfiguracao({ inicial }: { inicial: Configuracao }) {
   }
 
   return (
-    <form onSubmit={salvar} noValidate className="cartao" style={{ display: "grid", gap: 20, maxWidth: 520 }}>
+    <form onSubmit={salvar} noValidate className="cartao pilha formulario-estreito">
       {CAMPOS.map(({ nome, rotulo, dica }) => (
         <div className="campo" key={nome}>
           <label htmlFor={nome}>{rotulo}</label>
@@ -108,8 +108,7 @@ export function FormularioConfiguracao({ inicial }: { inicial: Configuracao }) {
       {aviso && (
         <p
           role={aviso.tipo === "erro" ? "alert" : "status"}
-          className={`aviso ${aviso.tipo === "info" ? "" : `aviso-${aviso.tipo}`}`}
-          style={{ margin: 0, background: aviso.tipo === "info" ? "var(--superficie-2)" : undefined }}
+          className={`aviso aviso-${aviso.tipo}`}
         >
           {aviso.texto}
         </p>
@@ -118,7 +117,7 @@ export function FormularioConfiguracao({ inicial }: { inicial: Configuracao }) {
       <button type="submit" className="botao botao-primario" disabled={salvando}>
         {salvando ? "Salvando…" : "Salvar"}
       </button>
-      <p style={{ margin: 0, color: "var(--texto-suave)", fontSize: "0.875rem" }}>
+      <p className="texto-auxiliar">
         Última atualização:{" "}
         <time dateTime={configuracao.atualizado_em}>{formatarDataHora(configuracao.atualizado_em)}</time>
       </p>

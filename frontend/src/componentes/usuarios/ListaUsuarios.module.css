@@ -1,6 +1,11 @@
 .vazio {
+  margin: 0;
+  padding: var(--e-8) var(--e-4);
   color: var(--texto-suave);
   text-align: center;
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
 }
 
 /* Celular: cada linha é um cartão. */
@@ -30,14 +35,14 @@
   align-items: center;
   background: var(--superficie);
   border: 1px solid var(--borda);
-  border-left: 4px solid var(--verde-if);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  padding: 14px 16px;
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-1);
+  padding: var(--e-3) var(--e-4);
 }
 
 .tabela tr.inativo {
-  border-left-color: var(--borda);
+  background: var(--superficie-2);
+  box-shadow: none;
 }
 
 .tabela tr.inativo .nome,
@@ -83,8 +88,8 @@
     border-spacing: 0;
     background: var(--superficie);
     border: 1px solid var(--borda);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra);
+    border-radius: var(--raio-cartao);
+    box-shadow: var(--sombra-1);
     overflow: hidden;
   }
 
@@ -109,17 +114,29 @@
 
   .tabela th {
     text-align: left;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: var(--t-xs);
+    font-weight: 600;
     color: var(--texto-suave);
     background: var(--superficie-2);
   }
 
   .tabela th,
   .tabela td {
-    padding: 12px 16px;
+    padding: 10px var(--e-4);
+    vertical-align: middle;
     border-bottom: 1px solid var(--borda);
+  }
+
+  .tabela tbody tr {
+    transition: background-color var(--transicao);
+  }
+
+  .tabela tbody tr:hover {
+    background: color-mix(in srgb, var(--superficie-2) 60%, var(--superficie));
+  }
+
+  .tabela tbody tr.inativo {
+    background: var(--superficie-2);
   }
 
   .tabela tbody tr:last-child td {

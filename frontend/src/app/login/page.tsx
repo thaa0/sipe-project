@@ -19,12 +19,17 @@ export default async function PaginaLogin({ searchParams }: Props) {
         </span>
         <h1>SIPE</h1>
         <p>Inspeção Preventiva de Extintores</p>
+        <span className={estilos.instituicao} aria-hidden="true">
+          IFBA
+        </span>
       </section>
-      <section className={`cartao ${estilos.cartao}`}>
-        <h2>Entrar</h2>
-        <FormularioLogin destino={destinoSeguro(destino)} />
-      </section>
-      <footer className={estilos.rodape}>IFBA</footer>
+      <div className={estilos.lado}>
+        <section className={`cartao ${estilos.cartao}`}>
+          <h2>Entrar</h2>
+          <FormularioLogin destino={destinoSeguro(destino)} />
+        </section>
+        <footer className={estilos.rodape}>IFBA</footer>
+      </div>
     </main>
   );
 }

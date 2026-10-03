@@ -92,7 +92,11 @@ export function ImportacaoExtintores() {
               aria-describedby={erroArquivo ? "arquivo-erro" : undefined}
               className={estilos.arquivo}
             />
-            {erroArquivo && <span id="arquivo-erro" className="erro-campo">{erroArquivo}</span>}
+            {erroArquivo && (
+              <span id="arquivo-erro" className="erro-campo">
+                {erroArquivo}
+              </span>
+            )}
           </div>
           <button type="submit" className="botao botao-primario" disabled={enviando}>
             {enviando ? "Importando…" : "Importar"}
@@ -114,26 +118,29 @@ export function ImportacaoExtintores() {
       {resultado?.tipo === "erros" && (
         <section className={estilos.erros} aria-labelledby="erros-titulo">
           <p role="alert" className="aviso aviso-erro">
-            <strong id="erros-titulo">Nada foi importado.</strong> {resultado.mensagem.replace(/^A planilha tem erros e nada foi importado\. /, "")}
+            <strong id="erros-titulo">Nada foi importado.</strong>{" "}
+            {resultado.mensagem.replace(/^A planilha tem erros e nada foi importado\. /, "")}
           </p>
-          <table className={estilos.tabela}>
-            <thead>
-              <tr>
-                <th scope="col">Linha</th>
-                <th scope="col">Coluna</th>
-                <th scope="col">Problema</th>
-              </tr>
-            </thead>
-            <tbody>
-              {resultado.detalhes.map((detalhe, i) => (
-                <tr key={i}>
-                  <td>{detalhe.linha ?? "—"}</td>
-                  <td>{detalhe.coluna ? quebravelNoSublinhado(detalhe.coluna) : "—"}</td>
-                  <td>{detalhe.mensagem}</td>
+          <div className={estilos.rolagem}>
+            <table className={estilos.tabela}>
+              <thead>
+                <tr>
+                  <th scope="col">Linha</th>
+                  <th scope="col">Coluna</th>
+                  <th scope="col">Problema</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {resultado.detalhes.map((detalhe, i) => (
+                  <tr key={i}>
+                    <td>{detalhe.linha ?? "—"}</td>
+                    <td>{detalhe.coluna ? quebravelNoSublinhado(detalhe.coluna) : "—"}</td>
+                    <td>{detalhe.mensagem}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
     </>

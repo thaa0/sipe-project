@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import estilos from "./Cabecalho.module.css";
 import { IconeSair } from "./Icones";
 
 export function BotaoSair() {
@@ -22,17 +23,7 @@ export function BotaoSair() {
       disabled={saindo}
       aria-label="Sair"
       title="Sair"
-      style={{
-        display: "inline-grid",
-        placeItems: "center",
-        width: 44,
-        height: 44,
-        border: "none",
-        borderRadius: 8,
-        background: "transparent",
-        color: "inherit",
-        cursor: "pointer",
-      }}
+      className={estilos.sair}
     >
       <IconeSair />
     </button>

@@ -1,15 +1,16 @@
-/* Celular: barra inferior fixa, ao alcance do polegar. */
+/* Celular: barra inferior fixa, ao alcance do polegar. Seletores com ">" para não vazar no menu "Mais". */
 .navegacao {
   position: fixed;
   inset: auto 0 0 0;
-  z-index: 10;
+  z-index: var(--z-nav);
   background: var(--superficie);
   border-top: 1px solid var(--borda);
+  box-shadow: 0 -2px 10px rgb(20 40 25 / 0.06);
   padding-bottom: env(safe-area-inset-bottom);
   color: var(--texto);
 }
 
-.navegacao ul {
+.navegacao > ul {
   display: flex;
   justify-content: space-around;
   margin: 0;
@@ -17,25 +18,58 @@
   list-style: none;
 }
 
-.navegacao li {
+.navegacao > ul > li {
   flex: 1;
+  min-width: 0;
 }
 
-.navegacao a {
+.navegacao > ul > li > a,
+.mais > button {
+  width: 100%;
   display: grid;
   justify-items: center;
+  align-content: center;
   gap: 2px;
   min-height: var(--altura-barra-inferior);
-  padding: 10px 4px 8px;
+  padding: 6px 2px;
+  font: inherit;
   font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--texto-suave);
   text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
-.navegacao a[aria-current="page"],
+.navegacao > ul > li > a span,
+.mais > button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Ícone dentro de uma pílula: o item ativo é marcado pela forma, não só pela cor. */
+.navegacao > ul > li > a svg,
+.mais > button svg {
+  width: 56px;
+  height: 30px;
+  padding: 3px 16px;
+  border-radius: var(--raio-pilula);
+  transition: background-color var(--transicao);
+}
+
+.navegacao > ul > li > a[aria-current="page"],
 .mais > button[aria-current="page"] {
-  color: var(--primaria);
+  color: var(--acao);
+  font-weight: 700;
+}
+
+.navegacao > ul > li > a[aria-current="page"] svg,
+.mais > button[aria-current="page"] svg {
+  background: var(--acao-suave);
 }
 
 /* Itens que, no celular, ficam dentro de "Mais". */
@@ -47,90 +81,100 @@
   position: relative;
 }
 
-.mais > button {
-  width: 100%;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  min-height: var(--altura-barra-inferior);
-  padding: 10px 4px 8px;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--texto-suave);
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
 .menuMais {
   position: absolute;
-  right: 8px;
-  bottom: calc(100% + 8px);
-  min-width: 200px;
-  display: grid !important;
+  right: var(--e-2);
+  bottom: calc(100% + var(--e-2));
+  min-width: 220px;
+  display: grid;
   gap: 2px;
-  padding: 6px !important;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
   background: var(--superficie);
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-2);
 }
 
 .menuMais a {
-  display: flex !important;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 48px !important;
-  padding: 8px 12px !important;
-  font-size: 0.95rem !important;
-  border-radius: var(--raio-pequeno);
+  gap: var(--e-3);
+  min-height: var(--altura-controle);
+  padding: var(--e-2) var(--e-3);
+  font-size: var(--t-md);
+  font-weight: 600;
+  color: var(--texto);
+  text-decoration: none;
+  border-radius: var(--raio-controle);
 }
 
-/* Telas maiores: links no cabeçalho. */
-@media (min-width: 768px) {
+.menuMais a:hover {
+  background: var(--superficie-2);
+}
+
+.menuMais a[aria-current="page"] {
+  color: var(--acao);
+  background: var(--acao-suave);
+}
+
+/* Telas grandes: menu vertical na barra lateral. */
+@media (min-width: 1024px) {
   .navegacao {
     position: static;
+    flex: 1;
     background: transparent;
     border: none;
+    box-shadow: none;
     padding: 0;
-    color: inherit;
   }
 
-  .navegacao ul {
-    gap: 4px;
+  .navegacao > ul {
+    display: grid;
+    justify-content: stretch;
+    gap: 2px;
   }
 
-  .navegacao a {
+  .navegacao > ul > li > a {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 0 12px;
-    border-radius: var(--raio-pequeno);
-    font-size: 0.95rem;
-    color: inherit;
-    opacity: 0.85;
+    justify-items: start;
+    gap: var(--e-3);
+    min-height: var(--alvo-min);
+    padding: 0 var(--e-3);
+    border-radius: var(--raio-controle);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--texto-suave);
+    transition:
+      background-color var(--transicao),
+      color var(--transicao);
   }
 
-  .navegacao a:hover {
-    opacity: 1;
-    background: rgb(255 255 255 / 0.1);
-  }
-
-  .navegacao a[aria-current="page"] {
-    color: inherit;
-    opacity: 1;
-    background: rgb(255 255 255 / 0.16);
-    box-shadow: inset 0 -3px 0 var(--vermelho-extintor);
-  }
-
-  .navegacao a svg {
+  .navegacao > ul > li > a svg {
     width: 20px;
     height: 20px;
+    padding: 0;
+    flex: none;
   }
 
-  /* No desktop todos os itens cabem no cabeçalho: sem "Mais". */
+  .navegacao > ul > li > a:hover {
+    color: var(--texto);
+    background: var(--superficie-2);
+  }
+
+  .navegacao > ul > li > a[aria-current="page"] {
+    color: var(--acao);
+    font-weight: 600;
+    background: var(--acao-suave);
+  }
+
+  .navegacao > ul > li > a[aria-current="page"] svg {
+    background: none;
+  }
+
+  /* Na lateral todos os itens cabem: sem "Mais". */
   .extra {
     display: list-item;
   }

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
+import estilos from "./DialogoConfirmacao.module.css";
+
 type Props = {
   aberto: boolean;
   titulo: string;
@@ -11,7 +13,7 @@ type Props = {
   aoCancelar: () => void;
 };
 
-/** Confirmação modal com o elemento nativo <dialog>. */
+/** Confirmação modal com o elemento nativo <dialog>. Hoje só confirma ações destrutivas (desativar). */
 export function DialogoConfirmacao({ aberto, titulo, mensagem, textoConfirmar, aoConfirmar, aoCancelar }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
 
@@ -37,27 +39,17 @@ export function DialogoConfirmacao({ aberto, titulo, mensagem, textoConfirmar, a
         e.preventDefault();
         aoCancelar();
       }}
-      style={{
-        width: "min(420px, calc(100vw - 32px))",
-        border: "none",
-        borderRadius: 12,
-        padding: 20,
-        background: "var(--superficie)",
-        color: "var(--texto)",
-        boxShadow: "0 12px 40px rgb(0 0 0 / 0.25)",
-      }}
+      className={estilos.dialogo}
     >
       {aberto && (
-        <div style={{ display: "grid", gap: 12 }}>
-          <h2 id="dialogo-titulo" style={{ fontSize: "1.15rem" }}>
-            {titulo}
-          </h2>
-          <p style={{ margin: 0, color: "var(--texto-suave)" }}>{mensagem}</p>
-          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap" }}>
+        <div className={estilos.corpo}>
+          <h2 id="dialogo-titulo">{titulo}</h2>
+          <p>{mensagem}</p>
+          <div className={estilos.acoes}>
             <button type="button" className="botao botao-secundario" onClick={aoCancelar}>
               Cancelar
             </button>
-            <button type="button" className="botao botao-primario" onClick={aoConfirmar}>
+            <button type="button" className="botao botao-perigo" onClick={aoConfirmar}>
               {textoConfirmar}
             </button>
           </div>

@@ -1,38 +1,100 @@
 /*
- * SIPE — tema. Cores dos Institutos Federais (verde e vermelho), com o vermelho remetendo aos extintores.
+ * SIPE: tema. Cores dos Institutos Federais (verde e vermelho), com o vermelho remetendo aos extintores.
+ * Regra de cor: verde = ação; vermelho = marca, "Vencido" e ações destrutivas. Situação sempre com cor + ícone + texto.
  * Mobile first: estilos base para celular; ajustes a partir de 768px.
  */
 :root {
+  /* Marca */
   --verde-if: #2f9e41;
   --verde-escuro: #1f6e2c;
   --vermelho-extintor: #cd191e;
   --vermelho-escuro: #a01318;
 
+  /* Neutros (uma só família, levemente esverdeada) */
   --fundo: #f4f6f4;
   --superficie: #ffffff;
   --superficie-2: #eef2ee;
+  --superficie-3: #e1e7e2;
   --texto: #1b1f1c;
-  --texto-suave: #5b655d;
+  --texto-suave: #525c55;
   --borda: #d7ddd8;
+  /* Contorno de controles (inputs, selects, botões secundários): ≥ 3:1 contra a superfície. */
+  --borda-controle: #7d8880;
 
-  --primaria: var(--vermelho-extintor);
-  --primaria-hover: var(--vermelho-escuro);
-  --primaria-texto: #ffffff;
+  /* Ação */
+  --acao: #1f6e2c;
+  --acao-hover: #175522;
+  --acao-texto: #ffffff;
+  --acao-suave: #e4f1e6;
+  --perigo: #b3141a;
+  --perigo-forte: #c8161c;
+  --perigo-hover: #a01318;
+  --perigo-fundo: #fde8e8;
+  --info: #1d4f7a;
+  --info-fundo: #e7f0f8;
+
+  /* Situação do extintor: texto, fundo do selo e preenchimento forte (marcadores da planta). */
+  --ok: #1b6b2e;
+  --ok-fundo: #e5f4e8;
+  --ok-forte: #1f7a32;
+  --vencido: #a51218;
+  --vencido-fundo: #fde8e8;
+  --vencido-forte: #c8161c;
+  --recarga: #6e4b00;
+  --recarga-fundo: #fff2cc;
+  --recarga-forte: #e0a400;
+  --recarga-glifo: #1b1f1c;
+  --inativo: #525c55;
+  --inativo-fundo: #eef2ee;
+
+  /* Tipografia */
+  --fonte: var(--fonte-public-sans, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --fonte-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.125rem;
+  --t-xl: 1.375rem;
+  --t-2xl: 1.75rem;
+  --entrelinha: 1.5;
+  --entrelinha-titulo: 1.25;
+
+  /* Espaço (base 4px) */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 20px;
+  --e-6: 24px;
+  --e-8: 32px;
+  --e-10: 40px;
+
+  /* Forma: controles 8px, cartões 12px, pílula só em selos. */
+  --raio-controle: 8px;
+  --raio-cartao: 12px;
+  --raio-pilula: 999px;
+  --sombra-1: 0 1px 2px rgb(20 40 25 / 0.06), 0 2px 6px rgb(20 40 25 / 0.05);
+  --sombra-2: 0 8px 24px rgb(20 40 25 / 0.16);
+
+  /* Interação */
+  --alvo-min: 44px;
+  --altura-controle: 48px;
+  --cor-foco: var(--texto);
+  --transicao: 140ms ease;
+
+  /* Layout e camadas */
+  --altura-cabecalho: 56px;
+  --altura-barra-inferior: 64px;
+  --largura-conteudo: 1120px;
+  --largura-lateral: 248px;
+  --z-flutuante: 15;
+  --z-cabecalho: 20;
+  --z-nav: 20;
+
+  /* Faixa da marca (login) */
   --marca: var(--verde-escuro);
   --marca-texto: #ffffff;
-
-  --sucesso: #1f7a32;
-  --sucesso-fundo: #e5f4e8;
-  --erro: #b3141a;
-  --erro-fundo: #fde8e8;
-  --aviso-fundo: #fff6dd;
-
-  --raio: 12px;
-  --raio-pequeno: 8px;
-  --sombra: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.05);
-  --foco: 0 0 0 3px rgb(205 25 30 / 0.35);
-  --altura-barra-inferior: 64px;
-  --largura-conteudo: 960px;
 
   color-scheme: light;
 }
@@ -42,19 +104,42 @@
     --fundo: #111512;
     --superficie: #1a201b;
     --superficie-2: #232b24;
+    --superficie-3: #2d372e;
     --texto: #e9eee9;
-    --texto-suave: #a5b0a7;
+    --texto-suave: #a9b4ab;
     --borda: #334036;
+    --borda-controle: #74827a;
+
+    --acao: #4cb860;
+    --acao-hover: #6cc97d;
+    --acao-texto: #0d1a10;
+    --acao-suave: #1d3a22;
+    --perigo: #ff9a9d;
+    --perigo-fundo: #3a1517;
+    --info: #9cc8ef;
+    --info-fundo: #16283a;
+
+    --ok: #86dc96;
+    --ok-fundo: #183520;
+    --vencido: #ff9a9d;
+    --vencido-fundo: #3a1517;
+    --recarga: #f2c94c;
+    --recarga-fundo: #3a3214;
+    --inativo: #a9b4ab;
+    --inativo-fundo: #232b24;
+
     --marca: #17531f;
-    --primaria: #e0262c;
-    --primaria-hover: #f04a4f;
-    --sucesso: #6ccf7e;
-    --sucesso-fundo: #183520;
-    --erro: #ff8a8e;
-    --erro-fundo: #3a1517;
-    --aviso-fundo: #3a3214;
-    --foco: 0 0 0 3px rgb(240 74 79 / 0.45);
+    --sombra-1: 0 1px 2px rgb(0 0 0 / 0.3);
+    --sombra-2: 0 8px 24px rgb(0 0 0 / 0.45);
+
     color-scheme: dark;
+  }
+}
+
+/* Desktop (mouse): controles um pouco mais baixos; no toque ficam com 48px. */
+@media (min-width: 1024px) and (pointer: fine) {
+  :root {
+    --altura-controle: 44px;
   }
 }
 
@@ -71,9 +156,11 @@ body {
 body {
   background: var(--fundo);
   color: var(--texto);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-family: var(--fonte);
+  font-size: var(--t-md);
+  line-height: var(--entrelinha);
+  /* Códigos, datas e quantidades alinhados em listas e tabelas. */
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -85,13 +172,16 @@ a {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: var(--entrelinha-titulo);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
+/* Outline (e não box-shadow): continua visível no modo de alto contraste do sistema. */
 :focus-visible {
-  outline: none;
-  box-shadow: var(--foco);
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
 }
 
 /* Elementos que só recebem foco por código (ex.: título de um painel recém-aberto, para leitores de tela). */
@@ -103,106 +193,390 @@ h3 {
 /* Utilitários de formulário e botões, usados em todas as telas. */
 .campo {
   display: grid;
-  gap: 6px;
+  gap: var(--e-2);
 }
 
 .campo label {
   font-weight: 600;
-  font-size: 0.95rem;
 }
 
-.campo input {
+.campo input,
+.campo select,
+.campo textarea {
   width: 100%;
-  min-height: 48px;
+  min-height: var(--altura-controle);
   padding: 10px 14px;
   font: inherit;
   color: var(--texto);
   background: var(--superficie);
-  border: 1.5px solid var(--borda);
-  border-radius: var(--raio-pequeno);
+  border: 1.5px solid var(--borda-controle);
+  border-radius: var(--raio-controle);
+  transition: border-color var(--transicao);
 }
 
-.campo input:focus-visible {
-  border-color: var(--primaria);
+.campo textarea {
+  min-height: 96px;
+  resize: vertical;
 }
 
-.campo input[aria-invalid="true"] {
-  border-color: var(--erro);
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+.campo input:hover,
+.campo select:hover,
+.campo textarea:hover {
+  border-color: var(--texto-suave);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  border-color: var(--acao);
+}
+
+.campo input[aria-invalid="true"],
+.campo select[aria-invalid="true"],
+.campo textarea[aria-invalid="true"] {
+  border-color: var(--perigo);
+  box-shadow: inset 0 0 0 1px var(--perigo);
 }
 
 .campo .dica {
   color: var(--texto-suave);
-  font-size: 0.875rem;
+  font-size: var(--t-sm);
 }
 
-.campo .erro-campo {
-  color: var(--erro);
-  font-size: 0.875rem;
-  font-weight: 500;
+.erro-campo {
+  display: block;
+  position: relative;
+  padding-left: 24px;
+  color: var(--perigo);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.erro-campo::before {
+  content: "!";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--perigo);
+  color: var(--superficie);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 20px;
+  gap: var(--e-2);
+  min-height: var(--altura-controle);
+  padding: 0 var(--e-5);
   font: inherit;
   font-weight: 600;
-  border: none;
-  border-radius: var(--raio-pequeno);
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+  border-radius: var(--raio-controle);
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao),
+    color var(--transicao);
 }
 
+.botao:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Desabilitado sem opacidade: o texto continua legível (AA). */
 .botao:disabled {
-  opacity: 0.6;
+  background: var(--superficie-3);
+  border-color: var(--superficie-3);
+  color: var(--texto-suave);
   cursor: not-allowed;
 }
 
 .botao-primario {
-  background: var(--primaria);
-  color: var(--primaria-texto);
+  background: var(--acao);
+  color: var(--acao-texto);
 }
 
 .botao-primario:hover:not(:disabled) {
-  background: var(--primaria-hover);
+  background: var(--acao-hover);
 }
 
 .botao-secundario {
-  background: var(--superficie-2);
+  background: var(--superficie);
   color: var(--texto);
-  border: 1.5px solid var(--borda);
+  border-color: var(--borda-controle);
+}
+
+.botao-secundario:hover:not(:disabled) {
+  background: var(--superficie-2);
+}
+
+.botao-perigo {
+  background: var(--perigo-forte);
+  color: #ffffff;
+}
+
+.botao-perigo:hover:not(:disabled) {
+  background: var(--perigo-hover);
+}
+
+/* Ação destrutiva secundária (ex.: "Desativar" na linha da lista). */
+.botao-perigo-contorno {
+  background: var(--superficie);
+  color: var(--perigo);
+  border-color: color-mix(in srgb, var(--perigo) 45%, var(--borda));
+}
+
+.botao-perigo-contorno:hover:not(:disabled) {
+  background: var(--perigo-fundo);
+  border-color: var(--perigo);
 }
 
 .botao-bloco {
   width: 100%;
 }
 
+/* Pilha vertical de formulário: campos, avisos e ações com o mesmo ritmo. */
+.pilha {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.pilha > p {
+  margin: 0;
+}
+
+.formulario-estreito {
+  max-width: 560px;
+}
+
+/* Formulário aberto no topo de uma lista (ex.: novo Gestor): destacado do restante. */
+.formulario-destaque {
+  margin-bottom: var(--e-5);
+  border-color: color-mix(in srgb, var(--acao) 40%, var(--borda));
+  box-shadow: var(--sombra-2);
+}
+
+.formulario-destaque h2 {
+  font-size: var(--t-lg);
+}
+
+.texto-auxiliar {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+}
+
+/* Ações de formulário: lado a lado; no celular dividem a largura. */
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.acoes-formulario > * {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 768px) {
+  .acoes-formulario {
+    justify-content: flex-end;
+  }
+
+  .acoes-formulario > * {
+    flex: 0 0 auto;
+    min-width: 140px;
+  }
+}
+
+/* Link "voltar" acima do título: seta em CSS e alvo de toque de 44px. */
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--alvo-min);
+  margin: calc(-1 * var(--e-3)) 0 var(--e-1);
+  padding-right: var(--e-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--texto-suave);
+  text-decoration: none;
+  border-radius: var(--raio-controle);
+  transition: color var(--transicao);
+}
+
+.link-voltar::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: 3px;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.link-voltar:hover {
+  color: var(--acao);
+}
+
 .cartao {
   background: var(--superficie);
   border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  padding: 20px;
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-1);
+  padding: var(--e-4);
 }
 
+@media (min-width: 768px) {
+  .cartao {
+    padding: var(--e-5);
+  }
+}
+
+/* Avisos: ícone em CSS (posição absoluta, para não quebrar o texto com elementos internos). */
 .aviso {
-  padding: 12px 14px;
-  border-radius: var(--raio-pequeno);
+  position: relative;
+  padding: var(--e-3) var(--e-4) var(--e-3) 44px;
+  border-radius: var(--raio-controle);
+  border-left: 4px solid currentColor;
   font-weight: 500;
 }
 
+.aviso::before {
+  position: absolute;
+  left: 14px;
+  top: calc(var(--e-3) + 0.15em);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .aviso-sucesso {
-  background: var(--sucesso-fundo);
-  color: var(--sucesso);
+  background: var(--ok-fundo);
+  color: var(--ok);
+}
+
+.aviso-sucesso::before {
+  content: "✓";
+  color: var(--ok-fundo);
 }
 
 .aviso-erro {
-  background: var(--erro-fundo);
-  color: var(--erro);
+  background: var(--perigo-fundo);
+  color: var(--perigo);
+}
+
+.aviso-erro::before {
+  content: "!";
+  color: var(--perigo-fundo);
+}
+
+.aviso-info {
+  background: var(--info-fundo);
+  color: var(--info);
+}
+
+.aviso-info::before {
+  content: "i";
+  color: var(--info-fundo);
+}
+
+.aviso-alerta {
+  background: var(--recarga-fundo);
+  color: var(--recarga);
+}
+
+.aviso-alerta::before {
+  content: "!";
+  color: var(--recarga-fundo);
+}
+
+/* Selo de situação: cor + ícone + texto. */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--raio-pilula);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.selo svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.selo-em_dia {
+  background: var(--ok-fundo);
+  color: var(--ok);
+}
+
+.selo-vencido {
+  background: var(--vencido-fundo);
+  color: var(--vencido);
+}
+
+.selo-pendente_recarga {
+  background: var(--recarga-fundo);
+  color: var(--recarga);
+}
+
+.selo-desativado {
+  background: var(--inativo-fundo);
+  color: var(--inativo);
+  box-shadow: inset 0 0 0 1px var(--borda);
+}
+
+/* Esqueleto de carregamento: mesmo formato do conteúdo final. */
+.esqueleto {
+  display: block;
+  border-radius: var(--raio-controle);
+  background: var(--superficie-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .esqueleto {
+    animation: esqueleto 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes esqueleto {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .visualmente-oculto {

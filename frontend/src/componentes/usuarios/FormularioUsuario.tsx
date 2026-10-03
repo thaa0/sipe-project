@@ -79,24 +79,23 @@ export function FormularioUsuario({ recurso, titulo, aoCadastrar, aoCancelar }: 
     <form
       onSubmit={cadastrar}
       noValidate
-      className="cartao"
+      className="cartao pilha formulario-destaque"
       aria-label={titulo}
-      style={{ display: "grid", gap: 16, marginBottom: 20, borderTop: "4px solid var(--primaria)" }}
     >
-      <h2 style={{ fontSize: "1.15rem" }}>{titulo}</h2>
+      <h2>{titulo}</h2>
       {erroGeral && (
-        <p role="alert" className="aviso aviso-erro" style={{ margin: 0 }}>
+        <p role="alert" className="aviso aviso-erro">
           {erroGeral}
         </p>
       )}
       {campo("nome", "Nome", "text", "name")}
       {campo("email", "E-mail", "email", "email")}
       {campo("senha", "Senha inicial", "password", "new-password", `Pelo menos ${TAMANHO_MINIMO_SENHA} caracteres.`)}
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="submit" className="botao botao-primario" disabled={enviando} style={{ flex: 1 }}>
+      <div className="acoes-formulario">
+        <button type="submit" className="botao botao-primario" disabled={enviando}>
           {enviando ? "Cadastrando…" : "Cadastrar"}
         </button>
-        <button type="button" className="botao botao-secundario" onClick={aoCancelar} style={{ flex: 1 }}>
+        <button type="button" className="botao botao-secundario" onClick={aoCancelar}>
           Cancelar
         </button>
       </div>

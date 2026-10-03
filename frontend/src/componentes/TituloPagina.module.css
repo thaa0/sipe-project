@@ -1,8 +1,8 @@
 /* Celular: ação abaixo do título, na largura toda. */
 .titulo {
   display: grid;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: var(--e-4);
+  margin-bottom: var(--e-6);
 }
 
 .textos h1 {
@@ -10,7 +10,8 @@
 }
 
 .textos p {
-  margin: 4px 0 0;
+  max-width: 65ch;
+  margin: var(--e-1) 0 0;
   color: var(--texto-suave);
 }
 
@@ -21,7 +22,11 @@
 @media (min-width: 768px) {
   .titulo {
     grid-template-columns: 1fr auto;
-    align-items: start;
+    align-items: end;
+  }
+
+  .textos h1 {
+    font-size: var(--t-2xl);
   }
 
   .acao :global(.botao) {

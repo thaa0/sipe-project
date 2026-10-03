@@ -32,7 +32,7 @@ export function FormularioItem({ id, rotulo, inicial = "", textoSalvar, aoSalvar
   }
 
   return (
-    <form onSubmit={salvar} noValidate style={{ display: "grid", gap: 12 }}>
+    <form onSubmit={salvar} noValidate className="pilha">
       <div className="campo">
         <label htmlFor={id}>{rotulo}</label>
         <input
@@ -48,11 +48,11 @@ export function FormularioItem({ id, rotulo, inicial = "", textoSalvar, aoSalvar
         />
         {erro && <span id={`${id}-erro`} className="erro-campo">{erro}</span>}
       </div>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="submit" className="botao botao-primario" disabled={salvando} style={{ flex: 1 }}>
+      <div className="acoes-formulario">
+        <button type="submit" className="botao botao-primario" disabled={salvando}>
           {salvando ? "Salvando…" : textoSalvar}
         </button>
-        <button type="button" className="botao botao-secundario" onClick={aoCancelar} style={{ flex: 1 }}>
+        <button type="button" className="botao botao-secundario" onClick={aoCancelar}>
           Cancelar
         </button>
       </div>

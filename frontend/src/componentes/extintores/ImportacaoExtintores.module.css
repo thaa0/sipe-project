@@ -1,16 +1,42 @@
 .cartao {
   display: grid;
-  gap: 16px;
-  margin-bottom: 16px;
-  max-width: 640px;
+  gap: var(--e-6);
+  max-width: 720px;
+  margin-bottom: var(--e-4);
 }
 
+/* Passos numerados em círculos (contador CSS). */
 .passos {
   display: grid;
-  gap: 8px;
+  gap: var(--e-4);
   margin: 0;
-  padding-left: 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
   color: var(--texto-suave);
+}
+
+.passos li {
+  position: relative;
+  min-height: 28px;
+  padding-left: 44px;
+  counter-increment: passo;
+}
+
+.passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--acao-suave);
+  color: var(--acao);
+  font-size: var(--t-sm);
+  font-weight: 700;
 }
 
 .passos strong {
@@ -18,56 +44,104 @@
 }
 
 .link {
-  color: var(--primaria);
+  color: var(--acao);
   font-weight: 700;
+  text-underline-offset: 3px;
 }
 
 .formulario {
   display: grid;
-  gap: 12px;
+  gap: var(--e-4);
+  padding-top: var(--e-5);
+  border-top: 1px solid var(--borda);
 }
 
+@media (min-width: 768px) {
+  .formulario > button {
+    justify-self: end;
+    min-width: 160px;
+  }
+}
+
+:global(.campo) .arquivo,
 .arquivo {
-  min-height: 48px;
-  padding: 10px;
+  min-height: 64px;
+  padding: var(--e-3);
   font: inherit;
+  color: var(--texto-suave);
   background: var(--superficie-2);
-  border: 1.5px dashed var(--borda);
-  border-radius: var(--raio-pequeno);
+  border: 1.5px dashed var(--borda-controle);
+  border-radius: var(--raio-cartao);
+  cursor: pointer;
+}
+
+.arquivo::file-selector-button {
+  min-height: 40px;
+  margin-right: var(--e-3);
+  padding: 0 var(--e-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-controle);
+  border-radius: var(--raio-controle);
+  cursor: pointer;
+}
+
+.arquivo:hover {
+  border-color: var(--acao);
 }
 
 .erros {
   display: grid;
-  gap: 12px;
+  gap: var(--e-3);
+  max-width: 720px;
+}
+
+.erros > p {
+  margin: 0;
+}
+
+/* A tabela de erros rola sozinha no celular, sem empurrar a página para os lados. */
+.rolagem {
+  overflow-x: auto;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
 }
 
 .tabela {
   width: 100%;
+  min-width: 420px;
   border-collapse: collapse;
-  background: var(--superficie);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  overflow: hidden;
-  font-size: 0.9rem;
+  font-size: var(--t-sm);
 }
 
 .tabela th,
 .tabela td {
-  padding: 10px 12px;
+  padding: 10px var(--e-3);
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--borda);
 }
 
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .tabela th {
   background: var(--superficie-2);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: var(--t-xs);
+  font-weight: 600;
   color: var(--texto-suave);
 }
 
+.tabela td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .tabela td:nth-child(2) {
-  font-family: ui-monospace, monospace;
-  font-size: 0.8rem;
+  font-family: var(--fonte-mono);
+  font-size: var(--t-xs);
 }

@@ -13,14 +13,15 @@
   min-height: min(55vh, 440px);
   max-height: 80vh;
   background: #fff;
-  border-radius: var(--raio-pequeno);
+  border-radius: var(--raio-controle);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
 .visor:focus-visible {
-  box-shadow: var(--foco);
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
 }
 
 .ampliado {
@@ -51,40 +52,47 @@
 
 .controles {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--e-2);
+  right: var(--e-2);
   z-index: 3;
   display: grid;
-  gap: 4px;
+  gap: 2px;
   justify-items: center;
-  padding: 4px;
+  padding: var(--e-1);
   background: var(--superficie);
   border: 1px solid var(--borda);
-  border-radius: var(--raio-pequeno);
-  box-shadow: var(--sombra);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-2);
 }
 
 .controles button {
-  width: 40px;
-  height: 40px;
+  width: var(--alvo-min);
+  height: var(--alvo-min);
   font: inherit;
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--texto);
-  background: var(--superficie-2);
-  border: 1px solid var(--borda);
-  border-radius: 6px;
+  background: transparent;
+  border: none;
+  border-radius: var(--raio-controle);
   cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.controles button:hover:not(:disabled) {
+  background: var(--superficie-2);
 }
 
 .controles button:disabled {
-  opacity: 0.4;
+  color: var(--texto-suave);
+  opacity: 0.45;
   cursor: default;
 }
 
 .controles span {
-  font-size: 0.7rem;
+  padding: 2px 0;
+  font-size: var(--t-xs);
   font-weight: 700;
   color: var(--texto-suave);
 }

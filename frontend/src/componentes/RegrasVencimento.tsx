@@ -115,7 +115,7 @@ function FormularioRegra({ inicial }: { inicial: RegraVencimento }) {
         {campo("prazo_teste_hidrostatico_meses", "Teste hidrostático (meses)")}
       </div>
       {aviso && (
-        <p role={aviso.tipo === "erro" ? "alert" : "status"} className={`aviso aviso-${aviso.tipo}`} style={{ margin: 0 }}>
+        <p role={aviso.tipo === "erro" ? "alert" : "status"} className={`aviso aviso-${aviso.tipo}`}>
           {aviso.texto}
         </p>
       )}
