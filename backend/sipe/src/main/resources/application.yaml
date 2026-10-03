@@ -32,3 +32,11 @@ management:
   endpoint:
     health:
       show-details: never
+
+sipe:
+  carga-inicial:
+    admin-nome: ${SIPE_ADMIN_NOME:}
+    admin-email: ${SIPE_ADMIN_EMAIL:}
+    admin-senha: ${SIPE_ADMIN_SENHA:}
+    frequencia-inspecao-dias: ${SIPE_FREQUENCIA_INSPECAO_DIAS:}
+    dias-antecedencia-alerta: ${SIPE_DIAS_ANTECEDENCIA_ALERTA:}

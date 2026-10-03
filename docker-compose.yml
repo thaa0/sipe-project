@@ -22,6 +22,12 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-sipe}
       DB_USER: ${DB_USER:-sipe}
       DB_PASSWORD: ${DB_PASSWORD:-sipe}
+      # Carga inicial (exigidas só na primeira subida; ver SIPE-02)
+      SIPE_ADMIN_NOME: ${SIPE_ADMIN_NOME:-}
+      SIPE_ADMIN_EMAIL: ${SIPE_ADMIN_EMAIL:-}
+      SIPE_ADMIN_SENHA: ${SIPE_ADMIN_SENHA:-}
+      SIPE_FREQUENCIA_INSPECAO_DIAS: ${SIPE_FREQUENCIA_INSPECAO_DIAS:-}
+      SIPE_DIAS_ANTECEDENCIA_ALERTA: ${SIPE_DIAS_ANTECEDENCIA_ALERTA:-}
     ports:
       - "${API_PORT_HOST:-8080}:8080"
     depends_on:

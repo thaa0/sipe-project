@@ -5,8 +5,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 import com.demo.sipe.compartilhado.erro.ErroResposta;
@@ -19,7 +22,13 @@ import tools.jackson.databind.json.JsonMapper;
  * O login com token é implementado na SIPE-03; até lá, só as rotas públicas respondem.
  */
 @Configuration(proxyBeanMethods = false)
+@EnableMethodSecurity
 public class AutenticacaoConfig {
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
     @Bean
     SecurityFilterChain cadeiaSeguranca(HttpSecurity http, JsonMapper jsonMapper) throws Exception {

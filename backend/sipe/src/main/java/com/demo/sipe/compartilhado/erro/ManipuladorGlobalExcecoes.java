@@ -64,10 +64,16 @@ public class ManipuladorGlobalExcecoes {
         return responder(HttpStatus.NOT_FOUND, ErroResposta.de("NAO_ENCONTRADO", "Recurso não encontrado."));
     }
 
-    // Repassadas ao Spring Security, que responde 401/403 no formato padrão.
-    @ExceptionHandler({ AuthenticationException.class, AccessDeniedException.class })
-    void repassarSeguranca(RuntimeException ex) {
-        throw ex;
+    // Lançadas pela segurança de método (@PreAuthorize) já dentro do controller.
+    @ExceptionHandler(AuthenticationException.class)
+    ResponseEntity<ErroResposta> tratarNaoAutenticado(AuthenticationException ex) {
+        return responder(HttpStatus.UNAUTHORIZED, ErroResposta.de("NAO_AUTENTICADO", "Autenticação necessária."));
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    ResponseEntity<ErroResposta> tratarAcessoNegado(AccessDeniedException ex) {
+        return responder(HttpStatus.FORBIDDEN,
+                ErroResposta.de("ACESSO_NEGADO", "Você não tem permissão para acessar este recurso."));
     }
 
     @ExceptionHandler(Exception.class)
