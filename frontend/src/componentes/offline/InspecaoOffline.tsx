@@ -8,11 +8,11 @@ import { useConectado } from "@/lib/conexao";
 import { ehUuid } from "@/lib/inspecao";
 import { lerChecklist, type ChecklistEmCache } from "@/lib/offline/checklist";
 import { rotuloIdentificador } from "@/lib/offline/pendentes";
+import { EVENTO_FILA } from "@/lib/offline/sincronizacao";
 
 import { FormularioInspecao } from "../inspecoes/FormularioInspecao";
 import { LeitorQr, type ExtintorIdentificado } from "../inspecoes/LeitorQr";
 import { TituloPagina } from "../TituloPagina";
-import { EVENTO_FILA } from "./EstadoOffline";
 import estilos from "./InspecaoOffline.module.css";
 import { PrepararOffline } from "./PrepararOffline";
 

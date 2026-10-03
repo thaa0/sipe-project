@@ -43,9 +43,7 @@ public class RegistrarInspecaoService implements RegistrarInspecaoUseCase {
         Inspecao inspecao = Inspecao.registrar(dados, checklist.itensAtivos(), idInspetor, FotoJpeg.opcional(foto),
                 OffsetDateTime.now(relogio));
         inspecoes.salvar(inspecao);
-        extintores.aplicarInspecao(dados.extintorId(),
-                dados.dataInspecao().atZoneSameInstant(fusoHorario).toLocalDate(), dados.recargaRealizadaEm(),
-                dados.testeHidrostaticoRealizadoEm());
+        extintores.aplicarInspecao(inspecao.getExtintorId(), inspecao.efeitosNoExtintor(fusoHorario));
         return inspecao;
     }
 }

@@ -13,4 +13,7 @@ public interface ChecklistInspecaoPort {
 
     /** Posição de cada item no checklist, incluindo os desativados (itens nunca são apagados). */
     Map<UUID, Integer> ordemDeTodosOsItens();
+
+    /** Texto atual de todos os itens, inclusive os desativados (itens nunca são apagados). */
+    Map<UUID, String> descricaoDeTodosOsItens();
 }

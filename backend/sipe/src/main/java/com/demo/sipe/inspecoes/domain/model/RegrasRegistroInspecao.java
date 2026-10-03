@@ -35,26 +35,68 @@ public final class RegrasRegistroInspecao {
         String observacaoGeral = observacao(brutos.observacaoGeral(), "observacao_geral", problemas);
         LocalDate recarga = data(brutos.recargaRealizadaEm(), "recarga_realizada_em", problemas);
         LocalDate teste = data(brutos.testeHidrostaticoRealizadoEm(), "teste_hidrostatico_realizado_em", problemas);
-        List<RespostaItem> respostas = respostas(brutos.itens(), problemas);
+        List<RespostaItem> respostas = respostas(brutos.itens(), "itens", problemas);
         if (!problemas.isEmpty()) {
             throw new DadosInspecaoInvalidosException(problemas);
         }
         return new DadosInspecao(extintorId, dataInspecao, observacaoGeral, recarga, teste, respostas);
     }
 
-    private static List<RespostaItem> respostas(List<DadosBrutosInspecao.RespostaBruta> itens,
+    /**
+     * Inspeção feita offline e enviada na sincronização (SIPE-24): o extintor vem como identificador (UUID do QR ou
+     * código digitado) e as respostas, em {@code respostas}. Exige ao menos uma resposta.
+     */
+    public static DadosSincronizacao converterSincronizacao(DadosBrutosSincronizacao brutos) {
+        List<DetalheErro> problemas = new ArrayList<>();
+        OrigemIdentificador origem = origem(brutos.origemIdentificador(), problemas);
+        String identificador = identificador(brutos.identificadorExtintor(), problemas);
+        OffsetDateTime dataInspecao = instante(brutos.dataInspecao(), problemas);
+        String observacaoGeral = observacao(brutos.observacaoGeral(), "observacao_geral", problemas);
+        LocalDate recarga = data(brutos.recargaRealizadaEm(), "recarga_realizada_em", problemas);
+        LocalDate teste = data(brutos.testeHidrostaticoRealizadoEm(), "teste_hidrostatico_realizado_em", problemas);
+        List<RespostaItem> respostas = respostas(brutos.respostas(), "respostas", problemas);
+        if (brutos.respostas() != null && brutos.respostas().isEmpty()) {
+            problemas.add(new DetalheErro("respostas", "Envie ao menos uma resposta do checklist."));
+        }
+        if (!problemas.isEmpty()) {
+            throw new DadosInspecaoInvalidosException(problemas);
+        }
+        return new DadosSincronizacao(identificador, origem, dataInspecao, observacaoGeral, recarga, teste,
+                respostas);
+    }
+
+    private static OrigemIdentificador origem(String valor, List<DetalheErro> problemas) {
+        if (vazio(valor)) {
+            problemas.add(new DetalheErro("origem_identificador", "Campo obrigatório."));
+            return null;
+        }
+        return OrigemIdentificador.deCodigo(valor.trim()).orElseGet(() -> {
+            problemas.add(new DetalheErro("origem_identificador", "Use qr_id ou cod_manual."));
+            return null;
+        });
+    }
+
+    private static String identificador(String valor, List<DetalheErro> problemas) {
+        if (vazio(valor)) {
+            problemas.add(new DetalheErro("identificador_extintor", "Campo obrigatório."));
+            return null;
+        }
+        return valor.trim();
+    }
+
+    private static List<RespostaItem> respostas(List<DadosBrutosInspecao.RespostaBruta> itens, String campo,
             List<DetalheErro> problemas) {
         if (itens == null) {
-            problemas.add(new DetalheErro("itens", "Campo obrigatório."));
+            problemas.add(new DetalheErro(campo, "Campo obrigatório."));
             return List.of();
         }
         List<RespostaItem> respostas = new ArrayList<>();
         Set<UUID> vistos = new HashSet<>();
         for (int i = 0; i < itens.size(); i++) {
-            String prefixo = "itens[" + i + "].";
+            String prefixo = campo + "[" + i + "].";
             DadosBrutosInspecao.RespostaBruta bruta = itens.get(i);
             if (bruta == null) {
-                problemas.add(new DetalheErro("itens[" + i + "]", "Resposta vazia."));
+                problemas.add(new DetalheErro(campo + "[" + i + "]", "Resposta vazia."));
                 continue;
             }
             UUID idItem = uuid(bruta.itemChecklistId(), prefixo + "item_checklist_id", problemas);

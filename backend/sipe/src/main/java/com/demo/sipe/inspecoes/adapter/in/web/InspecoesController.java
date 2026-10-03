@@ -25,8 +25,12 @@ import com.demo.sipe.compartilhado.domain.acesso.UsuarioAutenticado;
 import com.demo.sipe.compartilhado.domain.foto.FotoJpeg;
 import com.demo.sipe.inspecoes.application.port.in.ConsultarInspecoesUseCase;
 import com.demo.sipe.inspecoes.application.port.in.RegistrarInspecaoUseCase;
+import com.demo.sipe.inspecoes.application.port.in.SincronizarInspecaoUseCase;
+import com.demo.sipe.inspecoes.domain.model.ResultadoSincronizacao;
 import com.demo.sipe.inspecoes.domain.exception.DadosInspecaoInvalidosException;
 import com.demo.sipe.inspecoes.domain.model.Inspecao;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import tools.jackson.databind.json.JsonMapper;
 
@@ -47,15 +51,43 @@ class InspecoesController {
         }
     }
 
+    /** {@code id_inspecao} quando registrada; {@code motivo} (inexistente | desativado) quando não. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    record SincronizacaoResposta(String resultado, UUID idInspecao, String motivo) {
+
+        static SincronizacaoResposta de(ResultadoSincronizacao resultado) {
+            return resultado.foiRegistrada() ? new SincronizacaoResposta("registrada", resultado.idInspecao(), null)
+                    : new SincronizacaoResposta("nao_registrada", null, resultado.motivo().getCodigo());
+        }
+    }
+
     private final RegistrarInspecaoUseCase registrarInspecao;
+    private final SincronizarInspecaoUseCase sincronizarInspecao;
     private final ConsultarInspecoesUseCase consultarInspecoes;
     private final JsonMapper jsonMapper;
 
-    InspecoesController(RegistrarInspecaoUseCase registrarInspecao, ConsultarInspecoesUseCase consultarInspecoes,
-            JsonMapper jsonMapper) {
+    InspecoesController(RegistrarInspecaoUseCase registrarInspecao, SincronizarInspecaoUseCase sincronizarInspecao,
+            ConsultarInspecoesUseCase consultarInspecoes, JsonMapper jsonMapper) {
         this.registrarInspecao = registrarInspecao;
+        this.sincronizarInspecao = sincronizarInspecao;
         this.consultarInspecoes = consultarInspecoes;
         this.jsonMapper = jsonMapper;
+    }
+
+    /**
+     * Pendência offline (SIPE-24). 201 registrada; 200 não registrada (o Gestor foi avisado por e-mail); 422 dados;
+     * 503 se o aviso não pôde ser enviado (o aparelho mantém a pendência).
+     */
+    @PostMapping(path = "/sincronizacao", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    ResponseEntity<SincronizacaoResposta> sincronizar(@RequestPart("dados") String dados,
+            @RequestPart(name = "foto", required = false) MultipartFile foto,
+            @AuthenticationPrincipal UsuarioAutenticado usuario) throws IOException {
+        var requisicao = ParteJson.ler(jsonMapper, dados, DadosSincronizacaoRequisicao.class,
+                DadosInspecaoInvalidosException::new);
+        ResultadoSincronizacao resultado = sincronizarInspecao.sincronizar(usuario.idUsuario(),
+                requisicao.paraDados(), foto == null ? null : foto.getBytes());
+        return ResponseEntity.status(resultado.foiRegistrada() ? HttpStatus.CREATED : HttpStatus.OK)
+                .body(SincronizacaoResposta.de(resultado));
     }
 
     @GetMapping("/{idInspecao}")

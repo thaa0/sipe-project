@@ -1,6 +1,6 @@
 import type { StatusItem } from "@/lib/cliente/modelos";
 
-import { operar, STORE_PENDENTES } from "./banco";
+import { alterar, operar, STORE_PENDENTES } from "./banco";
 
 /** Limite offline (Fonte §3.4): pendência não sincronizada em 24 h é apagada do aparelho. */
 export const LIMITE_OFFLINE_MS = 24 * 60 * 60 * 1000;
@@ -48,11 +48,9 @@ export async function listarPendentes(): Promise<InspecaoPendente[]> {
   return todas.sort((a, b) => Date.parse(a.data_inspecao) - Date.parse(b.data_inspecao));
 }
 
+/** Altera uma pendência, se ela ainda existir (pode ter sido apagada pelo prazo de 24 h). */
 export async function atualizarPendente(id: number, mudancas: Partial<InspecaoPendente>): Promise<void> {
-  const atual = await operar<InspecaoPendente | undefined>(STORE_PENDENTES, "readonly", (s) => s.get(id));
-  if (atual) {
-    await operar(STORE_PENDENTES, "readwrite", (s) => s.put({ ...atual, ...mudancas, id_local: id }));
-  }
+  await alterar<InspecaoPendente>(STORE_PENDENTES, id, (atual) => ({ ...atual, ...mudancas, id_local: id }));
 }
 
 export async function removerPendente(id: number): Promise<void> {

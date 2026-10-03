@@ -5,11 +5,12 @@ import { useCallback, useEffect, useState } from "react";
 
 import { useConectado } from "@/lib/conexao";
 import { listarPendentes, removerExpiradas } from "@/lib/offline/pendentes";
+import { EVENTO_FILA, sincronizarPendentes, useSincronizacao } from "@/lib/offline/sincronizacao";
 
 import estilos from "./EstadoOffline.module.css";
+import { ResumoSincronizacao } from "./ResumoSincronizacao";
 
-/** Evento disparado quando a fila muda (salvar, sincronizar), para a contagem se atualizar. */
-export const EVENTO_FILA = "sipe:fila-pendentes";
+export { EVENTO_FILA };
 const CHAVE_EXPIRADAS = "sipe-pendentes-expiradas";
 const INTERVALO_MS = 5 * 60 * 1000;
 
@@ -22,11 +23,12 @@ function lerExpiradas(): number {
 }
 
 /**
- * Faixa do Inspetor (SIPE-23): mostra quando está sem internet e quantas inspeções aguardam envio, e apaga as que
- * passaram de 24 h (ao abrir o app e a cada 5 minutos), avisando quantas foram perdidas.
+ * Faixa do Inspetor (SIPE-23/24): mostra quando está sem internet e quantas inspeções aguardam envio, apaga as que
+ * passaram de 24 h (ao abrir o app e a cada 5 minutos) e sincroniza ao abrir o app e quando a conexão volta.
  */
 export function EstadoOffline() {
   const conectado = useConectado();
+  const { sincronizando, resumo } = useSincronizacao();
   const [pendentes, setPendentes] = useState(0);
   const [expiradas, setExpiradas] = useState(0);
 
@@ -46,6 +48,13 @@ export function EstadoOffline() {
       // IndexedDB indisponível (navegação privada antiga): o modo offline não funciona, mas o app segue online.
     }
   }, []);
+
+  // Ao abrir o app e sempre que a conexão volta (evento online), envia o que estiver na fila.
+  useEffect(() => {
+    if (conectado) {
+      sincronizarPendentes().catch(() => undefined);
+    }
+  }, [conectado]);
 
   useEffect(() => {
     // Sincroniza com sistemas externos (IndexedDB e localStorage); o setState só ocorre após a leitura assíncrona.
@@ -68,7 +77,7 @@ export function EstadoOffline() {
     setExpiradas(0);
   }
 
-  if (conectado && pendentes === 0 && expiradas === 0) {
+  if (conectado && pendentes === 0 && expiradas === 0 && !sincronizando && !resumo) {
     return null;
   }
   return (
@@ -86,10 +95,12 @@ export function EstadoOffline() {
           </button>
         </div>
       )}
-      {(!conectado || pendentes > 0) && (
+      <ResumoSincronizacao />
+      {(!conectado || pendentes > 0 || sincronizando) && (
         <p className={estilos.estado} role="status">
           {!conectado && <span className={estilos.semRede}>Sem internet</span>}
-          {pendentes > 0 && (
+          {sincronizando && <span>Enviando inspeções…</span>}
+          {pendentes > 0 && !sincronizando && (
             <Link href="/inspecoes/pendentes" className={estilos.pendentes}>
               {pendentes === 1 ? "1 inspeção aguardando envio" : `${pendentes} inspeções aguardando envio`}
             </Link>

@@ -25,6 +25,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.demo.sipe.EmailsTeste;
 import com.demo.sipe.Imagens;
 import com.demo.sipe.TesteIntegracao;
 import com.demo.sipe.compartilhado.domain.acesso.Perfil;
@@ -98,7 +99,7 @@ class EmailOcorrenciaTests {
 		List<String> destinatarios = Arrays.stream(mensagem.getAllRecipients()).map(Address::toString).toList();
 		assertThat(destinatarios).contains(emailAutor, outroGestor).doesNotContain(gestorInativo, emailInspetor);
 		assertThat(mensagem.getSubject()).isEqualTo("[SIPE] Ocorrência: Uso emergencial (" + codExtintor + ")");
-		String corpo = texto(mensagem);
+		String corpo = EmailsTeste.texto(mensagem);
 		assertThat(corpo).contains("Extintor: " + codExtintor, "Localização: Bloco E-mail",
 				"Aberta por: Gil Gestor (" + emailAutor + ")", "ficou pendente de recarga.", "Ocorrência de teste");
 	}
@@ -121,7 +122,7 @@ class EmailOcorrenciaTests {
 		assertThat(anexo.getFileName()).isEqualTo("foto-ocorrencia.jpg");
 		assertThat(anexo.getContentType()).startsWith("image/jpeg");
 		assertThat(anexo.getInputStream().readAllBytes()).isEqualTo(foto);
-		assertThat(texto(mensagem)).contains("Aberta por: Ivo Inspetor (" + emailInspetor + ")");
+		assertThat(EmailsTeste.texto(mensagem)).contains("Aberta por: Ivo Inspetor (" + emailInspetor + ")");
 	}
 
 	@Test
@@ -146,22 +147,6 @@ class EmailOcorrenciaTests {
 		// O GreenMail guarda uma cópia por destinatário; todas são a mesma mensagem.
 		assertThat(doTeste.stream().map(EmailOcorrenciaTests::idMensagem).distinct()).hasSize(1);
 		return doTeste.get(0);
-	}
-
-	/** Corpo em texto já decodificado (a mensagem vem em quoted-printable, UTF-8). */
-	private static String texto(MimeMessage mensagem) throws Exception {
-		if (mensagem.getContent() instanceof Multipart partes) {
-			for (int i = 0; i < partes.getCount(); i++) {
-				if (partes.getBodyPart(i).isMimeType("text/plain")) {
-					return (String) partes.getBodyPart(i).getContent();
-				}
-				if (partes.getBodyPart(i).getContent() instanceof Multipart interna) {
-					return (String) interna.getBodyPart(0).getContent();
-				}
-			}
-			throw new IllegalStateException("Sem parte de texto");
-		}
-		return (String) mensagem.getContent();
 	}
 
 	private static String assunto(MimeMessage mensagem) {

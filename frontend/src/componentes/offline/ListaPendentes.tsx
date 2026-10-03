@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+import { useConectado } from "@/lib/conexao";
 import { formatarDataHora } from "@/lib/formatacao";
 import {
   formatarTempoRestante,
@@ -10,9 +11,11 @@ import {
   tempoRestanteMs,
   type InspecaoPendente,
 } from "@/lib/offline/pendentes";
+import { EVENTO_FILA, sincronizarPendentes, useSincronizacao } from "@/lib/offline/sincronizacao";
 
 import { TituloPagina } from "../TituloPagina";
 import estilos from "./ListaPendentes.module.css";
+import { ResumoSincronizacao } from "./ResumoSincronizacao";
 
 const NOME_STATUS: Record<InspecaoPendente["sync_status"], string> = {
   pendente: "Aguardando envio",
@@ -21,16 +24,29 @@ const NOME_STATUS: Record<InspecaoPendente["sync_status"], string> = {
   erro: "Erro no envio",
 };
 
-/** Inspeções salvas no aparelho que ainda não foram enviadas (SIPE-23), com o prazo de 24 horas. */
+/**
+ * Inspeções salvas no aparelho que ainda não foram enviadas (SIPE-23), com o prazo de 24 horas, e o envio manual
+ * (SIPE-24).
+ */
 export function ListaPendentes() {
+  const conectado = useConectado();
+  const { sincronizando } = useSincronizacao();
   const [pendentes, setPendentes] = useState<InspecaoPendente[] | null>(null);
   const [agora, setAgora] = useState(() => new Date());
 
-  useEffect(() => {
+  const carregar = useCallback(() => {
     listarPendentes().then(setPendentes, () => setPendentes([]));
-    const temporizador = setInterval(() => setAgora(new Date()), 60_000);
-    return () => clearInterval(temporizador);
   }, []);
+
+  useEffect(() => {
+    carregar();
+    const temporizador = setInterval(() => setAgora(new Date()), 60_000);
+    window.addEventListener(EVENTO_FILA, carregar);
+    return () => {
+      clearInterval(temporizador);
+      window.removeEventListener(EVENTO_FILA, carregar);
+    };
+  }, [carregar]);
 
   const naFila = pendentes?.filter((p) => p.sync_status !== "sincronizado") ?? [];
 
@@ -43,7 +59,23 @@ export function ListaPendentes() {
             ? undefined
             : `${naFila.length} ${naFila.length === 1 ? "inspeção salva" : "inspeções salvas"} neste aparelho`
         }
+        acao={
+          naFila.length > 0 ? (
+            <button
+              type="button"
+              className="botao botao-primario"
+              disabled={!conectado || sincronizando}
+              onClick={() => void sincronizarPendentes()}
+            >
+              {sincronizando ? "Enviando…" : "Sincronizar agora"}
+            </button>
+          ) : undefined
+        }
       />
+      <ResumoSincronizacao />
+      {!conectado && naFila.length > 0 && (
+        <p className="texto-auxiliar">Sem internet: o envio acontece sozinho quando a conexão voltar.</p>
+      )}
       {pendentes === null ? (
         <p className="texto-auxiliar">Carregando…</p>
       ) : naFila.length === 0 ? (

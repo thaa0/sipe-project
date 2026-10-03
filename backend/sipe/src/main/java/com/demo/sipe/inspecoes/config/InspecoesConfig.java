@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Configuration;
 import com.demo.sipe.inspecoes.application.port.in.ConsultarContextoInspecaoUseCase;
 import com.demo.sipe.inspecoes.application.port.in.ConsultarInspecoesUseCase;
 import com.demo.sipe.inspecoes.application.port.in.RegistrarInspecaoUseCase;
+import com.demo.sipe.inspecoes.application.port.in.SincronizarInspecaoUseCase;
+import com.demo.sipe.inspecoes.application.port.out.AvisoNaoRegistradaPort;
 import com.demo.sipe.inspecoes.application.port.out.ChecklistInspecaoPort;
 import com.demo.sipe.inspecoes.application.port.out.ExtintoresInspecaoPort;
 import com.demo.sipe.inspecoes.application.port.out.InspecaoRepositoryPort;
@@ -16,6 +18,7 @@ import com.demo.sipe.inspecoes.application.port.out.UsuariosInspecaoPort;
 import com.demo.sipe.inspecoes.application.service.ConsultarContextoInspecaoService;
 import com.demo.sipe.inspecoes.application.service.ConsultarInspecoesService;
 import com.demo.sipe.inspecoes.application.service.RegistrarInspecaoService;
+import com.demo.sipe.inspecoes.application.service.SincronizarInspecaoService;
 
 /**
  * Configuração do módulo inspecoes: liga os casos de uso (ports de entrada) às implementações.
@@ -39,5 +42,12 @@ public class InspecoesConfig {
     ConsultarInspecoesUseCase consultarInspecoesUseCase(InspecaoRepositoryPort inspecoes,
             ExtintoresInspecaoPort extintores, UsuariosInspecaoPort usuarios, ChecklistInspecaoPort checklist) {
         return new ConsultarInspecoesService(inspecoes, extintores, usuarios, checklist);
+    }
+
+    @Bean
+    SincronizarInspecaoUseCase sincronizarInspecaoUseCase(ExtintoresInspecaoPort extintores,
+            ChecklistInspecaoPort checklist, InspecaoRepositoryPort inspecoes, AvisoNaoRegistradaPort aviso,
+            Clock relogio, ZoneId fusoHorario) {
+        return new SincronizarInspecaoService(extintores, checklist, inspecoes, aviso, relogio, fusoHorario);
     }
 }

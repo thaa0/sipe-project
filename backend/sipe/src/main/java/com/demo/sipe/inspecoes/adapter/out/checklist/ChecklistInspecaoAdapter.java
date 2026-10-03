@@ -34,4 +34,10 @@ class ChecklistInspecaoAdapter implements ChecklistInspecaoPort {
         return listarItens.listar(false, Perfil.ADMIN).stream()
                 .collect(Collectors.toMap(ItemChecklist::getId, ItemChecklist::getOrdem));
     }
+
+    @Override
+    public Map<UUID, String> descricaoDeTodosOsItens() {
+        return listarItens.listar(false, Perfil.ADMIN).stream()
+                .collect(Collectors.toMap(ItemChecklist::getId, ItemChecklist::getDescricao));
+    }
 }

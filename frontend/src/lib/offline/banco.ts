@@ -54,3 +54,21 @@ export async function operar<T>(
     transacao.onabort = () => rejeitar(transacao.error);
   });
 }
+
+/** Lê e altera um registro na mesma transação: não recria o registro se ele foi apagado nesse meio-tempo. */
+export async function alterar<T>(store: string, chave: IDBValidKey, mudar: (atual: T) => T): Promise<void> {
+  const banco = await abrirBanco();
+  return new Promise((resolver, rejeitar) => {
+    const transacao = banco.transaction(store, "readwrite");
+    const objetos = transacao.objectStore(store);
+    const leitura = objetos.get(chave);
+    leitura.onsuccess = () => {
+      if (leitura.result !== undefined) {
+        objetos.put(mudar(leitura.result as T));
+      }
+    };
+    transacao.oncomplete = () => resolver();
+    transacao.onerror = () => rejeitar(transacao.error);
+    transacao.onabort = () => rejeitar(transacao.error);
+  });
+}

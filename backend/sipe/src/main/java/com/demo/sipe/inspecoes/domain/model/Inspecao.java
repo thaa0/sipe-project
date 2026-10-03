@@ -2,6 +2,7 @@ package com.demo.sipe.inspecoes.domain.model;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -17,6 +18,7 @@ import com.demo.sipe.compartilhado.domain.foto.FotoJpeg;
 import com.demo.sipe.inspecoes.domain.exception.ChecklistIncompletoException;
 import com.demo.sipe.inspecoes.domain.exception.ChecklistVazioException;
 import com.demo.sipe.inspecoes.domain.exception.DadosInspecaoInvalidosException;
+import com.demo.sipe.inspecoes.domain.exception.ItemDesconhecidoException;
 
 /**
  * Inspeção de um extintor. Imutável (Fonte §3.2): cada inspeção é um registro novo, sem edição nem exclusão.
@@ -75,11 +77,43 @@ public final class Inspecao {
                 foto.orElse(null), dados.recargaRealizadaEm(), dados.testeHidrostaticoRealizadoEm(), agora, itens);
     }
 
+    /**
+     * Inspeção vinda da sincronização offline (SIPE-24). Não exige cobrir os itens ativos (o checklist pode ter
+     * mudado enquanto o aparelho estava offline), mas cada item precisa existir; o texto gravado é o vigente agora.
+     *
+     * @param descricoes texto atual de todos os itens do checklist, ativos ou não
+     */
+    public static Inspecao sincronizada(DadosSincronizacao dados, UUID extintorId, Map<UUID, String> descricoes,
+            UUID inspetorId, Optional<FotoJpeg> foto, OffsetDateTime agora) {
+        List<DetalheErro> desconhecidos = new ArrayList<>();
+        for (int i = 0; i < dados.respostas().size(); i++) {
+            if (!descricoes.containsKey(dados.respostas().get(i).idItemChecklist())) {
+                desconhecidos.add(new DetalheErro("respostas[" + i + "].item_checklist_id", "Item inexistente."));
+            }
+        }
+        if (!desconhecidos.isEmpty()) {
+            throw new ItemDesconhecidoException(desconhecidos);
+        }
+        List<ItemInspecionado> itens = dados.respostas().stream()
+                .map(r -> new ItemInspecionado(UUID.randomUUID(), r.idItemChecklist(),
+                        descricoes.get(r.idItemChecklist()), r.status(), r.observacao()))
+                .toList();
+        return new Inspecao(UUID.randomUUID(), extintorId, inspetorId, dados.dataInspecao(), dados.statusGeral(),
+                dados.observacaoGeral(), foto.orElse(null), dados.recargaRealizadaEm(),
+                dados.testeHidrostaticoRealizadoEm(), agora, itens);
+    }
+
     public static Inspecao reconstituir(UUID id, UUID extintorId, UUID inspetorId, OffsetDateTime dataInspecao,
             StatusGeral statusGeral, String observacaoGeral, FotoJpeg foto, LocalDate recargaRealizadaEm,
             LocalDate testeHidrostaticoRealizadoEm, OffsetDateTime criadoEm, List<ItemInspecionado> itens) {
         return new Inspecao(id, extintorId, inspetorId, dataInspecao, statusGeral, observacaoGeral, foto,
                 recargaRealizadaEm, testeHidrostaticoRealizadoEm, criadoEm, itens);
+    }
+
+    /** Datas que a inspeção leva ao extintor; a data da inspeção é o dia no fuso do campus. */
+    public EfeitosNoExtintor efeitosNoExtintor(ZoneId fusoCampus) {
+        return new EfeitosNoExtintor(dataInspecao.atZoneSameInstant(fusoCampus).toLocalDate(), recargaRealizadaEm,
+                testeHidrostaticoRealizadoEm);
     }
 
     /** A mesma inspeção com os itens em outra ordem de exibição (ex.: a ordem atual do checklist). */
