@@ -1,0 +1,73 @@
+.cartao {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+  max-width: 640px;
+}
+
+.passos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--texto-suave);
+}
+
+.passos strong {
+  color: var(--texto);
+}
+
+.link {
+  color: var(--primaria);
+  font-weight: 700;
+}
+
+.formulario {
+  display: grid;
+  gap: 12px;
+}
+
+.arquivo {
+  min-height: 48px;
+  padding: 10px;
+  font: inherit;
+  background: var(--superficie-2);
+  border: 1.5px dashed var(--borda);
+  border-radius: var(--raio-pequeno);
+}
+
+.erros {
+  display: grid;
+  gap: 12px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--borda);
+}
+
+.tabela th {
+  background: var(--superficie-2);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+}
+
+.tabela td:nth-child(2) {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}

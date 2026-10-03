@@ -1,10 +1,16 @@
 package com.demo.sipe.extintores.adapter.out.persistence;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 interface ExtintorJpaRepository extends JpaRepository<ExtintorJpaEntity, UUID> {
 
     boolean existsByCodExtintor(String codExtintor);
+
+    @Query("select e.codExtintor from ExtintorJpaEntity e where e.codExtintor in :codigos")
+    List<String> codigosExistentes(Collection<String> codigos);
 }

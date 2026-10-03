@@ -8,10 +8,13 @@ import org.springframework.context.annotation.Configuration;
 
 import com.demo.sipe.extintores.application.port.in.CadastrarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
+import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
+import com.demo.sipe.extintores.application.port.out.LeitorPlanilhaPort;
 import com.demo.sipe.extintores.application.port.out.ParametrosVencimentoPort;
 import com.demo.sipe.extintores.application.service.CadastrarExtintorService;
 import com.demo.sipe.extintores.application.service.ConsultarExtintorService;
+import com.demo.sipe.extintores.application.service.ImportarExtintoresService;
 
 /**
  * Configuração do módulo extintores: liga os casos de uso (ports de entrada) às implementações.
@@ -29,5 +32,11 @@ public class ExtintoresConfig {
     ConsultarExtintorUseCase consultarExtintorUseCase(ExtintorRepositoryPort extintores,
             ParametrosVencimentoPort parametros) {
         return new ConsultarExtintorService(extintores, parametros);
+    }
+
+    @Bean
+    ImportarExtintoresUseCase importarExtintoresUseCase(LeitorPlanilhaPort leitor, ExtintorRepositoryPort extintores,
+            ParametrosVencimentoPort parametros, Clock relogio, ZoneId fusoHorario) {
+        return new ImportarExtintoresService(leitor, extintores, parametros, relogio, fusoHorario);
     }
 }

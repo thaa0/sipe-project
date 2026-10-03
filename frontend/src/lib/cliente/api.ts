@@ -1,7 +1,7 @@
 /**
  * Chamadas do navegador ao BFF (/api/...). O navegador nunca vê tokens: a sessão vai nos cookies httpOnly.
  */
-export type DetalheErro = { campo: string | null; mensagem: string };
+export type DetalheErro = { campo: string | null; mensagem: string; linha?: number; coluna?: string };
 
 export class ErroApi extends Error {
   constructor(
@@ -26,7 +26,8 @@ export async function chamarApi<T>(caminho: string, init: RequestInit = {}): Pro
   try {
     resposta = await fetch(`/api/${caminho.replace(/^\//, "")}`, {
       ...init,
-      headers: { accept: "application/json", ...(init.body ? { "content-type": "application/json" } : {}) },
+      // Em FormData (upload) o navegador define o content-type com o boundary.
+      headers: { accept: "application/json", ...(typeof init.body === "string" ? { "content-type": "application/json" } : {}) },
       cache: "no-store",
     });
   } catch {
@@ -52,4 +53,11 @@ export async function chamarApi<T>(caminho: string, init: RequestInit = {}): Pro
 
 export function enviarJson<T>(caminho: string, metodo: "POST" | "PATCH" | "PUT", corpo: unknown): Promise<T> {
   return chamarApi<T>(caminho, { method: metodo, body: JSON.stringify(corpo) });
+}
+
+/** Envia um arquivo em multipart/form-data. */
+export function enviarArquivo<T>(caminho: string, campo: string, arquivo: File): Promise<T> {
+  const dados = new FormData();
+  dados.append(campo, arquivo);
+  return chamarApi<T>(caminho, { method: "POST", body: dados });
 }

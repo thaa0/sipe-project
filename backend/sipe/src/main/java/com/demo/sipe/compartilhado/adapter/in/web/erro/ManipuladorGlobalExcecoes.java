@@ -16,6 +16,9 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import com.demo.sipe.compartilhado.domain.exception.DominioException;
@@ -43,10 +46,17 @@ public class ManipuladorGlobalExcecoes {
     }
 
     @ExceptionHandler({ HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
-            MissingServletRequestParameterException.class })
+            MissingServletRequestParameterException.class, MissingServletRequestPartException.class,
+            MultipartException.class })
     ResponseEntity<ErroResposta> tratarFormato(Exception ex) {
         return responder(HttpStatus.BAD_REQUEST,
                 ErroResposta.de("REQUISICAO_INVALIDA", "A requisição está em formato inválido."));
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ResponseEntity<ErroResposta> tratarArquivoGrande(MaxUploadSizeExceededException ex) {
+        return responder(HttpStatus.CONTENT_TOO_LARGE,
+                ErroResposta.de("ARQUIVO_GRANDE_DEMAIS", "O arquivo enviado é grande demais."));
     }
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)

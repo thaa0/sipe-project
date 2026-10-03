@@ -2,6 +2,8 @@ package com.demo.sipe.compartilhado.adapter.in.web.erro;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import com.demo.sipe.compartilhado.domain.exception.DetalheErro;
 import com.demo.sipe.compartilhado.domain.exception.DominioException;
 
@@ -10,10 +12,19 @@ import com.demo.sipe.compartilhado.domain.exception.DominioException;
  */
 public record ErroResposta(String codigo, String mensagem, List<Detalhe> detalhes) {
 
-    public record Detalhe(String campo, String mensagem) {
+    /**
+     * Em erros de arquivo, {@code linha} e {@code coluna} (= campo) indicam a posição; nos demais, são omitidos.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Detalhe(String campo, String mensagem, Integer linha, String coluna) {
+
+        public Detalhe(String campo, String mensagem) {
+            this(campo, mensagem, null, null);
+        }
 
         static Detalhe de(DetalheErro detalhe) {
-            return new Detalhe(detalhe.campo(), detalhe.mensagem());
+            return new Detalhe(detalhe.campo(), detalhe.mensagem(), detalhe.linha(),
+                    detalhe.linha() == null ? null : detalhe.campo());
         }
     }
 

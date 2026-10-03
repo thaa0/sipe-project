@@ -1,6 +1,10 @@
 package com.demo.sipe.extintores.adapter.out.persistence;
 
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.dao.DataIntegrityViolationException;
@@ -27,6 +31,11 @@ class ExtintorPersistenceAdapter implements ExtintorRepositoryPort {
     }
 
     @Override
+    public Set<String> codigosExistentes(Collection<String> codigos) {
+        return codigos.isEmpty() ? Set.of() : new HashSet<>(jpaRepository.codigosExistentes(codigos));
+    }
+
+    @Override
     public Optional<Extintor> buscarPorId(UUID idExtintor) {
         return jpaRepository.findById(idExtintor).map(ExtintorJpaEntity::paraDominio);
     }
@@ -36,11 +45,24 @@ class ExtintorPersistenceAdapter implements ExtintorRepositoryPort {
         try {
             return jpaRepository.saveAndFlush(ExtintorJpaEntity.de(extintor)).paraDominio();
         } catch (DataIntegrityViolationException e) {
-            // Corrida entre a verificação prévia e a gravação: a restrição única do banco é a garantia final.
-            if (e.getMostSpecificCause().getMessage().contains(RESTRICAO_COD_UNICO)) {
-                throw new CodExtintorDuplicadoException();
-            }
-            throw e;
+            throw traduzir(e);
         }
+    }
+
+    @Override
+    public void salvarTodos(List<Extintor> extintores) {
+        try {
+            jpaRepository.saveAll(extintores.stream().map(ExtintorJpaEntity::de).toList());
+            jpaRepository.flush();
+        } catch (DataIntegrityViolationException e) {
+            throw traduzir(e);
+        }
+    }
+
+    /** Corrida entre a verificação prévia e a gravação: a restrição única do banco é a garantia final. */
+    private static RuntimeException traduzir(DataIntegrityViolationException e) {
+        return e.getMostSpecificCause().getMessage().contains(RESTRICAO_COD_UNICO)
+                ? new CodExtintorDuplicadoException()
+                : e;
     }
 }

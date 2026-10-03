@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 import { enviarJson, ErroApi } from "@/lib/cliente/api";
@@ -146,7 +147,15 @@ export function CadastroExtintor() {
 
   return (
     <>
-      <TituloPagina titulo="Novo extintor" descricao="O QR code é gerado automaticamente ao salvar." />
+      <TituloPagina
+        titulo="Novo extintor"
+        descricao="O QR code é gerado automaticamente ao salvar."
+        acao={
+          <Link href="/extintores/importar" className="botao botao-secundario">
+            Importar planilha
+          </Link>
+        }
+      />
       <form onSubmit={salvar} noValidate className={`cartao ${estilos.formulario}`}>
         {erroGeral && (
           <p role="alert" className="aviso aviso-erro" style={{ margin: 0 }}>
