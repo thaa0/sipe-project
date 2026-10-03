@@ -74,7 +74,7 @@ class PlantaBaixaControllerTests {
 
 	@Test
 	void tamanhoAcimaDoLimiteConfigurado() throws Exception {
-		byte[] grande = Arrays.copyOf(Imagens.png(Color.WHITE), 6 * 1024 * 1024);
+		byte[] grande = Arrays.copyOf(Imagens.png(Color.WHITE), 16 * 1024 * 1024);
 
 		enviar(Perfil.ADMIN, "enorme.png", grande)
 				.andExpect(status().isUnprocessableContent())

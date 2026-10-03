@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Extintor } from "@/lib/cliente/modelos";
 
@@ -33,6 +33,8 @@ const DETALHE: Extintor = {
 
 let fetchMock: ReturnType<typeof mockFetch>;
 beforeEach(() => {
+  // jsdom não calcula layout: um visor de 1000 px separa marcadores distantes.
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 0, top: 0, width: 1000, height: 560 } as DOMRect);
   fetchMock = mockFetch();
   fetchMock.mockImplementation(async (url: string) =>
     url === "/api/planta-baixa/extintores" ? json(MARCADORES) : json(DETALHE),
@@ -75,6 +77,24 @@ describe("MapaPlanta", () => {
 
     await userEvent.click(within(painel).getByRole("button", { name: "Fechar resumo" }));
     expect(screen.queryByRole("region", { name: "EXT-B" })).not.toBeInTheDocument();
+  });
+
+  it("marcadores que se encostariam viram um grupo com a quantidade; tocar aproxima", async () => {
+    const proximos = [
+      { id_extintor: "p1", cod_extintor: "LAB-1", posicao_x: 0.5, posicao_y: 0.5, situacao: "em_dia" },
+      { id_extintor: "p2", cod_extintor: "LAB-2", posicao_x: 0.502, posicao_y: 0.5, situacao: "vencido" },
+      { id_extintor: "p3", cod_extintor: "LAB-3", posicao_x: 0.501, posicao_y: 0.502, situacao: "em_dia" },
+    ];
+    fetchMock.mockImplementation(async () => json(proximos));
+    render(<MapaPlanta urlImagem="/api/planta-baixa" />);
+    // A 1000 px de largura, 0,002 da planta = 2 px: os três se encostariam e viram um grupo.
+    const grupo = await screen.findByRole("button", { name: /3 extintores próximos, 1 vencidos/ });
+    expect(grupo).toHaveTextContent("3");
+    expect(grupo).toHaveAttribute("data-situacao", "vencido");
+    expect(screen.queryByRole("button", { name: /LAB-1/ })).not.toBeInTheDocument();
+
+    await userEvent.click(grupo);
+    expect(screen.getByText("300%")).toBeInTheDocument();
   });
 
   it("sem extintores posicionados orienta a usar Posicionar", async () => {

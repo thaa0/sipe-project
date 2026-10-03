@@ -66,7 +66,7 @@ public class ConfiguracaoConfig {
 
     @Bean
     EnviarPlantaBaixaUseCase enviarPlantaBaixaUseCase(PlantaBaixaRepositoryPort plantas,
-            @Value("${sipe.planta-baixa.tamanho-maximo:5MB}") DataSize tamanhoMaximo, Clock relogio) {
+            @Value("${sipe.planta-baixa.tamanho-maximo:15MB}") DataSize tamanhoMaximo, Clock relogio) {
         return new EnviarPlantaBaixaService(plantas, tamanhoMaximo.toBytes(), relogio);
     }
 

@@ -9,12 +9,12 @@ import { formatarDataHora } from "@/lib/formatacao";
 import { TituloPagina } from "../TituloPagina";
 import estilos from "./Planta.module.css";
 
-export const TAMANHO_MAXIMO_PLANTA = 5 * 1024 * 1024;
+export const TAMANHO_MAXIMO_PLANTA = 15 * 1024 * 1024;
 const TIPOS_ACEITOS = ["image/png", "image/jpeg"];
 
 export function validarImagemPlanta(arquivo: File): string | null {
   if (!TIPOS_ACEITOS.includes(arquivo.type)) return "Formato não aceito. Escolha uma imagem PNG ou JPEG.";
-  if (arquivo.size > TAMANHO_MAXIMO_PLANTA) return "A imagem tem mais de 5 MB. Reduza e tente de novo.";
+  if (arquivo.size > TAMANHO_MAXIMO_PLANTA) return "A imagem tem mais de 15 MB. Reduza e tente de novo.";
   return null;
 }
 
@@ -122,8 +122,8 @@ export function EnvioPlanta({ inicial }: { inicial: MetadadosPlanta | null }) {
               </span>
             ) : (
               <span id="planta-ajuda" className="dica">
-                PNG ou JPEG, até 5 MB. As posições já marcadas são relativas à imagem: troque por uma planta com o mesmo
-                enquadramento.
+                PNG ou JPEG, até 15 MB. Exporte em alta resolução (ex.: 6000 px de largura) para a planta continuar nítida
+                com zoom. As posições já marcadas são relativas à imagem: troque por uma planta com o mesmo enquadramento.
               </span>
             )}
           </div>

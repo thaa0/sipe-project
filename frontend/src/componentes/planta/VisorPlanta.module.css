@@ -1,0 +1,90 @@
+.contorno {
+  position: relative;
+}
+
+/* A altura segue a proporção da imagem (calculada no componente), com mínimo e máximo: plantas largas (campus)
+   ganham espaço no celular e ficam centralizadas. O toque vira coordenada pela caixa da própria imagem, então a área vazia
+   em volta não distorce nada. */
+.visor {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  min-height: min(55vh, 440px);
+  max-height: 80vh;
+  background: #fff;
+  border-radius: var(--raio-pequeno);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.visor:focus-visible {
+  box-shadow: var(--foco);
+}
+
+.ampliado {
+  cursor: grab;
+}
+
+.ampliado:active {
+  cursor: grabbing;
+}
+
+.marcando {
+  cursor: crosshair;
+}
+
+.palco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.controles {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 4px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  box-shadow: var(--sombra);
+}
+
+.controles button {
+  width: 40px;
+  height: 40px;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--texto);
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.controles button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.controles span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}

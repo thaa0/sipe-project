@@ -29,8 +29,8 @@ describe("EnvioPlanta", () => {
     await userEvent.upload(campo, imagem("application/pdf"), { applyAccept: false });
     expect(screen.getByRole("alert")).toHaveTextContent("Formato não aceito");
 
-    await userEvent.upload(campo, imagem("image/png", 6 * 1024 * 1024));
-    expect(screen.getByRole("alert")).toHaveTextContent("mais de 5 MB");
+    await userEvent.upload(campo, imagem("image/png", 16 * 1024 * 1024));
+    expect(screen.getByRole("alert")).toHaveTextContent("mais de 15 MB");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

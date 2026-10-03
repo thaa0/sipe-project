@@ -12,10 +12,11 @@ import {
   type SituacaoExtintor,
 } from "@/lib/cliente/modelos";
 import { formatarDataSimples } from "@/lib/formatacao";
-import { estiloPosicao } from "@/lib/planta";
+import { agrupar, ESCALA_MAXIMA, estiloPosicao } from "@/lib/planta";
 
 import { SeloSituacao } from "../extintores/SeloSituacao";
 import estilos from "./Planta.module.css";
+import { VisorPlanta, type ContextoVisor } from "./VisorPlanta";
 
 /** Cor e símbolo: a situação não depende só da cor. */
 export const SIMBOLO_SITUACAO: Record<SituacaoExtintor, string> = {
@@ -23,6 +24,11 @@ export const SIMBOLO_SITUACAO: Record<SituacaoExtintor, string> = {
   vencido: "!",
   pendente_recarga: "↻",
 };
+
+/** Marcadores mais próximos que isso (na tela) viram um grupo. */
+const RAIO_AGRUPAMENTO_PX = 30;
+const ZOOM_AO_ABRIR_GRUPO = 3;
+const GRAVIDADE: Record<SituacaoExtintor, number> = { vencido: 2, pendente_recarga: 1, em_dia: 0 };
 
 type Props = { urlImagem: string };
 
@@ -35,6 +41,7 @@ export function MapaPlanta({ urlImagem }: Props) {
   const [erro, setErro] = useState<string | null>(null);
   const [aberto, setAberto] = useState<Extintor | null>(null);
   const [carregando, setCarregando] = useState<string | null>(null);
+  const [grupoAberto, setGrupoAberto] = useState<MarcadorPlanta[] | null>(null);
   const tituloPainel = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -48,6 +55,7 @@ export function MapaPlanta({ urlImagem }: Props) {
   }, [aberto]);
 
   async function abrir(marcador: MarcadorPlanta) {
+    setGrupoAberto(null);
     setCarregando(marcador.id_extintor);
     try {
       setAberto(await chamarApi<Extintor>(`extintores/${marcador.id_extintor}`));
@@ -58,28 +66,53 @@ export function MapaPlanta({ urlImagem }: Props) {
     }
   }
 
+  function desenhar(lista: MarcadorPlanta[], visor: ContextoVisor) {
+    const pontos = lista.map((m) => ({ ...m, x: Number(m.posicao_x), y: Number(m.posicao_y) }));
+    return agrupar(pontos, visor.larguraConteudo, visor.alturaConteudo, RAIO_AGRUPAMENTO_PX).map((grupo) => {
+      if (grupo.itens.length === 1) {
+        const marcador = grupo.itens[0];
+        return (
+          <button
+            key={marcador.id_extintor}
+            type="button"
+            className={estilos.pino}
+            data-situacao={marcador.situacao}
+            style={estiloPosicao(grupo.centro)}
+            aria-label={`${marcador.cod_extintor} — ${NOME_SITUACAO[marcador.situacao]}`}
+            aria-pressed={aberto?.id_extintor === marcador.id_extintor}
+            aria-busy={carregando === marcador.id_extintor}
+            onClick={() => void abrir(marcador)}
+          >
+            <span aria-hidden="true">{SIMBOLO_SITUACAO[marcador.situacao]}</span>
+          </button>
+        );
+      }
+      const pior = grupo.itens.reduce((a, b) => (GRAVIDADE[b.situacao] > GRAVIDADE[a.situacao] ? b : a)).situacao;
+      const vencidos = grupo.itens.filter((m) => m.situacao === "vencido").length;
+      return (
+        <button
+          key={grupo.itens.map((m) => m.id_extintor).join()}
+          type="button"
+          className={estilos.grupo}
+          data-situacao={pior}
+          style={estiloPosicao(grupo.centro)}
+          aria-label={`${grupo.itens.length} extintores próximos${vencidos ? `, ${vencidos} vencidos` : ""}. Toque para aproximar.`}
+          onClick={() =>
+            visor.escala >= ESCALA_MAXIMA ? setGrupoAberto(grupo.itens) : visor.aproximarEm(grupo.centro, ZOOM_AO_ABRIR_GRUPO)
+          }
+        >
+          {grupo.itens.length}
+        </button>
+      );
+    });
+  }
+
   return (
-    <div className={`${estilos.mapa} ${aberto ? estilos.mapaComPainel : ""}`}>
+    <div className={`${estilos.mapa} ${aberto || grupoAberto ? estilos.mapaComPainel : ""}`}>
       <section className={`cartao ${estilos.quadro}`} aria-label="Planta com os extintores">
-        <div className={estilos.area}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- imagem da API via BFF, com sessão */}
-          <img src={urlImagem} alt="Planta baixa do campus" className={estilos.imagem} draggable={false} />
-          {marcadores?.map((marcador) => (
-            <button
-              key={marcador.id_extintor}
-              type="button"
-              className={estilos.pino}
-              data-situacao={marcador.situacao}
-              style={estiloPosicao({ x: Number(marcador.posicao_x), y: Number(marcador.posicao_y) })}
-              aria-label={`${marcador.cod_extintor} — ${NOME_SITUACAO[marcador.situacao]}`}
-              aria-pressed={aberto?.id_extintor === marcador.id_extintor}
-              aria-busy={carregando === marcador.id_extintor}
-              onClick={() => void abrir(marcador)}
-            >
-              <span aria-hidden="true">{SIMBOLO_SITUACAO[marcador.situacao]}</span>
-            </button>
-          ))}
-        </div>
+        <VisorPlanta urlImagem={urlImagem} alt="Planta baixa do campus">
+          {(visor: ContextoVisor) => marcadores && desenhar(marcadores, visor)}
+        </VisorPlanta>
         <ul className={estilos.legendaSituacoes} aria-label="Legenda">
           {(Object.keys(SIMBOLO_SITUACAO) as SituacaoExtintor[]).map((situacao) => (
             <li key={situacao}>
@@ -99,6 +132,29 @@ export function MapaPlanta({ urlImagem }: Props) {
           <p className={estilos.legenda}>Nenhum extintor posicionado ainda. Use a aba Posicionar.</p>
         )}
       </section>
+
+      {grupoAberto && (
+        <section className={`cartao ${estilos.painel}`} aria-labelledby="grupo-titulo">
+          <div className={estilos.painelCabecalho}>
+            <h2 id="grupo-titulo">{grupoAberto.length} extintores no mesmo ponto</h2>
+            <button type="button" className={estilos.fechar} aria-label="Fechar lista" onClick={() => setGrupoAberto(null)}>
+              ×
+            </button>
+          </div>
+          <ul className={estilos.listaGrupo}>
+            {grupoAberto.map((m) => (
+              <li key={m.id_extintor}>
+                <button type="button" onClick={() => void abrir(m)}>
+                  <span className={estilos.pinoLegenda} data-situacao={m.situacao} aria-hidden="true">
+                    {SIMBOLO_SITUACAO[m.situacao]}
+                  </span>
+                  {m.cod_extintor} — {NOME_SITUACAO[m.situacao]}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {aberto && (
         <section className={`cartao ${estilos.painel}`} aria-labelledby="painel-titulo">

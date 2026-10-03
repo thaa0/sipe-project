@@ -1,11 +1,14 @@
+/* minmax(0, …): os itens do grid podem encolher até a tela; sem isso o visor da planta (aspect-ratio +
+   min-height) impõe uma largura mínima maior que o celular. */
 .envio {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 @media (min-width: 900px) {
   .envio {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -88,12 +91,13 @@
 
 .posicionar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 @media (min-width: 900px) {
   .posicionar {
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-items: start;
   }
 }
@@ -166,6 +170,7 @@
 
 .marcador {
   position: absolute;
+  z-index: 1;
   width: 26px;
   height: 26px;
   margin: 0;
@@ -209,12 +214,13 @@
 /* Visualizar (SIPE-18) */
 .mapa {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 @media (min-width: 900px) {
   .mapaComPainel {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -231,13 +237,15 @@
   background: var(--verde-if);
 }
 
+/* Tamanho fixo na tela: com zoom a planta cresce e os marcadores se separam. */
 .pino {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
   padding: 0;
   transform: translate(-50%, -50%);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
   cursor: pointer;
 }
@@ -253,6 +261,60 @@
   height: 20px;
   font-size: 0.7rem;
   border-width: 2px;
+}
+
+/* Grupo de marcadores próximos: bolha com a quantidade, na cor da pior situação. */
+.grupo {
+  position: absolute;
+  z-index: 1;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  transform: translate(-50%, -50%);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #fff;
+  background: var(--verde-if);
+  border: 3px solid #fff;
+  border-radius: 17px;
+  box-shadow: 0 0 0 3px rgb(47 158 65 / 0.35), 0 2px 8px rgb(0 0 0 / 0.35);
+  cursor: zoom-in;
+}
+
+.grupo[data-situacao="vencido"] {
+  background: var(--vermelho-extintor);
+  box-shadow: 0 0 0 3px rgb(205 25 30 / 0.3), 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.grupo[data-situacao="pendente_recarga"] {
+  background: #c99a06;
+  box-shadow: 0 0 0 3px rgb(201 154 6 / 0.3), 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.listaGrupo {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listaGrupo button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  font: inherit;
+  text-align: left;
+  color: var(--texto);
+  background: var(--superficie-2);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  cursor: pointer;
 }
 
 .pino[data-situacao="vencido"],
@@ -328,4 +390,11 @@
   margin: 0;
   font-weight: 600;
   text-align: right;
+}
+
+/* Itens dos grids da planta podem encolher até a largura da tela (ver comentário em .envio). */
+.envio > *,
+.posicionar > *,
+.mapa > * {
+  min-width: 0;
 }

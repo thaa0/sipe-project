@@ -45,7 +45,7 @@ sipe:
   etiquetas:
     maximo-por-pdf: ${SIPE_ETIQUETAS_MAXIMO_POR_PDF:300}
   planta-baixa:
-    tamanho-maximo: ${SIPE_PLANTA_TAMANHO_MAXIMO:5MB}
+    tamanho-maximo: ${SIPE_PLANTA_TAMANHO_MAXIMO:15MB}
   checklist:
     descricao-tamanho-maximo: ${SIPE_CHECKLIST_DESCRICAO_MAX:200}
   usuarios:

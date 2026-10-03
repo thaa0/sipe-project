@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 
 import { chamarApi, enviarJson, ErroApi } from "@/lib/cliente/api";
 import type { Extintor, PaginaExtintores } from "@/lib/cliente/modelos";
-import { coordenadaRelativa, deslocar, estiloPosicao, type Coordenada } from "@/lib/planta";
+import { deslocar, estiloPosicao, type Coordenada } from "@/lib/planta";
 
 import estilos from "./Planta.module.css";
+import { VisorPlanta } from "./VisorPlanta";
 
 const PASSO_TECLADO = 0.01;
 const ESPERA_BUSCA_MS = 250;
@@ -23,8 +24,6 @@ export function Posicionamento({ urlImagem }: Props) {
   const [ponto, setPonto] = useState<Coordenada | null>(null);
   const [aviso, setAviso] = useState<{ tipo: "sucesso" | "erro"; texto: string } | null>(null);
   const [salvando, setSalvando] = useState(false);
-  const imagem = useRef<HTMLImageElement>(null);
-  const arrastando = useRef(false);
   const ultimaBusca = useRef(0);
   const temporizador = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -52,26 +51,6 @@ export function Posicionamento({ urlImagem }: Props) {
     setAviso(null);
   }
 
-  function marcar(evento: PointerEvent<HTMLDivElement>) {
-    if (!selecionado || !imagem.current) return;
-    setPonto(coordenadaRelativa(evento.clientX, evento.clientY, imagem.current.getBoundingClientRect()));
-  }
-
-  function aoPressionar(evento: PointerEvent<HTMLDivElement>) {
-    if (!selecionado) return;
-    arrastando.current = true;
-    evento.currentTarget.setPointerCapture?.(evento.pointerId);
-    marcar(evento);
-  }
-
-  function aoMover(evento: PointerEvent<HTMLDivElement>) {
-    if (arrastando.current) marcar(evento);
-  }
-
-  function aoSoltar() {
-    arrastando.current = false;
-  }
-
   function aoTeclar(evento: KeyboardEvent<HTMLButtonElement>) {
     if (!ponto) return;
     const movimentos: Record<string, [number, number]> = {
@@ -83,6 +62,7 @@ export function Posicionamento({ urlImagem }: Props) {
     const movimento = movimentos[evento.key];
     if (movimento) {
       evento.preventDefault();
+      evento.stopPropagation();
       setPonto(deslocar(ponto, ...movimento));
     }
   }
@@ -158,32 +138,24 @@ export function Posicionamento({ urlImagem }: Props) {
             {aviso.texto}
           </p>
         )}
-        <div
-          className={`${estilos.area} ${selecionado ? estilos.areaAtiva : ""}`}
-          data-testid="area-planta"
-          onPointerDown={aoPressionar}
-          onPointerMove={aoMover}
-          onPointerUp={aoSoltar}
-          onPointerCancel={aoSoltar}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- imagem da API via BFF, com sessão */}
-          <img ref={imagem} src={urlImagem} alt="Planta baixa do campus" className={estilos.imagem} draggable={false} />
+        <VisorPlanta urlImagem={urlImagem} alt="Planta baixa do campus" aoTocar={selecionado ? setPonto : undefined}>
           {posicaoAtual && !ponto && (
             <span className={`${estilos.marcador} ${estilos.marcadorAtual}`} style={estiloPosicao(posicaoAtual)} aria-hidden="true" />
           )}
           {ponto && selecionado && (
             <button
               type="button"
+              data-arrastavel
               className={`${estilos.marcador} ${estilos.marcadorNovo}`}
               style={estiloPosicao(ponto)}
               aria-label={`Nova posição de ${selecionado.cod_extintor}. Use as setas para ajustar.`}
               onKeyDown={aoTeclar}
             />
           )}
-        </div>
+        </VisorPlanta>
         <p className={estilos.legenda}>
           {selecionado
-            ? "Arraste o marcador para ajustar. Marcar de novo substitui a posição anterior."
+            ? "Toque para marcar; arraste o marcador para ajustar. Use o zoom (+ ou dois dedos) para mais precisão. Marcar de novo substitui a posição anterior."
             : "Escolha um extintor na lista para começar."}
         </p>
         <div className={estilos.acoesPosicao}>
