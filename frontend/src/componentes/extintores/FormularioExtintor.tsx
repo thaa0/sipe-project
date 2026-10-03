@@ -145,7 +145,7 @@ export function FormularioExtintor({ inicial = FORMULARIO_VAZIO, textoSalvar, ao
   return (
     <form onSubmit={salvar} noValidate className={`cartao ${estilos.formulario}`}>
       {erroGeral && (
-        <p role="alert" className="aviso aviso-erro" style={{ margin: 0 }}>
+        <p role="alert" className="aviso aviso-erro">
           {erroGeral}
         </p>
       )}
@@ -188,7 +188,7 @@ export function FormularioExtintor({ inicial = FORMULARIO_VAZIO, textoSalvar, ao
         <p className={estilos.dica}>Sem recarga ou teste anterior, os prazos contam da data de fabricação.</p>
       </fieldset>
 
-      <button type="submit" className="botao botao-primario botao-bloco" disabled={enviando}>
+      <button type="submit" className={`botao botao-primario ${estilos.salvar}`} disabled={enviando}>
         {enviando ? "Salvando…" : textoSalvar}
       </button>
     </form>

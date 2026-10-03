@@ -3,7 +3,7 @@
 .envio {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--e-4);
 }
 
 @media (min-width: 900px) {
@@ -14,85 +14,132 @@
 }
 
 .subtitulo {
-  font-size: 0.8rem;
+  margin-bottom: var(--e-3);
+  font-size: var(--t-md);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--texto-suave);
-  margin-bottom: 12px;
 }
 
 .imagem {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--raio-pequeno);
-  background: #fff;
+  border-radius: var(--raio-controle);
+  background: #ffffff;
 }
 
 .legenda {
-  margin: 8px 0 0;
+  margin: var(--e-3) 0 0;
   color: var(--texto-suave);
-  font-size: 0.875rem;
+  font-size: var(--t-sm);
 }
 
 .vazio {
   margin: 0;
+  padding: var(--e-8) var(--e-4);
   color: var(--texto-suave);
   text-align: center;
 }
 
-.formulario {
-  display: grid;
-  gap: 12px;
+p.vazio {
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
 }
 
+.formulario {
+  display: grid;
+  gap: var(--e-4);
+}
+
+:global(.campo) .arquivo,
 .arquivo {
-  min-height: 48px;
-  padding: 10px;
+  min-height: 64px;
+  padding: var(--e-3);
   font: inherit;
+  color: var(--texto-suave);
   background: var(--superficie-2);
-  border: 1.5px dashed var(--borda);
-  border-radius: var(--raio-pequeno);
+  border: 1.5px dashed var(--borda-controle);
+  border-radius: var(--raio-cartao);
+  cursor: pointer;
+}
+
+.arquivo::file-selector-button {
+  min-height: 40px;
+  margin-right: var(--e-3);
+  padding: 0 var(--e-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-controle);
+  border-radius: var(--raio-controle);
+  cursor: pointer;
+}
+
+.arquivo:hover {
+  border-color: var(--acao);
 }
 
 .quadro {
-  padding: 8px;
+  padding: var(--e-2);
 }
 
-/* Posicionar (SIPE-17) */
+@media (min-width: 768px) {
+  .quadro {
+    padding: var(--e-3);
+  }
+}
+
+.quadro > .subtitulo,
+.quadro > .legenda,
+.quadro > .legendaSituacoes {
+  padding: 0 var(--e-2);
+}
+
+.quadro > .subtitulo {
+  padding-top: var(--e-2);
+}
+
+/* Posicionar (SIPE-17). Abas como controle segmentado. */
 .abas {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  margin-bottom: 16px;
-  background: var(--superficie-2);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
+  gap: var(--e-1);
+  max-width: 420px;
+  padding: var(--e-1);
+  margin-bottom: var(--e-4);
+  background: var(--superficie-3);
+  border-radius: var(--raio-cartao);
 }
 
 .abas button {
-  min-height: 44px;
+  min-height: var(--alvo-min);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--texto-suave);
   background: none;
   border: none;
-  border-radius: var(--raio-pequeno);
+  border-radius: var(--raio-controle);
   cursor: pointer;
+  transition:
+    background-color var(--transicao),
+    color var(--transicao);
+}
+
+.abas button:hover {
+  color: var(--texto);
 }
 
 .abas button[aria-selected="true"] {
   background: var(--superficie);
-  color: var(--primaria);
-  box-shadow: var(--sombra);
+  color: var(--texto);
+  box-shadow: var(--sombra-1);
 }
 
 .posicionar {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--e-4);
 }
 
 @media (min-width: 900px) {
@@ -104,13 +151,13 @@
 
 .escolha {
   display: grid;
-  gap: 12px;
+  gap: var(--e-3);
 }
 
 .resultados {
   display: grid;
   gap: 6px;
-  max-height: 280px;
+  max-height: 320px;
   overflow-y: auto;
   margin: 0;
   padding: 0;
@@ -122,20 +169,28 @@
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas: "cod pos" "local local";
-  gap: 2px 8px;
-  padding: 10px 12px;
+  gap: 2px var(--e-2);
+  padding: 10px var(--e-3);
   text-align: left;
   font: inherit;
   color: var(--texto);
   background: var(--superficie);
   border: 1.5px solid var(--borda);
-  border-radius: var(--raio-pequeno);
+  border-radius: var(--raio-controle);
   cursor: pointer;
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao);
+}
+
+.resultados button:hover {
+  background: var(--superficie-2);
 }
 
 .resultados button[aria-pressed="true"] {
-  border-color: var(--primaria);
-  background: var(--erro-fundo);
+  border-color: var(--acao);
+  background: var(--acao-suave);
+  box-shadow: inset 0 0 0 1px var(--acao);
 }
 
 .resultados strong {
@@ -145,7 +200,7 @@
 .resultados span {
   grid-area: local;
   color: var(--texto-suave);
-  font-size: 0.875rem;
+  font-size: var(--t-sm);
 }
 
 .resultados small {
@@ -155,6 +210,7 @@
 }
 
 .semResultado {
+  padding: var(--e-3) 0;
   color: var(--texto-suave);
 }
 
@@ -177,8 +233,18 @@
   padding: 0;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 3px solid #fff;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgb(10 25 15 / 0.35);
+}
+
+/* Área de toque de 44px sem aumentar o desenho do marcador. */
+.marcador::before,
+.pino::before,
+.grupo::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
 }
 
 .marcadorAtual {
@@ -187,109 +253,133 @@
 }
 
 .marcadorNovo {
-  background: var(--primaria);
+  background: var(--acao);
   cursor: grab;
-  animation: pulsar 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marcadorNovo {
+    animation: pulsar 1.4s ease-in-out infinite;
+  }
 }
 
 @keyframes pulsar {
   50% {
-    box-shadow: 0 0 0 8px rgb(205 25 30 / 0.25), 0 2px 6px rgb(0 0 0 / 0.35);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marcadorNovo {
-    animation: none;
+    box-shadow:
+      0 0 0 8px color-mix(in srgb, var(--acao) 25%, transparent),
+      0 2px 6px rgb(10 25 15 / 0.35);
   }
 }
 
 .acoesPosicao {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+  padding: 0 var(--e-2) var(--e-2);
 }
 
 /* Visualizar (SIPE-18) */
 .mapa {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--e-4);
 }
 
 @media (min-width: 900px) {
   .mapaComPainel {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
     align-items: start;
   }
+}
+
+/* Marcadores por situação: cor + símbolo, com contraste ≥ 4.5:1 entre símbolo e preenchimento. */
+.pino,
+.pinoLegenda,
+.grupo {
+  --pino-fundo: var(--ok-forte);
+  --pino-texto: #ffffff;
+}
+
+.pino[data-situacao="vencido"],
+.pinoLegenda[data-situacao="vencido"],
+.grupo[data-situacao="vencido"] {
+  --pino-fundo: var(--vencido-forte);
+}
+
+.pino[data-situacao="pendente_recarga"],
+.pinoLegenda[data-situacao="pendente_recarga"],
+.grupo[data-situacao="pendente_recarga"] {
+  --pino-fundo: var(--recarga-forte);
+  --pino-texto: var(--recarga-glifo);
 }
 
 .pino,
 .pinoLegenda {
   display: inline-grid;
   place-items: center;
+  flex: none;
   border-radius: 50%;
-  border: 2.5px solid #fff;
-  color: #fff;
+  border: 2.5px solid #ffffff;
+  color: var(--pino-texto);
   font-weight: 900;
   line-height: 1;
-  background: var(--verde-if);
+  background: var(--pino-fundo);
 }
 
 /* Tamanho fixo na tela: com zoom a planta cresce e os marcadores se separam. */
 .pino {
   position: absolute;
   z-index: 1;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   transform: translate(-50%, -50%);
-  font-size: 0.85rem;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  font-size: 0.875rem;
+  box-shadow: 0 2px 6px rgb(10 25 15 / 0.35);
   cursor: pointer;
+  transition: box-shadow var(--transicao);
+}
+
+.pino:hover {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--pino-fundo) 30%, transparent),
+    0 2px 6px rgb(10 25 15 / 0.35);
 }
 
 .pino[aria-pressed="true"] {
-  outline: 3px solid var(--texto);
-  outline-offset: 2px;
   z-index: 2;
+  outline: 3px solid #1b1f1c;
+  outline-offset: 2px;
 }
 
 .pinoLegenda {
-  width: 20px;
-  height: 20px;
-  font-size: 0.7rem;
+  width: 22px;
+  height: 22px;
+  font-size: 0.75rem;
   border-width: 2px;
+  box-shadow: 0 0 0 1px var(--borda);
 }
 
 /* Grupo de marcadores próximos: bolha com a quantidade, na cor da pior situação. */
 .grupo {
   position: absolute;
   z-index: 1;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 8px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--e-2);
   transform: translate(-50%, -50%);
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 900;
-  color: #fff;
-  background: var(--verde-if);
-  border: 3px solid #fff;
-  border-radius: 17px;
-  box-shadow: 0 0 0 3px rgb(47 158 65 / 0.35), 0 2px 8px rgb(0 0 0 / 0.35);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--pino-texto);
+  background: var(--pino-fundo);
+  border: 3px solid #ffffff;
+  border-radius: var(--raio-pilula);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--pino-fundo) 30%, transparent),
+    0 2px 8px rgb(10 25 15 / 0.35);
   cursor: zoom-in;
-}
-
-.grupo[data-situacao="vencido"] {
-  background: var(--vermelho-extintor);
-  box-shadow: 0 0 0 3px rgb(205 25 30 / 0.3), 0 2px 8px rgb(0 0 0 / 0.35);
-}
-
-.grupo[data-situacao="pendente_recarga"] {
-  background: #c99a06;
-  box-shadow: 0 0 0 3px rgb(201 154 6 / 0.3), 0 2px 8px rgb(0 0 0 / 0.35);
 }
 
 .listaGrupo {
@@ -306,88 +396,112 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: var(--alvo-min);
   padding: 6px 10px;
   font: inherit;
+  font-weight: 600;
   text-align: left;
   color: var(--texto);
-  background: var(--superficie-2);
+  background: var(--superficie);
   border: 1px solid var(--borda);
-  border-radius: var(--raio-pequeno);
+  border-radius: var(--raio-controle);
   cursor: pointer;
+  transition: background-color var(--transicao);
 }
 
-.pino[data-situacao="vencido"],
-.pinoLegenda[data-situacao="vencido"] {
-  background: var(--vermelho-extintor);
-}
-
-.pino[data-situacao="pendente_recarga"],
-.pinoLegenda[data-situacao="pendente_recarga"] {
-  background: #c99a06;
+.listaGrupo button:hover {
+  background: var(--superficie-2);
 }
 
 .legendaSituacoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 10px 0 0;
+  gap: var(--e-2) var(--e-5);
+  margin: var(--e-3) 0 var(--e-1);
   padding: 0;
   list-style: none;
-  font-size: 0.85rem;
+  font-size: var(--t-sm);
   color: var(--texto-suave);
 }
 
 .legendaSituacoes li {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--e-2);
+  font-weight: 500;
 }
 
 .painel {
   display: grid;
-  gap: 10px;
+  gap: var(--e-3);
   justify-items: start;
+}
+
+@media (min-width: 900px) {
+  .painel {
+    position: sticky;
+    top: var(--e-6);
+  }
 }
 
 .painelCabecalho {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: var(--e-2);
 }
 
 .painelCabecalho h2 {
-  font-size: 1.3rem;
+  font-size: var(--t-xl);
 }
 
 .fechar {
-  width: 44px;
-  height: 44px;
-  font-size: 1.6rem;
-  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--alvo-min);
+  height: var(--alvo-min);
+  margin: calc(-1 * var(--e-2)) calc(-1 * var(--e-2)) 0 0;
   color: var(--texto-suave);
   background: none;
   border: none;
-  border-radius: var(--raio-pequeno);
+  border-radius: var(--raio-controle);
   cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.fechar:hover {
+  color: var(--texto);
+  background: var(--superficie-2);
 }
 
 .resumo {
   width: 100%;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 6px 12px;
   margin: 0;
+}
+
+.resumo dt,
+.resumo dd {
+  padding: var(--e-2) 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.resumo dt:last-of-type,
+.resumo dd:last-of-type {
+  border-bottom: none;
 }
 
 .resumo dt {
   color: var(--texto-suave);
-  font-size: 0.9rem;
+  font-size: var(--t-sm);
 }
 
 .resumo dd {
   margin: 0;
+  padding-left: var(--e-3);
   font-weight: 600;
   text-align: right;
 }

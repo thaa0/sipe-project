@@ -1,0 +1,42 @@
+.dialogo {
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--e-6);
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-2);
+}
+
+.dialogo::backdrop {
+  background: rgb(15 25 18 / 0.5);
+}
+
+.corpo {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.corpo h2 {
+  font-size: var(--t-xl);
+}
+
+.corpo p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* Celular: botões empilhados na largura toda, com "Cancelar" embaixo, perto do polegar. */
+.acoes {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+@media (min-width: 480px) {
+  .acoes {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}

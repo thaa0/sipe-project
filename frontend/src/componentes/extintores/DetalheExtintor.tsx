@@ -21,8 +21,8 @@ export function DetalheExtintor({ inicial }: { inicial: Extintor }) {
 
   return (
     <article className={estilos.detalhe} aria-labelledby="titulo-extintor">
-      <Link href="/extintores" className={estilos.voltar}>
-        ← Extintores
+      <Link href="/extintores" className="link-voltar">
+        Extintores
       </Link>
 
       <header className={estilos.cabecalho}>

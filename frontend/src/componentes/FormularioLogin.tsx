@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 
 import { validarLogin, type ErrosCampos } from "@/lib/validacao";
 
+import estilos from "./FormularioLogin.module.css";
+
 type Props = {
   destino: string;
   /** Navegação após o login; substituível nos testes. */
@@ -48,9 +50,9 @@ export function FormularioLogin({ destino, aoEntrar = (url) => window.location.a
   }
 
   return (
-    <form onSubmit={entrar} noValidate style={{ display: "grid", gap: 16 }}>
+    <form onSubmit={entrar} noValidate className={estilos.formulario}>
       {erroGeral && (
-        <p role="alert" className="aviso aviso-erro" style={{ margin: 0 }}>
+        <p role="alert" className="aviso aviso-erro">
           {erroGeral}
         </p>
       )}

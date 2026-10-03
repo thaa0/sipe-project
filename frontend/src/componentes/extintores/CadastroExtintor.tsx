@@ -22,12 +22,18 @@ export function CadastroExtintor() {
     const qr = `/api/extintores/${criado.id_extintor}/qrcode`;
     return (
       <section className={`cartao ${estilos.sucesso}`} aria-labelledby="resumo-titulo">
-        <p role="status" className="aviso aviso-sucesso" style={{ margin: 0 }}>
+        <p role="status" className="aviso aviso-sucesso">
           Extintor cadastrado.
         </p>
         <ResumoExtintor extintor={criado} />
         {/* eslint-disable-next-line @next/next/no-img-element -- imagem gerada pela API via BFF, com sessão */}
-        <img src={qr} alt={`QR code do extintor ${criado.cod_extintor}`} width={220} height={220} className={estilos.qr} />
+        <img
+          src={qr}
+          alt={`QR code do extintor ${criado.cod_extintor}`}
+          width={220}
+          height={220}
+          className={estilos.qr}
+        />
         <div className={estilos.acoes}>
           <a href={qr} download={`qr-${criado.cod_extintor}.png`} className="botao botao-secundario">
             Baixar QR
@@ -52,8 +58,8 @@ export function CadastroExtintor() {
 
   return (
     <>
-      <Link href="/extintores" style={{ color: "var(--texto-suave)", textDecoration: "none", fontWeight: 600 }}>
-        ← Extintores
+      <Link href="/extintores" className="link-voltar">
+        Extintores
       </Link>
       <TituloPagina
         titulo="Novo extintor"

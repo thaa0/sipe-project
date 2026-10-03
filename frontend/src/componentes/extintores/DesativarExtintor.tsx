@@ -39,16 +39,15 @@ export function DesativarExtintor({ extintor, aoDesativar, compacto = false }: P
     <>
       <button
         type="button"
-        className={compacto ? "botao botao-secundario" : "botao botao-secundario botao-bloco"}
+        className={compacto ? "botao botao-perigo-contorno" : "botao botao-perigo-contorno botao-bloco"}
         onClick={() => setConfirmando(true)}
         disabled={enviando}
         aria-label={`Desativar ${extintor.cod_extintor}`}
-        style={{ color: "var(--erro)" }}
       >
         {enviando ? "Desativando…" : "Desativar"}
       </button>
       {erro && (
-        <p role="alert" className="aviso aviso-erro" style={{ margin: "8px 0 0" }}>
+        <p role="alert" className="aviso aviso-erro" style={{ margin: "var(--e-2) 0 0" }}>
           {erro}
         </p>
       )}

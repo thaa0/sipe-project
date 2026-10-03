@@ -22,19 +22,16 @@ export function EdicaoExtintor({ extintor }: { extintor: Extintor }) {
 
   return (
     <>
-      <Link
-        href={`/extintores/${extintor.id_extintor}`}
-        style={{ color: "var(--texto-suave)", textDecoration: "none", fontWeight: 600 }}
-      >
-        ← {extintor.cod_extintor}
+      <Link href={`/extintores/${extintor.id_extintor}`} className="link-voltar">
+        {extintor.cod_extintor}
       </Link>
       <TituloPagina
         titulo={`Editar ${extintor.cod_extintor}`}
         descricao="Vencimentos e situação são recalculados ao salvar. O QR code continua o mesmo."
       />
       {salvo && (
-        <section className={`cartao ${estilos.sucesso}`} style={{ marginBottom: 16 }} aria-labelledby="resumo-titulo">
-          <p role="status" className="aviso aviso-sucesso" style={{ margin: 0 }}>
+        <section className={`cartao ${estilos.sucesso} ${estilos.salvo}`} aria-labelledby="resumo-titulo">
+          <p role="status" className="aviso aviso-sucesso">
             Alterações salvas.
           </p>
           <ResumoExtintor extintor={salvo} />
@@ -47,19 +44,15 @@ export function EdicaoExtintor({ extintor }: { extintor: Extintor }) {
           setSalvo(await enviarJson<Extintor>(`extintores/${extintor.id_extintor}`, "PUT", corpo))
         }
       />
-      <section className="cartao" style={{ marginTop: 20, maxWidth: 640, display: "grid", gap: 10 }} aria-labelledby="titulo-desativar">
-        <h2 id="titulo-desativar" style={{ fontSize: "1.05rem" }}>
-          Extintor fora de uso
-        </h2>
+      <section className={`cartao ${estilos.foraDeUso}`} aria-labelledby="titulo-desativar">
+        <h2 id="titulo-desativar">Extintor fora de uso</h2>
         {ativo ? (
           <>
-            <p style={{ margin: 0, color: "var(--texto-suave)" }}>
-              Desative quando o extintor for retirado do campus. O histórico é mantido.
-            </p>
+            <p>Desative quando o extintor for retirado do campus. O histórico é mantido.</p>
             <DesativarExtintor extintor={extintor} aoDesativar={(e) => setAtivo(e.ativo)} />
           </>
         ) : (
-          <p role="status" style={{ margin: 0 }}>
+          <p role="status" className={estilos.desativado}>
             <SeloDesativado /> Este extintor está desativado.
           </p>
         )}

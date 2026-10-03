@@ -1,65 +1,179 @@
+/* Celular e tablet: barra superior clara. A partir de 1024px: barra lateral fixa com marca, menu e usuário. */
 .cabecalho {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: var(--marca);
-  color: var(--marca-texto);
-  border-bottom: 3px solid var(--vermelho-extintor);
+  z-index: var(--z-cabecalho);
+  background: color-mix(in srgb, var(--superficie) 92%, transparent);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  color: var(--texto);
+  border-bottom: 1px solid var(--borda);
   padding-top: env(safe-area-inset-top);
 }
 
+@supports not (background: color-mix(in srgb, red, blue)) {
+  .cabecalho {
+    background: var(--superficie);
+  }
+}
+
 .barra {
-  max-width: 1200px;
-  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 0 12px 0 16px;
+  gap: var(--e-3);
+  min-height: var(--altura-cabecalho);
+  padding: 0 var(--e-2) 0 var(--e-4);
 }
 
 .marca {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
+  min-height: var(--alvo-min);
   text-decoration: none;
+  border-radius: var(--raio-controle);
+}
+
+.marcaTexto {
+  display: grid;
+  line-height: 1.1;
+}
+
+.marcaTexto strong {
+  font-size: var(--t-lg);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.marcaTexto small {
+  display: none;
+  font-size: var(--t-xs);
+  color: var(--texto-suave);
 }
 
 .logo {
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--vermelho-extintor);
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--vermelho-extintor);
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15);
 }
 
 .usuario {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--e-2);
+  min-width: 0;
+}
+
+.avatar {
+  display: none;
 }
 
 .identificacao {
   display: grid;
+  min-width: 0;
   text-align: right;
-  line-height: 1.2;
-  font-size: 0.85rem;
+  line-height: 1.25;
 }
 
 .identificacao strong {
-  max-width: 40vw;
+  max-width: 44vw;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: var(--t-sm);
 }
 
 .identificacao span {
-  opacity: 0.85;
-  font-size: 0.78rem;
+  font-size: var(--t-xs);
+  color: var(--texto-suave);
+}
+
+.sair {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--alvo-min);
+  height: var(--alvo-min);
+  border: none;
+  border-radius: var(--raio-controle);
+  background: transparent;
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition:
+    background-color var(--transicao),
+    color var(--transicao);
+}
+
+.sair:hover:not(:disabled) {
+  background: var(--superficie-2);
+  color: var(--texto);
+}
+
+.sair:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (min-width: 1024px) {
+  .cabecalho {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--largura-lateral);
+    background: var(--superficie);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    border-right: 1px solid var(--borda);
+  }
+
+  .barra {
+    height: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--e-6);
+    padding: var(--e-5) var(--e-3) var(--e-4);
+  }
+
+  .marca {
+    padding: 0 var(--e-2);
+  }
+
+  .marcaTexto small {
+    display: block;
+  }
+
+  .usuario {
+    margin: auto 0 0;
+    padding: var(--e-3) var(--e-1) 0 var(--e-2);
+    border-top: 1px solid var(--borda);
+  }
+
+  .avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--acao-suave);
+    color: var(--acao);
+    font-size: var(--t-sm);
+    font-weight: 700;
+  }
+
+  .identificacao {
+    flex: 1;
+    text-align: left;
+  }
+
+  .identificacao strong {
+    max-width: none;
+  }
 }

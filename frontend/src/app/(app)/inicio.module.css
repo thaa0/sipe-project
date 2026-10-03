@@ -1,60 +1,124 @@
 .pagina {
   display: grid;
-  gap: 20px;
+  gap: var(--e-6);
+}
+
+.boasVindas h1 {
+  font-size: 1.5rem;
 }
 
 .saudacao {
-  margin: 0;
+  margin: 0 0 2px;
   color: var(--texto-suave);
+}
+
+@media (min-width: 768px) {
+  .boasVindas h1 {
+    font-size: var(--t-2xl);
+  }
 }
 
 .atalhos {
   display: grid;
-  gap: 12px;
+  gap: var(--e-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .atalhos {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .atalhos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-4);
   }
 }
 
 .atalho {
-  display: flex;
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 14px;
+  gap: var(--e-4);
   text-decoration: none;
-  border-left: 4px solid var(--primaria);
+  transition:
+    border-color var(--transicao),
+    box-shadow var(--transicao),
+    transform var(--transicao);
+}
+
+.atalho:hover {
+  border-color: var(--borda-controle);
+  box-shadow: var(--sombra-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atalho:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .atalho strong {
   display: block;
+  font-size: var(--t-lg);
 }
 
 .atalho small {
+  display: block;
+  margin-top: 2px;
   color: var(--texto-suave);
-  font-size: 0.875rem;
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+
+/* Seta "abrir" em CSS: borda girada, sem SVG desenhado à mão. */
+.atalho::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: var(--e-1);
+  border-top: 2px solid var(--texto-suave);
+  border-right: 2px solid var(--texto-suave);
+  transform: rotate(45deg);
+  transition: border-color var(--transicao);
+}
+
+.atalho:hover::after {
+  border-color: var(--acao);
 }
 
 .icone {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--erro-fundo);
-  color: var(--primaria);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--raio-cartao);
+  background: var(--acao-suave);
+  color: var(--acao);
+}
+
+/* Inspetor: ainda sem atalhos. */
+.vazio {
+  display: grid;
+  justify-items: start;
+  gap: var(--e-2);
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
 }
 
 .subtitulo {
-  font-size: 1.1rem;
+  font-size: var(--t-lg);
 }
 
 .texto {
-  margin: 8px 0 0;
+  margin: 0;
+  max-width: 60ch;
   color: var(--texto-suave);
 }

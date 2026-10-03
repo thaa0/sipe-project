@@ -15,6 +15,7 @@ import { formatarDataSimples } from "@/lib/formatacao";
 import { agrupar, ESCALA_MAXIMA, estiloPosicao } from "@/lib/planta";
 
 import { SeloSituacao } from "../extintores/SeloSituacao";
+import { IconeFechar } from "../Icones";
 import estilos from "./Planta.module.css";
 import { VisorPlanta, type ContextoVisor } from "./VisorPlanta";
 
@@ -138,7 +139,7 @@ export function MapaPlanta({ urlImagem }: Props) {
           <div className={estilos.painelCabecalho}>
             <h2 id="grupo-titulo">{grupoAberto.length} extintores no mesmo ponto</h2>
             <button type="button" className={estilos.fechar} aria-label="Fechar lista" onClick={() => setGrupoAberto(null)}>
-              ×
+              <IconeFechar />
             </button>
           </div>
           <ul className={estilos.listaGrupo}>
@@ -163,7 +164,7 @@ export function MapaPlanta({ urlImagem }: Props) {
               {aberto.cod_extintor}
             </h2>
             <button type="button" className={estilos.fechar} aria-label="Fechar resumo" onClick={() => setAberto(null)}>
-              ×
+              <IconeFechar />
             </button>
           </div>
           <SeloSituacao situacao={aberto.situacao} />

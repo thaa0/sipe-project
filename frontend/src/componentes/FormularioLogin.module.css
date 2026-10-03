@@ -1,0 +1,12 @@
+.formulario {
+  display: grid;
+  gap: var(--e-5);
+}
+
+.formulario > p {
+  margin: 0;
+}
+
+.formulario button[type="submit"] {
+  margin-top: var(--e-1);
+}

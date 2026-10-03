@@ -2,15 +2,89 @@
   min-height: 100vh;
 }
 
+/* Separado: o Lightning CSS juntaria as duas declarações e descartaria o fallback. */
+@supports (min-height: 100dvh) {
+  .casco {
+    min-height: 100dvh;
+  }
+}
+
 .conteudo {
   width: 100%;
   max-width: var(--largura-conteudo);
   margin: 0 auto;
-  padding: 20px 16px calc(var(--altura-barra-inferior) + 24px + env(safe-area-inset-bottom));
+  padding: var(--e-5) var(--e-4) calc(var(--altura-barra-inferior) + var(--e-6) + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 768px) {
   .conteudo {
-    padding: 32px 24px 48px;
+    padding: var(--e-8) var(--e-6) calc(var(--altura-barra-inferior) + var(--e-8));
   }
+}
+
+/* Barra lateral fixa: o conteúdo começa depois dela. */
+@media (min-width: 1024px) {
+  .casco {
+    padding-left: var(--largura-lateral);
+  }
+
+  .conteudo {
+    padding: var(--e-10) var(--e-8) 56px;
+  }
+}
+
+/* Carregamento e erro (loading.tsx / error.tsx): mesmo formato das páginas. */
+.estado {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.esqTitulo {
+  width: min(240px, 60%);
+  height: 32px;
+}
+
+.esqDescricao {
+  width: min(360px, 85%);
+  height: 18px;
+}
+
+.esqCartao {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.esqLinha {
+  height: 16px;
+}
+
+.esqLinhaCurta {
+  width: 55%;
+  height: 16px;
+}
+
+.erro {
+  display: grid;
+  justify-items: start;
+  gap: var(--e-3);
+  max-width: 560px;
+}
+
+.erro h1 {
+  font-size: var(--t-xl);
+}
+
+.erro p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.erroIcone {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--recarga-fundo);
+  color: var(--recarga);
 }

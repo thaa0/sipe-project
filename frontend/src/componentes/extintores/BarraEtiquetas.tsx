@@ -28,7 +28,7 @@ export function BarraEtiquetas({ ids, aoLimpar }: Props) {
   return (
     <div className={estilos.barraSelecao} role="region" aria-label="Etiquetas">
       {erro && (
-        <p role="alert" className="aviso aviso-erro" style={{ margin: 0, width: "100%" }}>
+        <p role="alert" className="aviso aviso-erro">
           {erro}
         </p>
       )}
