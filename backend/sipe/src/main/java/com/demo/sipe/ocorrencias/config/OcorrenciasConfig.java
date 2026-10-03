@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.demo.sipe.ocorrencias.application.port.in.RegistrarOcorrenciaUseCase;
+import com.demo.sipe.ocorrencias.application.port.out.EventosOcorrenciaPort;
 import com.demo.sipe.ocorrencias.application.port.out.ExtintoresOcorrenciaPort;
 import com.demo.sipe.ocorrencias.application.port.out.OcorrenciaRepositoryPort;
 import com.demo.sipe.ocorrencias.application.service.RegistrarOcorrenciaService;
@@ -18,7 +19,7 @@ public class OcorrenciasConfig {
 
     @Bean
     RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase(OcorrenciaRepositoryPort ocorrencias,
-            ExtintoresOcorrenciaPort extintores, Clock relogio) {
-        return new RegistrarOcorrenciaService(ocorrencias, extintores, relogio);
+            ExtintoresOcorrenciaPort extintores, EventosOcorrenciaPort eventos, Clock relogio) {
+        return new RegistrarOcorrenciaService(ocorrencias, extintores, eventos, relogio);
     }
 }

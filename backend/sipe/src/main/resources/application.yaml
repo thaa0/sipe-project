@@ -22,6 +22,18 @@ spring:
       # Acima do limite da planta (sipe.planta-baixa.tamanho-maximo) para o erro sair como 422 da regra.
       max-file-size: 20MB
       max-request-size: 20MB
+  # SMTP institucional (Fonte §1). Padrão: o Mailpit do docker-compose de desenvolvimento.
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
   jackson:
     property-naming-strategy: SNAKE_CASE
     time-zone: America/Bahia
@@ -42,6 +54,8 @@ management:
       show-details: never
 
 sipe:
+  email:
+    remetente: ${SMTP_REMETENTE:SIPE <nao-responda@sipe.local>}
   etiquetas:
     maximo-por-pdf: ${SIPE_ETIQUETAS_MAXIMO_POR_PDF:300}
   planta-baixa:
