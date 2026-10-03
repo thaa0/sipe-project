@@ -1,0 +1,8 @@
+.identificado {
+  display: grid;
+  gap: 2px;
+}
+
+.identificado strong {
+  overflow-wrap: anywhere;
+}

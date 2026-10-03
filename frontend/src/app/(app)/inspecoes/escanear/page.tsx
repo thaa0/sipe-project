@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
+import Link from "next/link";
+
 import { LeitorQr } from "@/componentes/inspecoes/LeitorQr";
+import { PrepararOffline } from "@/componentes/offline/PrepararOffline";
 import { TituloPagina } from "@/componentes/TituloPagina";
 
 export const metadata: Metadata = { title: "Escanear" };
@@ -9,7 +12,11 @@ export default function PaginaEscanear() {
   return (
     <>
       <TituloPagina titulo="Escanear" descricao="Leia o QR code da etiqueta para abrir a inspeção do extintor." />
+      <PrepararOffline />
       <LeitorQr />
+      <p className="texto-auxiliar">
+        Sem sinal no local? <Link href="/inspecoes/offline">Inspecionar sem internet</Link>
+      </p>
     </>
   );
 }

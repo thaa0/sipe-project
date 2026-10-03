@@ -131,6 +131,24 @@ describe("FormularioInspecao", () => {
     expect(screen.getByRole("button", { name: "Registrar inspeção" })).toBeEnabled();
   });
 
+  it("se a internet cair no envio, oferece salvar no aparelho", async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    const salvar = vi.spyOn(await import("@/lib/offline/pendentes"), "salvarPendente").mockResolvedValue(
+      {} as Awaited<ReturnType<typeof import("@/lib/offline/pendentes").salvarPendente>>,
+    );
+    render(<FormularioInspecao contexto={CONTEXTO} />);
+    await userEvent.click(screen.getByRole("button", { name: "Marcar restantes como conforme" }));
+    await registrar();
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Sem internet no momento"));
+    await userEvent.click(screen.getByRole("button", { name: "Salvar no aparelho e enviar depois" }));
+
+    expect(salvar).toHaveBeenCalledWith(
+      expect.objectContaining({ identificador_extintor: CONTEXTO.id_extintor, origem_identificador: "qr_id" }),
+    );
+    expect(await screen.findByRole("status")).toHaveTextContent("salva neste aparelho");
+  });
+
   it("sem itens ativos explica que não dá para registrar", () => {
     render(<FormularioInspecao contexto={{ ...CONTEXTO, checklist: [] }} />);
 

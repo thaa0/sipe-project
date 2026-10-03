@@ -3,14 +3,22 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { destinoDoCodigo, destinoDoQr, MENSAGEM_QR_INVALIDO } from "@/lib/inspecao";
+import { destinoDoCodigo, destinoDoQr, ehUuid, MENSAGEM_QR_INVALIDO } from "@/lib/inspecao";
+import type { OrigemIdentificador } from "@/lib/offline/pendentes";
 
 import { cameraDisponivel, iniciarCameraZxing, motivoSemCamera, type IniciarCamera } from "./camera";
 import estilos from "./LeitorQr.module.css";
 
 type EstadoCamera = "abrindo" | "lendo" | "indisponivel";
 
+export type ExtintorIdentificado = { origem: OrigemIdentificador; valor: string };
+
 type Props = {
+  /**
+   * Sem esta função, abre o formulário online (/inspecoes/nova). No modo offline (SIPE-23) quem chama recebe o
+   * UUID lido do QR ou o código digitado, sem consulta à API.
+   */
+  aoIdentificar?: (extintor: ExtintorIdentificado) => void;
   /** Substituível nos testes. */
   iniciarCamera?: IniciarCamera;
   temCamera?: () => boolean;
@@ -19,7 +27,7 @@ type Props = {
 /**
  * Tela Escanear: lê o QR da etiqueta pela câmera ou recebe o código digitado, e abre o formulário de inspeção.
  */
-export function LeitorQr({ iniciarCamera = iniciarCameraZxing, temCamera = cameraDisponivel }: Props) {
+export function LeitorQr({ aoIdentificar, iniciarCamera = iniciarCameraZxing, temCamera = cameraDisponivel }: Props) {
   const router = useRouter();
   const video = useRef<HTMLVideoElement>(null);
   const campoCodigo = useRef<HTMLInputElement>(null);
@@ -43,7 +51,11 @@ export function LeitorQr({ iniciarCamera = iniciarCameraZxing, temCamera = camer
       if (abriu) return;
       abriu = true;
       controle?.parar();
-      router.push(destino);
+      if (aoIdentificar && ehUuid(texto)) {
+        aoIdentificar({ origem: "qr_id", valor: texto.trim().toLowerCase() });
+      } else {
+        router.push(destino);
+      }
     }
 
     function semCamera(mensagem: string) {
@@ -71,7 +83,7 @@ export function LeitorQr({ iniciarCamera = iniciarCameraZxing, temCamera = camer
       ativo = false;
       controle?.parar();
     };
-  }, [iniciarCamera, temCamera, router]);
+  }, [iniciarCamera, temCamera, router, aoIdentificar]);
 
   function abrirPorCodigo(evento: React.FormEvent) {
     evento.preventDefault();
@@ -81,7 +93,11 @@ export function LeitorQr({ iniciarCamera = iniciarCameraZxing, temCamera = camer
       campoCodigo.current?.focus();
       return;
     }
-    router.push(destino);
+    if (aoIdentificar) {
+      aoIdentificar({ origem: "cod_manual", valor: codigo.trim() });
+    } else {
+      router.push(destino);
+    }
   }
 
   return (

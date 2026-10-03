@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { chamarApi, ErroApi } from "@/lib/cliente/api";
 import {
@@ -11,6 +11,8 @@ import {
   type StatusItem,
 } from "@/lib/cliente/modelos";
 import { agoraComFuso, hojeLocal, itensSemResposta, MENSAGEM_NAO_ENCONTRADO, type Resposta } from "@/lib/inspecao";
+import { guardarChecklist } from "@/lib/offline/checklist";
+import { salvarPendente, type NovaPendente, type OrigemIdentificador } from "@/lib/offline/pendentes";
 
 import { CampoFoto } from "../CampoFoto";
 import estilos from "./FormularioInspecao.module.css";
@@ -21,11 +23,20 @@ const SEM_RESPOSTA = "Escolha uma opção.";
 
 type Manutencao = { realizada: boolean; data: string };
 
+type Props = {
+  contexto: ContextoInspecao;
+  /**
+   * Modo offline (SIPE-23): o extintor não é validado; a inspeção vai para a fila do aparelho com o identificador lido
+   * (UUID do QR ou código digitado) e será enviada na sincronização (SIPE-24).
+   */
+  offline?: { identificador: string; origem: OrigemIdentificador; aoProximo: () => void };
+};
+
 /**
  * Formulário de inspeção (SIPE-21): cada item ativo recebe Conforme / Não conforme / Não aplicável, com observação
  * opcional; foto única e opcional ao final; recarga e teste hidrostático realizados com data.
  */
-export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao }) {
+export function FormularioInspecao({ contexto, offline }: Props) {
   const ids = contexto.checklist.map((item) => item.id_item_checklist);
   const [respostas, setRespostas] = useState<Record<string, Resposta>>({});
   const [comObservacao, setComObservacao] = useState<Set<string>>(new Set());
@@ -38,7 +49,16 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [registrada, setRegistrada] = useState<InspecaoRegistrada | null>(null);
+  const [salvaNoAparelho, setSalvaNoAparelho] = useState(false);
+  const [semConexao, setSemConexao] = useState<NovaPendente | null>(null);
   const resumoErro = useRef<HTMLParagraphElement>(null);
+
+  // Online, cada abertura do formulário atualiza a cópia do checklist usada sem internet.
+  useEffect(() => {
+    if (!offline && contexto.checklist.length > 0) {
+      guardarChecklist(contexto.checklist).catch(() => undefined);
+    }
+  }, [offline, contexto.checklist]);
 
   if (ids.length === 0) {
     return (
@@ -46,6 +66,32 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
         O checklist não tem itens ativos, então a inspeção não pode ser registrada. Peça ao Gestor para cadastrar os
         itens.
       </p>
+    );
+  }
+
+  if (salvaNoAparelho) {
+    return (
+      <section className={`cartao ${estilos.sucesso}`} aria-labelledby="inspecao-salva">
+        <p id="inspecao-salva" role="status" className="aviso aviso-sucesso">
+          Inspeção do extintor {contexto.cod_extintor} salva neste aparelho.
+        </p>
+        <p className="aviso aviso-alerta">
+          Ela será enviada quando houver internet. Fique online em até 24 horas: depois disso, as inspeções pendentes
+          são apagadas do aparelho.
+        </p>
+        {offline ? (
+          <button type="button" className="botao botao-primario botao-bloco" onClick={offline.aoProximo}>
+            Inspecionar próximo extintor
+          </button>
+        ) : (
+          <Link href="/inspecoes/escanear" className="botao botao-primario botao-bloco">
+            Escanear próximo extintor
+          </Link>
+        )}
+        <Link href="/inspecoes/pendentes" className="botao botao-secundario botao-bloco">
+          Ver pendentes de sincronização
+        </Link>
+      </section>
     );
   }
 
@@ -101,20 +147,32 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
       return;
     }
 
-    const dados = {
-      extintor_id: contexto.id_extintor,
+    const comum = {
       data_inspecao: agoraComFuso(),
       observacao_geral: observacaoGeral.trim() || null,
       recarga_realizada_em: recarga.realizada ? recarga.data : null,
       teste_hidrostatico_realizado_em: teste.realizada ? teste.data : null,
       itens: ids.map((id) => ({
         item_checklist_id: id,
-        status: respostas[id].status,
+        status: respostas[id].status!,
         observacao: respostas[id].observacao.trim() || null,
       })),
     };
+    const { itens, ...resto } = comum;
+
+    if (offline) {
+      await salvarNoAparelho({
+        ...resto,
+        identificador_extintor: offline.identificador,
+        origem_identificador: offline.origem,
+        respostas: itens,
+        foto_anexo: foto,
+      });
+      return;
+    }
+
     const corpo = new FormData();
-    corpo.append("dados", new Blob([JSON.stringify(dados)], { type: "application/json" }));
+    corpo.append("dados", new Blob([JSON.stringify({ extintor_id: contexto.id_extintor, ...comum })], { type: "application/json" }));
     if (foto) {
       corpo.append("foto", foto, "foto.jpg");
     }
@@ -123,7 +181,30 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
     try {
       setRegistrada(await chamarApi<InspecaoRegistrada>("inspecoes", { method: "POST", body: corpo }));
     } catch (erro) {
+      if (erro instanceof ErroApi && erro.codigo === "SEM_CONEXAO") {
+        // A internet caiu no envio: oferece guardar na fila offline (o QR já identificou o extintor).
+        setSemConexao({
+          ...resto,
+          identificador_extintor: contexto.id_extintor,
+          origem_identificador: "qr_id",
+          respostas: itens,
+          foto_anexo: foto,
+        });
+      }
       setErroGeral(mensagemDeErro(erro));
+      resumoErro.current?.focus();
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  async function salvarNoAparelho(pendente: NovaPendente) {
+    setEnviando(true);
+    try {
+      await salvarPendente(pendente);
+      setSalvaNoAparelho(true);
+    } catch {
+      setErroGeral("Não foi possível salvar a inspeção neste aparelho. Verifique o espaço de armazenamento.");
       resumoErro.current?.focus();
     } finally {
       setEnviando(false);
@@ -137,6 +218,11 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
       <p ref={resumoErro} tabIndex={-1} className={erroGeral ? "aviso aviso-erro" : "visualmente-oculto"} role="alert">
         {erroGeral}
       </p>
+      {semConexao && (
+        <button type="button" className="botao botao-secundario" onClick={() => salvarNoAparelho(semConexao)}>
+          Salvar no aparelho e enviar depois
+        </button>
+      )}
 
       <section className="cartao" aria-labelledby="titulo-checklist">
         <div className={estilos.cabecalhoChecklist}>
@@ -242,7 +328,7 @@ export function FormularioInspecao({ contexto }: { contexto: ContextoInspecao })
       </section>
 
       <button type="submit" className={`botao botao-primario ${estilos.registrar}`} disabled={enviando || preparandoFoto}>
-        {enviando ? "Registrando..." : "Registrar inspeção"}
+        {enviando ? "Registrando..." : offline ? "Salvar inspeção no aparelho" : "Registrar inspeção"}
       </button>
     </form>
   );
@@ -286,6 +372,9 @@ function mensagemDeErro(erro: unknown): string {
   }
   if (erro.status === 404) {
     return MENSAGEM_NAO_ENCONTRADO;
+  }
+  if (erro.codigo === "SEM_CONEXAO") {
+    return "Sem internet no momento. Você pode salvar a inspeção no aparelho e ela será enviada depois.";
   }
   if (erro.codigo === "CHECKLIST_INCOMPLETO" || (erro.codigo === "DADOS_INVALIDOS" && erro.detalhes.some((d) => d.campo?.startsWith("itens")))) {
     return "O checklist mudou desde que você abriu o formulário. Recarregue a página e responda de novo.";
