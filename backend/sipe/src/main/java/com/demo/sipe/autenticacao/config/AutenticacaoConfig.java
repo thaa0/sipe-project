@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Configuration;
 import com.demo.sipe.autenticacao.adapter.out.jwt.JwtProperties;
 import com.demo.sipe.autenticacao.adapter.out.jwt.JwtTokenAdapter;
 import com.demo.sipe.autenticacao.application.port.in.AutenticarUseCase;
+import com.demo.sipe.autenticacao.application.port.in.AutorizarUseCase;
 import com.demo.sipe.autenticacao.application.port.in.ConsultarUsuarioLogadoUseCase;
 import com.demo.sipe.autenticacao.application.port.in.RenovarSessaoUseCase;
 import com.demo.sipe.autenticacao.application.port.in.ValidarAccessTokenUseCase;
@@ -16,6 +17,7 @@ import com.demo.sipe.autenticacao.application.port.out.TokenPort;
 import com.demo.sipe.autenticacao.application.port.out.UsuarioAutenticavelPort;
 import com.demo.sipe.autenticacao.application.port.out.VerificadorSenhaPort;
 import com.demo.sipe.autenticacao.application.service.AutenticarService;
+import com.demo.sipe.autenticacao.application.service.AutorizarService;
 import com.demo.sipe.autenticacao.application.service.ConsultarUsuarioLogadoService;
 import com.demo.sipe.autenticacao.application.service.RenovarSessaoService;
 import com.demo.sipe.autenticacao.application.service.ValidarAccessTokenService;
@@ -46,6 +48,11 @@ public class AutenticacaoConfig {
     @Bean
     RenovarSessaoUseCase renovarSessaoUseCase(TokenPort tokens, ConsultarUsuarioLogadoUseCase consultarUsuarioLogado) {
         return new RenovarSessaoService(tokens, consultarUsuarioLogado);
+    }
+
+    @Bean
+    AutorizarUseCase autorizarUseCase() {
+        return new AutorizarService();
     }
 
     @Bean

@@ -10,7 +10,12 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.demo.sipe.autenticacao.domain.model.RequerPermissao;
 import com.tngtech.archunit.core.domain.JavaClass;
+import com.tngtech.archunit.core.domain.JavaMethod;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
@@ -74,6 +79,14 @@ class ArquiteturaTests {
 			.map(ArquiteturaTests::acessoExternoAoModulo)
 			.toList());
 
+	@ArchTest
+	static final ArchRule controllersDeNegocioDeclaramPermissao = classes()
+			.that().areAnnotatedWith(RestController.class)
+			.and().resideOutsideOfPackages(BASE + "autenticacao..", BASE + "compartilhado..")
+			.should(declararPermissaoEmTodosOsEndpoints())
+			.because("cada endpoint de negócio aplica a matriz de permissões (SIPE-04)")
+			.allowEmptyShould(true);
+
 	private static ArchRule acessoExternoAoModulo(String modulo) {
 		String pacote = BASE + modulo;
 		return noClasses()
@@ -83,6 +96,24 @@ class ArquiteturaTests {
 								pacote + ".domain.exception.."))))
 				.because("outro módulo só pode usar os casos de uso e o modelo publicados de '" + modulo + "'")
 				.allowEmptyShould(true);
+	}
+
+	private static ArchCondition<JavaClass> declararPermissaoEmTodosOsEndpoints() {
+		return new ArchCondition<>("declarar @RequerPermissao na classe ou em todos os endpoints") {
+			@Override
+			public void check(JavaClass classe, ConditionEvents eventos) {
+				if (classe.isAnnotatedWith(RequerPermissao.class)) {
+					return;
+				}
+				for (JavaMethod metodo : classe.getMethods()) {
+					boolean endpoint = metodo.isMetaAnnotatedWith(RequestMapping.class);
+					if (endpoint && !metodo.isAnnotatedWith(RequerPermissao.class)) {
+						eventos.add(SimpleConditionEvent.violated(metodo,
+								metodo.getFullName() + " não declara @RequerPermissao"));
+					}
+				}
+			}
+		};
 	}
 
 	private static ArchCondition<JavaClass> implementarPortDeEntrada() {

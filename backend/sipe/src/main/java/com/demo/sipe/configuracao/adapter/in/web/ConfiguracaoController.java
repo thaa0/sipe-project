@@ -1,18 +1,19 @@
 package com.demo.sipe.configuracao.adapter.in.web;
 
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.demo.sipe.autenticacao.domain.model.Permissao;
+import com.demo.sipe.autenticacao.domain.model.RequerPermissao;
 import com.demo.sipe.configuracao.application.port.in.AtualizarFrequenciaInspecaoUseCase;
 import com.demo.sipe.configuracao.application.port.in.ConsultarConfiguracaoUseCase;
 
 @RestController
 @RequestMapping("/api/v1/configuracao")
-@PreAuthorize("hasRole('ADMIN')")
+@RequerPermissao(Permissao.CONFIGURAR_INSTANCIA)
 class ConfiguracaoController {
 
     private final ConsultarConfiguracaoUseCase consultarConfiguracao;

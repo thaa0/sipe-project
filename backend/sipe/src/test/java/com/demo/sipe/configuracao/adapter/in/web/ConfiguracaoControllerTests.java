@@ -1,5 +1,6 @@
 package com.demo.sipe.configuracao.adapter.in.web;
 
+import static com.demo.sipe.SegurancaTeste.comoPerfil;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -13,10 +14,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.demo.sipe.TesteIntegracao;
+import com.demo.sipe.usuarios.domain.model.Perfil;
 import com.jayway.jsonpath.JsonPath;
 
 @TesteIntegracao
@@ -28,9 +29,8 @@ class ConfiguracaoControllerTests {
 	private MockMvc mockMvc;
 
 	@Test
-	@WithMockUser(roles = "ADMIN")
 	void adminConsultaConfiguracaoEmSnakeCase() throws Exception {
-		mockMvc.perform(get(URL))
+		mockMvc.perform(get(URL).with(comoPerfil(Perfil.ADMIN)))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.frequencia_inspecao_dias").isNumber())
 				.andExpect(jsonPath("$.dias_antecedencia_alerta").value(15))
@@ -38,16 +38,15 @@ class ConfiguracaoControllerTests {
 	}
 
 	@Test
-	@WithMockUser(roles = "ADMIN")
 	void adminAlteraIntervaloParaTrintaEAtualizadoEmMuda() throws Exception {
-		OffsetDateTime antes = atualizadoEm(mockMvc.perform(get(URL)).andReturn().getResponse().getContentAsString());
+		OffsetDateTime antes = atualizadoEm(mockMvc.perform(get(URL).with(comoPerfil(Perfil.ADMIN))).andReturn().getResponse().getContentAsString());
 
-		mockMvc.perform(patch(URL).contentType(MediaType.APPLICATION_JSON)
+		mockMvc.perform(patch(URL).with(comoPerfil(Perfil.ADMIN)).contentType(MediaType.APPLICATION_JSON)
 						.content("{\"frequencia_inspecao_dias\": 30}"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.frequencia_inspecao_dias").value(30));
 
-		String corpo = mockMvc.perform(get(URL))
+		String corpo = mockMvc.perform(get(URL).with(comoPerfil(Perfil.ADMIN)))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.frequencia_inspecao_dias").value(30))
 				.andReturn().getResponse().getContentAsString();
@@ -56,18 +55,16 @@ class ConfiguracaoControllerTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "{\"frequencia_inspecao_dias\": 0}", "{\"frequencia_inspecao_dias\": -5}", "{}" })
-	@WithMockUser(roles = "ADMIN")
 	void valorMenorQueUmOuAusenteRetorna422(String corpo) throws Exception {
-		mockMvc.perform(patch(URL).contentType(MediaType.APPLICATION_JSON).content(corpo))
+		mockMvc.perform(patch(URL).with(comoPerfil(Perfil.ADMIN)).contentType(MediaType.APPLICATION_JSON).content(corpo))
 				.andExpect(status().isUnprocessableContent())
 				.andExpect(jsonPath("$.codigo").value("CONFIG_INVALIDA"))
 				.andExpect(jsonPath("$.detalhes[0].campo").value("frequencia_inspecao_dias"));
 	}
 
 	@Test
-	@WithMockUser(roles = "ADMIN")
 	void valorTextoRetorna400() throws Exception {
-		mockMvc.perform(patch(URL).contentType(MediaType.APPLICATION_JSON)
+		mockMvc.perform(patch(URL).with(comoPerfil(Perfil.ADMIN)).contentType(MediaType.APPLICATION_JSON)
 						.content("{\"frequencia_inspecao_dias\": \"trinta\"}"))
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.codigo").value("REQUISICAO_INVALIDA"));
@@ -75,9 +72,8 @@ class ConfiguracaoControllerTests {
 
 	@ParameterizedTest
 	@ValueSource(strings = { "GESTOR", "INSPETOR" })
-	void gestorEInspetorRecebem403(String perfil) throws Exception {
-		mockMvc.perform(patch(URL).with(org.springframework.security.test.web.servlet.request
-						.SecurityMockMvcRequestPostProcessors.user("usuario").roles(perfil))
+	void gestorEInspetorRecebem403(Perfil perfil) throws Exception {
+		mockMvc.perform(patch(URL).with(comoPerfil(perfil))
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("{\"frequencia_inspecao_dias\": 30}"))
 				.andExpect(status().isForbidden())
