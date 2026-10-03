@@ -1,2 +1,2 @@
 org.springframework.boot.diagnostics.FailureAnalyzer=\
-com.demo.sipe.configuracao.CargaInicialFailureAnalyzer
+com.demo.sipe.configuracao.adapter.in.inicializacao.CargaInicialFailureAnalyzer

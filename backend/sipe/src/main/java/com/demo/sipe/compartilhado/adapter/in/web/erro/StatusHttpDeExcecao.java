@@ -1,0 +1,26 @@
+package com.demo.sipe.compartilhado.adapter.in.web.erro;
+
+import org.springframework.http.HttpStatus;
+
+import com.demo.sipe.compartilhado.domain.exception.DominioException;
+import com.demo.sipe.compartilhado.domain.exception.NaoAutenticadoException;
+import com.demo.sipe.compartilhado.domain.exception.RegraNegocioException;
+
+/**
+ * Traduz o tipo da exceção de domínio para o status HTTP da convenção da API.
+ */
+public final class StatusHttpDeExcecao {
+
+    private StatusHttpDeExcecao() {
+    }
+
+    public static HttpStatus de(DominioException excecao) {
+        if (excecao instanceof NaoAutenticadoException) {
+            return HttpStatus.UNAUTHORIZED;
+        }
+        if (excecao instanceof RegraNegocioException) {
+            return HttpStatus.UNPROCESSABLE_CONTENT;
+        }
+        return HttpStatus.INTERNAL_SERVER_ERROR;
+    }
+}
