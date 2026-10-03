@@ -1,0 +1,56 @@
+.lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.regra {
+  display: grid;
+  gap: 14px;
+  border-top: 4px solid var(--primaria);
+}
+
+.regra h2 {
+  font-size: 1.15rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 14px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campos label {
+  font-size: 0.85rem;
+}
+
+.leitura {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.leitura dt {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.leitura dd {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}

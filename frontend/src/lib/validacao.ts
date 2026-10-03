@@ -28,10 +28,19 @@ export function validarNovoUsuario(dados: {
   return erros;
 }
 
-/** Intervalo de inspeção: inteiro ≥ 1. Devolve a mensagem de erro ou null. */
+/** Intervalo de inspeção: inteiro ≥ 1 dia. Devolve a mensagem de erro ou null. */
 export function validarIntervaloInspecao(valor: string): string | null {
-  if (!valor.trim()) return "Informe o intervalo em dias.";
-  if (!/^-?\d+$/.test(valor.trim())) return "Use um número inteiro de dias.";
-  if (Number(valor) < 1) return "O intervalo deve ser de pelo menos 1 dia.";
+  return validarInteiroMinimo(valor, 1, DIAS);
+}
+
+export type Unidade = { singular: string; plural: string };
+export const DIAS: Unidade = { singular: "dia", plural: "dias" };
+export const MESES: Unidade = { singular: "mês", plural: "meses" };
+
+/** Inteiro com valor mínimo (dias ou meses). Devolve a mensagem de erro ou null. */
+export function validarInteiroMinimo(valor: string, minimo: number, unidade: Unidade): string | null {
+  if (!valor.trim()) return `Informe o número de ${unidade.plural}.`;
+  if (!/^-?\d+$/.test(valor.trim())) return `Use um número inteiro de ${unidade.plural}.`;
+  if (Number(valor) < minimo) return `O mínimo é ${minimo} ${minimo === 1 ? unidade.singular : unidade.plural}.`;
   return null;
 }

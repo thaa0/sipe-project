@@ -16,3 +16,18 @@ export type Configuracao = {
   dias_antecedencia_alerta: number;
   atualizado_em: string;
 };
+
+export type TipoAgente = "po_quimico" | "agua" | "co2";
+
+export type RegraVencimento = {
+  id_regra: string;
+  tipo_agente: TipoAgente;
+  prazo_recarga_meses: number;
+  prazo_teste_hidrostatico_meses: number;
+};
+
+export const NOME_TIPO_AGENTE: Record<TipoAgente, string> = {
+  po_quimico: "Pó químico",
+  agua: "Água",
+  co2: "CO2",
+};

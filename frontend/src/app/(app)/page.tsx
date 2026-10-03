@@ -8,6 +8,7 @@ import estilos from "./inicio.module.css";
 
 const DESCRICOES: Record<string, string> = {
   "/configuracoes": "Intervalo de inspeção da instância",
+  "/regras-vencimento": "Recarga e teste hidrostático por tipo",
   "/gestores": "Cadastrar e ativar Gestores",
   "/inspetores": "Cadastrar e ativar Inspetores",
 };

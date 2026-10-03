@@ -34,9 +34,9 @@ describe("FormularioConfiguracao", () => {
   });
 
   it.each([
-    ["", "Informe o intervalo em dias."],
-    ["0", "O intervalo deve ser de pelo menos 1 dia."],
-    ["-5", "O intervalo deve ser de pelo menos 1 dia."],
+    ["", "Informe o número de dias."],
+    ["0", "O mínimo é 1 dia."],
+    ["-5", "O mínimo é 1 dia."],
   ])("valida o campo com '%s'", async (valor, mensagem) => {
     render(<FormularioConfiguracao inicial={INICIAL} />);
 

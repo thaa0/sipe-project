@@ -18,6 +18,7 @@ public enum Permissao {
     GERENCIAR_GESTORES(Perfil.ADMIN), // cadastrar, listar, ativar e desativar
 
     // Admin e Gestor
+    CONSULTAR_REGRAS_VENCIMENTO(Perfil.ADMIN, Perfil.GESTOR),
     GERENCIAR_CHECKLIST(Perfil.ADMIN, Perfil.GESTOR),
 
     // Gestor

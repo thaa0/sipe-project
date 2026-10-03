@@ -5,6 +5,7 @@ import { podeAcessar, rotasDoPerfil, type Perfil } from "./permissoes";
 const MATRIZ: Record<string, Record<Perfil, boolean>> = {
   "/": { admin: true, gestor: true, inspetor: true },
   "/configuracoes": { admin: true, gestor: false, inspetor: false },
+  "/regras-vencimento": { admin: true, gestor: true, inspetor: false },
   "/gestores": { admin: true, gestor: false, inspetor: false },
   "/inspetores": { admin: false, gestor: true, inspetor: false },
 };
@@ -34,8 +35,8 @@ describe("podeAcessar", () => {
 
 describe("rotasDoPerfil", () => {
   it("cada perfil vê só as suas rotas", () => {
-    expect(rotasDoPerfil("admin").map((r) => r.caminho)).toEqual(["/", "/configuracoes", "/gestores"]);
-    expect(rotasDoPerfil("gestor").map((r) => r.caminho)).toEqual(["/", "/inspetores"]);
+    expect(rotasDoPerfil("admin").map((r) => r.caminho)).toEqual(["/", "/configuracoes", "/regras-vencimento", "/gestores"]);
+    expect(rotasDoPerfil("gestor").map((r) => r.caminho)).toEqual(["/", "/regras-vencimento", "/inspetores"]);
     expect(rotasDoPerfil("inspetor").map((r) => r.caminho)).toEqual(["/"]);
   });
 });
