@@ -50,6 +50,16 @@ class CadastrarUsuarioServiceTests {
 	}
 
 	@Test
+	void gestorCadastraInspetor() {
+		when(codificador.codificar(any())).thenReturn("hash");
+		when(repositorio.salvar(any())).thenAnswer(i -> i.getArgument(0));
+		Solicitante gestor = new Solicitante(UUID.randomUUID(), Perfil.GESTOR);
+
+		assertThat(servico.cadastrar(comando("Ivo", "ivo@ifba.edu.br", Perfil.INSPETOR, gestor)).getPerfil())
+				.isEqualTo(Perfil.INSPETOR);
+	}
+
+	@Test
 	void perfilForaDaHierarquiaENegado() {
 		assertThatThrownBy(() -> servico.cadastrar(comando("Ana", "a@ifba.edu.br", Perfil.INSPETOR, admin)))
 				.isInstanceOf(GestaoDePerfilNaoPermitidaException.class);
