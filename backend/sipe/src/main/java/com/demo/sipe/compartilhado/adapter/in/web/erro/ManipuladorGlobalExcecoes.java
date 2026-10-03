@@ -5,10 +5,12 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -63,6 +65,12 @@ public class ManipuladorGlobalExcecoes {
     ResponseEntity<ErroResposta> tratarTipoMidia(HttpMediaTypeNotSupportedException ex) {
         return responder(HttpStatus.UNSUPPORTED_MEDIA_TYPE,
                 ErroResposta.de("TIPO_MIDIA_NAO_SUPORTADO", "Tipo de conteúdo não suportado."));
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    ResponseEntity<ErroResposta> tratarTipoNaoAceito(HttpMediaTypeNotAcceptableException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).contentType(MediaType.APPLICATION_JSON)
+                .body(ErroResposta.de("TIPO_NAO_ACEITO", "O tipo de resposta pedido (Accept) não é oferecido."));
     }
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)

@@ -52,6 +52,11 @@ class ExtintorPersistenceAdapter implements ExtintorRepositoryPort {
     }
 
     @Override
+    public List<Extintor> buscarPorIds(Collection<UUID> ids) {
+        return jpaRepository.findAllById(ids).stream().map(ExtintorJpaEntity::paraDominio).toList();
+    }
+
+    @Override
     public List<Extintor> listarAtivosPosicionados() {
         return jpaRepository.findByAtivoTrueAndPosicaoXNotNullAndPosicaoYNotNullOrderByCodExtintor().stream()
                 .map(ExtintorJpaEntity::paraDominio).toList();

@@ -100,7 +100,60 @@
   gap: 8px;
 }
 
+.marcar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px 0 -4px -6px;
+}
+
+.marcar input,
+.selecionarTodos input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primaria);
+}
+
+.selecionarTodos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.barraSelecao {
+  position: sticky;
+  bottom: calc(var(--altura-barra-inferior) + 8px + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: var(--superficie);
+  border: 1.5px solid var(--primaria);
+  border-radius: var(--raio);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  font-weight: 700;
+}
+
+.barraSelecao > span {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 768px) {
+  .barraSelecao {
+    bottom: 16px;
+  }
+}
+
 .codigo {
+  margin-right: auto;
   font-size: 1.1rem;
   font-weight: 800;
   text-decoration: none;

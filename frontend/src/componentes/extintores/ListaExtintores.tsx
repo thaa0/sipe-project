@@ -5,11 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { NOME_SITUACAO, NOME_TIPO_AGENTE, type PaginaExtintores } from "@/lib/cliente/modelos";
+import { useSelecaoEtiquetas } from "@/lib/cliente/selecaoEtiquetas";
 import { consulta, type FiltrosExtintores } from "@/lib/filtrosExtintores";
 import { formatarDataSimples } from "@/lib/formatacao";
 
 import { IconeMais } from "../Icones";
 import { TituloPagina } from "../TituloPagina";
+import { BarraEtiquetas } from "./BarraEtiquetas";
 import { DesativarExtintor } from "./DesativarExtintor";
 import estilos from "./ListaExtintores.module.css";
 import { SeloDesativado } from "./SeloDesativado";
@@ -22,6 +24,9 @@ type Props = { pagina: PaginaExtintores; filtros: FiltrosExtintores };
  */
 export function ListaExtintores({ pagina, filtros }: Props) {
   const router = useRouter();
+  const { selecao, quantidade, alternar, definirVarios, limpar } = useSelecaoEtiquetas();
+  const itensDaPagina = pagina.itens.map((e) => ({ id: e.id_extintor, codigo: e.cod_extintor }));
+  const todosDaPaginaMarcados = itensDaPagina.length > 0 && itensDaPagina.every(({ id }) => selecao[id]);
   const comFiltro = Boolean(filtros.q || filtros.situacao || filtros.tipo_agente || filtros.ativo !== "true");
 
   return (
@@ -89,6 +94,17 @@ export function ListaExtintores({ pagina, filtros }: Props) {
         </div>
       </Form>
 
+      {pagina.itens.length > 0 && (
+        <label className={estilos.selecionarTodos}>
+          <input
+            type="checkbox"
+            checked={todosDaPaginaMarcados}
+            onChange={(e) => definirVarios(itensDaPagina, e.target.checked)}
+          />
+          Selecionar todos desta página para etiquetas
+        </label>
+      )}
+
       {pagina.itens.length === 0 ? (
         <p className={`cartao ${estilos.vazio}`}>
           {comFiltro ? "Nenhum extintor atende aos filtros." : "Nenhum extintor cadastrado ainda."}
@@ -98,6 +114,14 @@ export function ListaExtintores({ pagina, filtros }: Props) {
           {pagina.itens.map((extintor) => (
             <li key={extintor.id_extintor} className={`cartao ${estilos.item}`} data-situacao={extintor.ativo ? extintor.situacao : "desativado"}>
               <div className={estilos.cabecalhoItem}>
+                <label className={estilos.marcar}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(selecao[extintor.id_extintor])}
+                    onChange={() => alternar(extintor.id_extintor, extintor.cod_extintor)}
+                    aria-label={`Selecionar ${extintor.cod_extintor} para etiqueta`}
+                  />
+                </label>
                 <Link href={`/extintores/${extintor.id_extintor}`} className={estilos.codigo}>
                   {extintor.cod_extintor}
                 </Link>
@@ -147,6 +171,8 @@ export function ListaExtintores({ pagina, filtros }: Props) {
           )}
         </nav>
       )}
+
+      {quantidade > 0 && <BarraEtiquetas ids={Object.keys(selecao)} aoLimpar={limpar} />}
     </>
   );
 }

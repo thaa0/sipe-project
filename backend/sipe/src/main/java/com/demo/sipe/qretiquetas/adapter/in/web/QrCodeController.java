@@ -25,7 +25,7 @@ class QrCodeController {
     }
 
     /** O conteúdo do QR nunca muda (é o UUID), então o navegador pode guardar a imagem. */
-    @GetMapping(path = "/api/v1/extintores/{idExtintor}/qrcode", produces = MediaType.IMAGE_PNG_VALUE)
+    @GetMapping("/api/v1/extintores/{idExtintor}/qrcode")
     ResponseEntity<byte[]> qrcode(@PathVariable UUID idExtintor) {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(Duration.ofDays(30)).cachePrivate())

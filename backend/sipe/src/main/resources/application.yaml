@@ -42,6 +42,8 @@ management:
       show-details: never
 
 sipe:
+  etiquetas:
+    maximo-por-pdf: ${SIPE_ETIQUETAS_MAXIMO_POR_PDF:300}
   planta-baixa:
     tamanho-maximo: ${SIPE_PLANTA_TAMANHO_MAXIMO:5MB}
   checklist:
