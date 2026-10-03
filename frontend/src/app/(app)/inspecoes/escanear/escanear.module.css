@@ -1,0 +1,12 @@
+/* Caminhos alternativos abaixo do leitor (mapa e modo sem internet). */
+.alternativas {
+  display: grid;
+  gap: var(--e-2);
+  margin-top: var(--e-5);
+}
+
+.alternativas a {
+  color: var(--acao);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

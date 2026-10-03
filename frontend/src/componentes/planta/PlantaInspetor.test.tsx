@@ -42,7 +42,7 @@ describe("PlantaInspetor", () => {
   it("mostra os extintores e, no resumo, abre a inspeção como pelo QR", async () => {
     render(<PlantaInspetor metadados={METADADOS} />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "EXT-010 — Vencido" }));
+    await userEvent.click(await screen.findByRole("button", { name: "EXT-010, Vencido" }));
 
     expect(await screen.findByRole("heading", { name: "EXT-010" })).toBeInTheDocument();
     expect(screen.getByText("Bloco C, corredor 1")).toBeInTheDocument();

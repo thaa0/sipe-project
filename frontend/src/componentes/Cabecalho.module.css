@@ -1,20 +1,17 @@
-/* Celular e tablet: barra superior clara. A partir de 1024px: barra lateral fixa com marca, menu e usuário. */
+/*
+ * Estrutura em "tinta" (verde-escuro institucional).
+ * Celular e tablet: barra superior. A partir de 1024px: barra lateral fixa com marca, menu e usuário.
+ */
 .cabecalho {
   position: sticky;
   top: 0;
   z-index: var(--z-cabecalho);
-  background: color-mix(in srgb, var(--superficie) 92%, transparent);
-  backdrop-filter: saturate(160%) blur(10px);
-  -webkit-backdrop-filter: saturate(160%) blur(10px);
-  color: var(--texto);
-  border-bottom: 1px solid var(--borda);
+  background: var(--tinta);
+  color: var(--tinta-texto);
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
   padding-top: env(safe-area-inset-top);
-}
-
-@supports not (background: color-mix(in srgb, red, blue)) {
-  .cabecalho {
-    background: var(--superficie);
-  }
+  /* Sobre a tinta, o anel de foco precisa ser claro. */
+  --cor-foco: #ffffff;
 }
 
 .barra {
@@ -28,27 +25,28 @@
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--e-3);
   min-height: var(--alvo-min);
+  color: inherit;
   text-decoration: none;
   border-radius: var(--raio-controle);
 }
 
 .marcaTexto {
   display: grid;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .marcaTexto strong {
   font-size: var(--t-lg);
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .marcaTexto small {
   display: none;
   font-size: var(--t-xs);
-  color: var(--texto-suave);
+  color: var(--tinta-suave);
 }
 
 .logo {
@@ -57,10 +55,12 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--raio-controle);
   background: var(--vermelho-extintor);
   color: #ffffff;
-  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.15);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 1px 2px rgb(0 0 0 / 0.3);
 }
 
 .usuario {
@@ -88,11 +88,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--t-sm);
+  font-weight: 600;
 }
 
 .identificacao span {
   font-size: var(--t-xs);
-  color: var(--texto-suave);
+  color: var(--tinta-suave);
 }
 
 .sair {
@@ -104,7 +105,7 @@
   border: none;
   border-radius: var(--raio-controle);
   background: transparent;
-  color: var(--texto-suave);
+  color: var(--tinta-suave);
   cursor: pointer;
   transition:
     background-color var(--transicao),
@@ -112,8 +113,8 @@
 }
 
 .sair:hover:not(:disabled) {
-  background: var(--superficie-2);
-  color: var(--texto);
+  background: var(--tinta-2);
+  color: var(--tinta-texto);
 }
 
 .sair:disabled {
@@ -126,46 +127,49 @@
     position: fixed;
     inset: 0 auto 0 0;
     width: var(--largura-lateral);
-    background: var(--superficie);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     border-bottom: none;
-    border-right: 1px solid var(--borda);
+    border-right: 1px solid rgb(255 255 255 / 0.06);
   }
 
   .barra {
     height: 100%;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--e-6);
-    padding: var(--e-5) var(--e-3) var(--e-4);
+    gap: var(--e-8);
+    padding: var(--e-6) var(--e-4) var(--e-4);
   }
 
   .marca {
     padding: 0 var(--e-2);
   }
 
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+
   .marcaTexto small {
     display: block;
+    margin-top: 2px;
   }
 
   .usuario {
     margin: auto 0 0;
-    padding: var(--e-3) var(--e-1) 0 var(--e-2);
-    border-top: 1px solid var(--borda);
+    padding: var(--e-4) var(--e-1) 0 var(--e-2);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
   }
 
   .avatar {
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: var(--acao-suave);
-    color: var(--acao);
+    background: var(--tinta-3);
+    color: var(--tinta-texto);
     font-size: var(--t-sm);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .identificacao {

@@ -1,104 +1,220 @@
 .pagina {
   display: grid;
   gap: var(--e-6);
+  max-width: 880px;
+}
+
+.boasVindas {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.data {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+  font-weight: 500;
 }
 
 .boasVindas h1 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
 }
 
-.saudacao {
-  margin: 0 0 2px;
+.orientacao {
+  margin: var(--e-1) 0 0;
+  max-width: 52ch;
   color: var(--texto-suave);
 }
 
 @media (min-width: 768px) {
   .boasVindas h1 {
-    font-size: var(--t-2xl);
+    font-size: 2.125rem;
   }
 }
 
-.atalhos {
-  display: grid;
-  gap: var(--e-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 640px) {
-  .atalhos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .atalhos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--e-4);
-  }
-}
-
-.atalho {
-  height: 100%;
+/* Ação principal do perfil: painel em tinta, alvo grande e óbvio. */
+.destaque {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--e-4);
+  min-height: 112px;
+  padding: var(--e-5);
+  color: var(--tinta-texto);
   text-decoration: none;
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--tinta-3) 0%, transparent 55%),
+    var(--tinta);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-2);
+  --cor-foco: var(--acao);
   transition:
-    border-color var(--transicao),
-    box-shadow var(--transicao),
-    transform var(--transicao);
+    transform var(--transicao),
+    box-shadow var(--transicao);
 }
 
-.atalho:hover {
-  border-color: var(--borda-controle);
-  box-shadow: var(--sombra-2);
+.destaqueIcone {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--raio-cartao);
+  background: var(--verde-if);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+.destaqueIcone svg {
+  width: 30px;
+  height: 30px;
+}
+
+.destaqueTexto {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.destaqueTexto strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.destaqueTexto small {
+  font-size: var(--t-sm);
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+.destaqueSeta {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+  transition: background-color var(--transicao);
+}
+
+.destaqueSeta svg {
+  width: 18px;
+  height: 18px;
+}
+
+.destaque:hover .destaqueSeta {
+  background: var(--verde-if);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .atalho:hover {
-    transform: translateY(-1px);
+  .destaque:hover {
+    transform: translateY(-2px);
+  }
+
+  .destaque:active {
+    transform: translateY(0) scale(0.995);
   }
 }
 
-.atalho strong {
-  display: block;
-  font-size: var(--t-lg);
+@media (min-width: 768px) {
+  .destaque {
+    min-height: 128px;
+    padding: var(--e-6) var(--e-8);
+    gap: var(--e-5);
+  }
+
+  .destaqueTexto strong {
+    font-size: 1.375rem;
+  }
 }
 
-.atalho small {
-  display: block;
-  margin-top: 2px;
+.opcoes {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.opcoes h2 {
+  font-size: var(--t-md);
+  font-weight: 600;
   color: var(--texto-suave);
-  font-size: var(--t-sm);
-  line-height: 1.4;
 }
 
-/* Seta "abrir" em CSS: borda girada, sem SVG desenhado à mão. */
-.atalho::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  margin-right: var(--e-1);
-  border-top: 2px solid var(--texto-suave);
-  border-right: 2px solid var(--texto-suave);
-  transform: rotate(45deg);
-  transition: border-color var(--transicao);
+/* Lista única com divisórias finas entre as linhas (não um cartão por atalho). */
+.lista {
+  margin: 0;
+  padding: var(--e-1) 0;
+  list-style: none;
 }
 
-.atalho:hover::after {
-  border-color: var(--acao);
+.lista li + li {
+  border-top: 1px solid var(--borda);
+}
+
+.atalho {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--e-4);
+  min-height: 72px;
+  padding: var(--e-3) var(--e-4);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--transicao);
+}
+
+.atalho:hover {
+  background: var(--superficie-2);
 }
 
 .icone {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--raio-cartao);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--raio-controle);
   background: var(--acao-suave);
   color: var(--acao);
+}
+
+.icone svg {
+  width: 24px;
+  height: 24px;
+}
+
+.atalhoTexto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.atalhoTexto strong {
+  font-size: var(--t-md);
+  font-weight: 600;
+}
+
+.atalhoTexto small {
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+
+.seta {
+  width: 18px;
+  height: 18px;
+  color: var(--texto-suave);
+  transition: color var(--transicao);
+}
+
+.atalho:hover .seta {
+  color: var(--acao);
+}
+
+@media (min-width: 768px) {
+  .atalho {
+    padding: var(--e-4) var(--e-5);
+  }
 }

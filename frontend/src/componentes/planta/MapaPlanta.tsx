@@ -97,7 +97,7 @@ export function MapaPlanta({
             className={estilos.pino}
             data-situacao={marcador.situacao}
             style={estiloPosicao(grupo.centro)}
-            aria-label={`${marcador.cod_extintor} — ${NOME_SITUACAO[marcador.situacao]}`}
+            aria-label={`${marcador.cod_extintor}, ${NOME_SITUACAO[marcador.situacao]}`}
             aria-pressed={aberto?.id_extintor === marcador.id_extintor}
             aria-busy={carregando === marcador.id_extintor}
             onClick={() => void abrir(marcador)}
@@ -167,7 +167,7 @@ export function MapaPlanta({
                   <span className={estilos.pinoLegenda} data-situacao={m.situacao} aria-hidden="true">
                     {SIMBOLO_SITUACAO[m.situacao]}
                   </span>
-                  {m.cod_extintor} — {NOME_SITUACAO[m.situacao]}
+                  {m.cod_extintor}: {NOME_SITUACAO[m.situacao]}
                 </button>
               </li>
             ))}

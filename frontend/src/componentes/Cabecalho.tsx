@@ -5,7 +5,7 @@ import { NOME_PERFIL } from "@/lib/permissoes";
 
 import { BotaoSair } from "./BotaoSair";
 import estilos from "./Cabecalho.module.css";
-import { IconeExtintorMenu } from "./Icones";
+import { IconeExtintor } from "./Icones";
 
 type Props = { usuario: UsuarioLogado; children: React.ReactNode };
 
@@ -13,13 +13,13 @@ export function Cabecalho({ usuario, children }: Props) {
   return (
     <header className={estilos.cabecalho}>
       <div className={estilos.barra}>
-        <Link href="/" className={estilos.marca} aria-label="SIPE — início">
+        <Link href="/" className={estilos.marca} aria-label="SIPE, início">
           <span className={estilos.logo}>
-            <IconeExtintorMenu width={22} height={22} />
+            <IconeExtintor width={22} height={22} />
           </span>
           <span className={estilos.marcaTexto}>
             <strong>SIPE</strong>
-            <small>Inspeção de extintores</small>
+            <small>Inspeção de extintores do IFBA</small>
           </span>
         </Link>
         {children}

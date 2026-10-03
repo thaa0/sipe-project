@@ -133,8 +133,8 @@ export function ImportacaoExtintores() {
               <tbody>
                 {resultado.detalhes.map((detalhe, i) => (
                   <tr key={i}>
-                    <td>{detalhe.linha ?? "—"}</td>
-                    <td>{detalhe.coluna ? quebravelNoSublinhado(detalhe.coluna) : "—"}</td>
+                    <td>{detalhe.linha ?? "-"}</td>
+                    <td>{detalhe.coluna ? quebravelNoSublinhado(detalhe.coluna) : "-"}</td>
                     <td>{detalhe.mensagem}</td>
                   </tr>
                 ))}

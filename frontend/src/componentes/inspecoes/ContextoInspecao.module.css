@@ -5,7 +5,10 @@
 }
 
 .extintor h1 {
+  font-family: var(--fonte-mono);
   font-size: var(--t-2xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -63,17 +66,44 @@
   gap: var(--e-2);
 }
 
+/* Atalhos do formulário com cara de botão (fácil de reconhecer como tocável). */
 .historico {
   display: inline-flex;
   align-items: center;
   min-height: var(--alvo-min);
+  padding: 0 var(--e-4);
   color: var(--acao);
   font-size: var(--t-sm);
   font-weight: 600;
+  text-decoration: none;
+  background: var(--acao-suave);
+  border: 1px solid color-mix(in srgb, var(--acao) 25%, transparent);
+  border-radius: var(--raio-controle);
+  transition: background-color var(--transicao);
 }
 
+.historico:hover {
+  background: color-mix(in srgb, var(--acao) 16%, var(--superficie));
+}
+
+/* Celular: os dois atalhos lado a lado, na largura toda, abaixo do "voltar". */
 .atalhos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--e-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2);
+  width: 100%;
+}
+
+.atalhos .historico {
+  justify-content: center;
+  padding: var(--e-2) var(--e-3);
+  text-align: center;
+  line-height: 1.25;
+}
+
+@media (min-width: 640px) {
+  .atalhos {
+    display: flex;
+    width: auto;
+  }
 }

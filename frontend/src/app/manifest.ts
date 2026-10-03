@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SIPE — Inspeção Preventiva de Extintores",
+    name: "SIPE: Inspeção Preventiva de Extintores",
     short_name: "SIPE",
     description: "Gestão e inspeção preventiva de extintores do campus (IFBA).",
     lang: "pt-BR",
