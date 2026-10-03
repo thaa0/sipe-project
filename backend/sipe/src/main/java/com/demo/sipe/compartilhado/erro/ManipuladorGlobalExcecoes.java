@@ -1,0 +1,83 @@
+package com.demo.sipe.compartilhado.erro;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+/**
+ * Converte exceções no formato de erro padrão da API.
+ */
+@RestControllerAdvice
+public class ManipuladorGlobalExcecoes {
+
+    private static final Logger log = LoggerFactory.getLogger(ManipuladorGlobalExcecoes.class);
+
+    @ExceptionHandler(ApiException.class)
+    ResponseEntity<ErroResposta> tratarApi(ApiException ex) {
+        return responder(ex.getStatus(), new ErroResposta(ex.getCodigo(), ex.getMessage(), ex.getDetalhes()));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<ErroResposta> tratarValidacao(MethodArgumentNotValidException ex) {
+        List<DetalheErro> detalhes = ex.getBindingResult().getFieldErrors().stream()
+                .map(erro -> new DetalheErro(erro.getField(), erro.getDefaultMessage()))
+                .toList();
+        return responder(HttpStatus.BAD_REQUEST,
+                new ErroResposta("DADOS_INVALIDOS", "Há campos inválidos na requisição.", detalhes));
+    }
+
+    @ExceptionHandler({ HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
+            MissingServletRequestParameterException.class })
+    ResponseEntity<ErroResposta> tratarFormato(Exception ex) {
+        return responder(HttpStatus.BAD_REQUEST,
+                ErroResposta.de("REQUISICAO_INVALIDA", "A requisição está em formato inválido."));
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    ResponseEntity<ErroResposta> tratarTipoMidia(HttpMediaTypeNotSupportedException ex) {
+        return responder(HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+                ErroResposta.de("TIPO_MIDIA_NAO_SUPORTADO", "Tipo de conteúdo não suportado."));
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    ResponseEntity<ErroResposta> tratarMetodo(HttpRequestMethodNotSupportedException ex) {
+        return responder(HttpStatus.METHOD_NOT_ALLOWED,
+                ErroResposta.de("METODO_NAO_PERMITIDO", "Método HTTP não permitido para este recurso."));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    ResponseEntity<ErroResposta> tratarNaoEncontrado(NoResourceFoundException ex) {
+        return responder(HttpStatus.NOT_FOUND, ErroResposta.de("NAO_ENCONTRADO", "Recurso não encontrado."));
+    }
+
+    // Repassadas ao Spring Security, que responde 401/403 no formato padrão.
+    @ExceptionHandler({ AuthenticationException.class, AccessDeniedException.class })
+    void repassarSeguranca(RuntimeException ex) {
+        throw ex;
+    }
+
+    @ExceptionHandler(Exception.class)
+    ResponseEntity<ErroResposta> tratarInesperado(Exception ex) {
+        log.error("Erro não tratado", ex);
+        return responder(HttpStatus.INTERNAL_SERVER_ERROR,
+                ErroResposta.de("ERRO_INTERNO", "Ocorreu um erro inesperado. Tente novamente mais tarde."));
+    }
+
+    private ResponseEntity<ErroResposta> responder(HttpStatus status, ErroResposta corpo) {
+        return ResponseEntity.status(status).body(corpo);
+    }
+}

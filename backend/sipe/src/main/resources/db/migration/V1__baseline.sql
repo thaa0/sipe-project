@@ -1,0 +1,1 @@
+-- SIPE-01: baseline do schema. Sem tabelas de negócio; cada tarefa cria as próprias em novas migrations.

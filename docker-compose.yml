@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-sipe}
+      POSTGRES_USER: ${DB_USER:-sipe}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-sipe}
+    ports:
+      - "${DB_PORT_HOST:-5433}:5432"
+    volumes:
+      - sipe-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend/sipe
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-sipe}
+      DB_USER: ${DB_USER:-sipe}
+      DB_PASSWORD: ${DB_PASSWORD:-sipe}
+    ports:
+      - "${API_PORT_HOST:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  sipe-db:

@@ -1,0 +1,10 @@
+# Perfil de desenvolvimento local: valores padrão apontam para o postgres do docker-compose.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/sipe}
+    username: ${DB_USER:sipe}
+    password: ${DB_PASSWORD:sipe}
+
+logging:
+  level:
+    com.demo.sipe: DEBUG

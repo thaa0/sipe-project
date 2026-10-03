@@ -1,0 +1,4 @@
+# Perfil de produção: DB_URL, DB_USER e DB_PASSWORD são obrigatórios (sem valores padrão).
+logging:
+  level:
+    root: INFO
