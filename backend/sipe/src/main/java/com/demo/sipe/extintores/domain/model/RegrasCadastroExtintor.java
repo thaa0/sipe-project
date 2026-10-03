@@ -22,14 +22,14 @@ public final class RegrasCadastroExtintor {
     public static final int TAMANHO_MAXIMO_LOCALIZACAO = 200;
 
     /** AAAA-MM-DD, usado pela API JSON. */
-    public static final FormatoData ISO = new FormatoData("uuuu-MM-dd", "AAAA-MM-DD");
+    public static final FormatoData ISO = new FormatoData("uuuu-MM-dd", "AAAA-MM-DD", "2023-02-11");
     /** DD-MM-AAAA, usado pela planilha de carga em lote (Fonte §3.5). */
-    public static final FormatoData BRASILEIRO = new FormatoData("dd-MM-uuuu", "DD-MM-AAAA");
+    public static final FormatoData BRASILEIRO = new FormatoData("dd-MM-uuuu", "DD-MM-AAAA", "11-02-2023");
 
-    public record FormatoData(DateTimeFormatter formatador, String descricao) {
+    public record FormatoData(DateTimeFormatter formatador, String descricao, String exemplo) {
 
-        FormatoData(String padrao, String descricao) {
-            this(DateTimeFormatter.ofPattern(padrao).withResolverStyle(ResolverStyle.STRICT), descricao);
+        FormatoData(String padrao, String descricao, String exemplo) {
+            this(DateTimeFormatter.ofPattern(padrao).withResolverStyle(ResolverStyle.STRICT), descricao, exemplo);
         }
     }
 
@@ -87,7 +87,8 @@ public final class RegrasCadastroExtintor {
         try {
             return LocalDate.parse(valor.trim(), formato.formatador());
         } catch (DateTimeParseException e) {
-            problemas.add(new DetalheErro(campo, "Data inválida. Use o formato " + formato.descricao() + "."));
+            problemas.add(new DetalheErro(campo, "Data inválida (\"" + valor.trim() + "\"). Use o formato "
+                    + formato.descricao() + ", com o ano em 4 dígitos (ex.: " + formato.exemplo() + ")."));
             return null;
         }
     }

@@ -123,6 +123,24 @@ class LoteExtintoresTests {
 	}
 
 	@Test
+	void planilhaSalvaComVirgulaExplicaOSeparador() throws Exception {
+		String csv = CABECALHO.replace(";", ",") + "\n" + prefixo + "1,co2,7,11/02/23,,,14/02/23,bloco b 21";
+
+		enviar(csv)
+				.andExpect(status().isUnprocessableContent())
+				.andExpect(jsonPath("$.detalhes[0].linha").value(1))
+				.andExpect(jsonPath("$.detalhes[0].mensagem", Matchers.startsWith("A planilha está separada por vírgula")));
+	}
+
+	@Test
+	void dataComBarraOuAnoCurtoMostraOExemplo() throws Exception {
+		enviar(String.join("\n", CABECALHO, linha("1", "agua", "11/02/23")))
+				.andExpect(status().isUnprocessableContent())
+				.andExpect(jsonPath("$.detalhes[0].mensagem",
+						Matchers.allOf(Matchers.containsString("11/02/23"), Matchers.containsString("ex.: 11-02-2023"))));
+	}
+
+	@Test
 	void arquivoVazioOuSoComCabecalhoERejeitado() throws Exception {
 		enviar("").andExpect(status().isUnprocessableContent()).andExpect(jsonPath("$.codigo").value("LOTE_INVALIDO"));
 		enviar(CABECALHO + "\n\n").andExpect(status().isUnprocessableContent())

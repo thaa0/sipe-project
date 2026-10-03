@@ -98,11 +98,22 @@ public class ImportarExtintoresService implements ImportarExtintoresUseCase {
 
     private static void validarCabecalho(List<String> cabecalho) {
         List<String> recebido = cabecalho.stream().map(String::trim).toList();
+        if (separadaPorVirgula(recebido)) {
+            throw erroUnico(new DetalheErro(null, "A planilha está separada por vírgula (,). Use ponto e vírgula (;) "
+                    + "entre as colunas: no LibreOffice, \"Salvar como\" → CSV → \"Delimitador de campo: ;\"; no Excel, "
+                    + "\"CSV (separado por ponto e vírgula)\". Ou baixe o modelo de novo.", LINHA_CABECALHO));
+        }
         if (!recebido.equals(ModeloPlanilha.COLUNAS)) {
             throw erroUnico(new DetalheErro(null,
                     "Cabeçalho inválido. Use exatamente: " + ModeloPlanilha.cabecalho() + " (baixe o modelo).",
                     LINHA_CABECALHO));
         }
+    }
+
+    /** Cabeçalho que só vira o padrão quando dividido por vírgula: arquivo salvo com o separador errado. */
+    private static boolean separadaPorVirgula(List<String> cabecalho) {
+        return cabecalho.size() == 1
+                && List.of(cabecalho.get(0).split(",")).stream().map(String::trim).toList().equals(ModeloPlanilha.COLUNAS);
     }
 
     /** Converte cada linha com as regras da SIPE-11 (datas DD-MM-AAAA), acumulando os erros com o número da linha. */
