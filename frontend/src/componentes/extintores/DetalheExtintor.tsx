@@ -84,14 +84,22 @@ export function DetalheExtintor({ inicial }: { inicial: Extintor }) {
         </section>
       </div>
 
-      {extintor.ativo && (
-        <div className={estilos.acoes}>
-          <Link href={`/extintores/${extintor.id_extintor}/editar`} className="botao botao-primario">
-            Editar
-          </Link>
-          <DesativarExtintor extintor={extintor} compacto aoDesativar={setExtintor} />
-        </div>
-      )}
+      <div className={estilos.acoes}>
+        <Link href={`/inspecoes/historico/${extintor.id_extintor}`} className="botao botao-secundario">
+          Histórico de inspeções
+        </Link>
+        {extintor.ativo && (
+          <>
+            <Link href={`/ocorrencias/nova?extintor=${extintor.id_extintor}`} className="botao botao-secundario">
+              Registrar ocorrência
+            </Link>
+            <Link href={`/extintores/${extintor.id_extintor}/editar`} className="botao botao-primario">
+              Editar
+            </Link>
+            <DesativarExtintor extintor={extintor} compacto aoDesativar={setExtintor} />
+          </>
+        )}
+      </div>
     </article>
   );
 }

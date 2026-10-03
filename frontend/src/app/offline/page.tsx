@@ -15,6 +15,12 @@ export default function PaginaOffline() {
         </span>
         <h1>Sem conexão</h1>
         <p>Não foi possível carregar esta página. Verifique sua internet e tente novamente.</p>
+        <p>Sem conexão, só as inspeções funcionam (ocorrências e as demais telas precisam de internet).</p>
+        {/* Navegação completa de propósito: sem rede, quem responde é o service worker (Link tentaria a API do Next). */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/inspecoes/offline" className="botao botao-primario">
+          Inspecionar sem internet
+        </a>
       </div>
     </main>
   );

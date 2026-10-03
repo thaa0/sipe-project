@@ -45,8 +45,8 @@ describe("MapaPlanta", () => {
   it("um marcador por extintor, na posição em porcentagem, com situação em texto e símbolo", async () => {
     render(<MapaPlanta urlImagem="/api/planta-baixa" />);
 
-    const a = await screen.findByRole("button", { name: "EXT-A — Em dia" });
-    const b = screen.getByRole("button", { name: "EXT-B — Vencido" });
+    const a = await screen.findByRole("button", { name: "EXT-A, Em dia" });
+    const b = screen.getByRole("button", { name: "EXT-B, Vencido" });
     expect(a).toHaveStyle({ left: "25%", top: "40%" });
     expect(b).toHaveStyle({ left: "90%", top: "10%" });
     expect(a).toHaveTextContent("✓");
@@ -56,7 +56,7 @@ describe("MapaPlanta", () => {
 
   it("posição em porcentagem acompanha a reescala da imagem (não usa pixels)", async () => {
     render(<MapaPlanta urlImagem="/api/planta-baixa" />);
-    const marcador = await screen.findByRole("button", { name: "EXT-A — Em dia" });
+    const marcador = await screen.findByRole("button", { name: "EXT-A, Em dia" });
 
     expect(marcador.style.left).toMatch(/%$/);
     expect(marcador.style.top).toMatch(/%$/);
@@ -65,7 +65,7 @@ describe("MapaPlanta", () => {
   it("clicar abre o painel com o resumo e o link para o detalhe; fechar some com ele", async () => {
     render(<MapaPlanta urlImagem="/api/planta-baixa" />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "EXT-B — Vencido" }));
+    await userEvent.click(await screen.findByRole("button", { name: "EXT-B, Vencido" }));
 
     const painel = await screen.findByRole("region", { name: "EXT-B" });
     expect(fetchMock).toHaveBeenCalledWith("/api/extintores/b", expect.anything());

@@ -48,9 +48,11 @@ export function Navegacao({ perfil }: { perfil: Perfil }) {
 
   const link = (rota: Rota) => {
     const Icone = ICONES_ROTA[rota.icone];
+    const atual = ativa(rota, caminhoAtual);
     return (
-      <Link href={rota.caminho} aria-current={ativa(rota, caminhoAtual) ? "page" : undefined}>
-        <Icone />
+      <Link href={rota.caminho} aria-current={atual ? "page" : undefined}>
+        {/* Item ativo com ícone preenchido: a marcação não depende só da cor. */}
+        <Icone weight={atual ? "fill" : "regular"} />
         <span>{rota.rotuloMenu ?? rota.rotulo}</span>
       </Link>
     );

@@ -8,6 +8,7 @@ import com.demo.sipe.compartilhado.domain.exception.DominioException;
 import com.demo.sipe.compartilhado.domain.exception.NaoAutenticadoException;
 import com.demo.sipe.compartilhado.domain.exception.RecursoNaoEncontradoException;
 import com.demo.sipe.compartilhado.domain.exception.RegraNegocioException;
+import com.demo.sipe.compartilhado.domain.exception.ServicoIndisponivelException;
 
 /**
  * Traduz o tipo da exceção de domínio para o status HTTP da convenção da API.
@@ -32,6 +33,9 @@ public final class StatusHttpDeExcecao {
         }
         if (excecao instanceof RegraNegocioException) {
             return HttpStatus.UNPROCESSABLE_CONTENT;
+        }
+        if (excecao instanceof ServicoIndisponivelException) {
+            return HttpStatus.SERVICE_UNAVAILABLE;
         }
         return HttpStatus.INTERNAL_SERVER_ERROR;
     }

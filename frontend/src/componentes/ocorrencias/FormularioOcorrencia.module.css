@@ -1,0 +1,127 @@
+.formulario {
+  display: grid;
+  gap: var(--e-5);
+  max-width: 720px;
+}
+
+.extintor {
+  margin: 0;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.extintor strong {
+  color: var(--texto);
+}
+
+.grupo {
+  display: grid;
+  gap: var(--e-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.rotulo {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--e-1);
+  font-weight: 600;
+}
+
+.tipos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2);
+}
+
+@media (min-width: 640px) {
+  .tipos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tipo {
+  position: relative;
+}
+
+/* O rádio fica invisível (o rótulo é o botão). */
+.tipo input {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tipo span {
+  display: grid;
+  place-items: center;
+  min-height: var(--altura-controle);
+  padding: 6px;
+  text-align: center;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1.5px solid var(--borda-controle);
+  border-radius: var(--raio-controle);
+  background: var(--superficie);
+  cursor: pointer;
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao),
+    color var(--transicao);
+}
+
+.tipo span:hover {
+  background: var(--superficie-2);
+}
+
+.tipo input:focus-visible + span {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.tipo input:checked + span {
+  border-color: var(--acao);
+  background: var(--acao-suave);
+  color: var(--acao);
+  box-shadow: inset 0 0 0 1px var(--acao);
+}
+
+.perigo input:checked + span {
+  border-color: var(--perigo);
+  background: var(--perigo-fundo);
+  color: var(--perigo);
+  box-shadow: inset 0 0 0 1px var(--perigo);
+}
+
+.grupo:disabled .tipo span {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.registrar {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .registrar {
+    justify-self: end;
+    width: auto;
+    min-width: 240px;
+  }
+}
+
+.sucesso {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 720px;
+}
+
+.sucesso p {
+  margin: 0;
+}

@@ -23,9 +23,9 @@ describe("Navegacao", () => {
     expect(itens()).toEqual(["Início", "Extintores", "Planta", "Inspetores", "Checklist", "Prazos"]);
   });
 
-  it("Inspetor vê só Início e não tem Mais", () => {
+  it("Inspetor vê Início, Escanear e Planta e não tem Mais", () => {
     render(<Navegacao perfil="inspetor" />);
-    expect(itens()).toEqual(["Início"]);
+    expect(itens()).toEqual(["Início", "Escanear", "Planta"]);
     expect(screen.queryByRole("button", { name: "Mais" })).not.toBeInTheDocument();
   });
 

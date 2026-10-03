@@ -24,7 +24,7 @@ class PermissaoTests {
 			Map.entry(Permissao.ENVIAR_PLANTA_BAIXA, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.GERENCIAR_GESTORES, EnumSet.of(ADMIN)),
 			Map.entry(Permissao.CONSULTAR_REGRAS_VENCIMENTO, EnumSet.of(ADMIN, GESTOR)),
-			Map.entry(Permissao.CONSULTAR_PLANTA_BAIXA, EnumSet.of(ADMIN, GESTOR)),
+			Map.entry(Permissao.CONSULTAR_PLANTA_BAIXA, EnumSet.of(ADMIN, GESTOR, INSPETOR)),
 			Map.entry(Permissao.GERENCIAR_CHECKLIST, EnumSet.of(ADMIN, GESTOR)),
 			Map.entry(Permissao.GERENCIAR_INSPETORES, EnumSet.of(GESTOR)),
 			Map.entry(Permissao.GERENCIAR_EXTINTORES, EnumSet.of(GESTOR)),
@@ -32,7 +32,10 @@ class PermissaoTests {
 			Map.entry(Permissao.GERAR_ETIQUETAS, EnumSet.of(GESTOR)),
 			Map.entry(Permissao.CONSULTAR_CHECKLIST, EnumSet.of(ADMIN, GESTOR, INSPETOR)),
 			Map.entry(Permissao.ABRIR_OCORRENCIA, EnumSet.of(GESTOR, INSPETOR)),
-			Map.entry(Permissao.REGISTRAR_INSPECAO, EnumSet.of(INSPETOR)));
+			Map.entry(Permissao.CONSULTAR_INSPECOES, EnumSet.of(GESTOR, INSPETOR)),
+			Map.entry(Permissao.CONSULTAR_EXTINTOR, EnumSet.of(GESTOR, INSPETOR)),
+			Map.entry(Permissao.REGISTRAR_INSPECAO, EnumSet.of(INSPETOR)),
+			Map.entry(Permissao.MARCAR_PONTO_EXTINTOR_SEM_POSICAO, EnumSet.of(INSPETOR)));
 
 	@Test
 	void matrizCorrespondeAFonteDaVerdade() {

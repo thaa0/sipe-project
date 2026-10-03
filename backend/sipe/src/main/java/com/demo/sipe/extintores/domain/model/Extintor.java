@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import com.demo.sipe.compartilhado.domain.exception.DetalheErro;
 import com.demo.sipe.configuracao.domain.model.TipoAgente;
+import com.demo.sipe.extintores.domain.exception.ExtintorJaPosicionadoException;
 import com.demo.sipe.extintores.domain.exception.PosicaoInvalidaException;
 
 /**
@@ -79,6 +80,31 @@ public final class Extintor {
     }
 
     /**
+     * Extintor após uma inspeção registrada (SIPE-21). Cada data só avança: inspeções sincronizadas fora de ordem
+     * (offline) não fazem uma referência voltar no tempo. A situação é recalculada pelos vencimentos; "pendente de
+     * recarga" (vinda de ocorrência) só é resolvida quando a inspeção informa a recarga realizada.
+     */
+    public Extintor inspecionado(EfeitosInspecao efeitos, ParametrosVencimento parametros, LocalDate hoje) {
+        LocalDate inspecao = maisRecente(dataUltimaInspecao, efeitos.dataInspecao());
+        LocalDate recarga = maisRecente(dataUltimaRecarga, efeitos.recargaRealizadaEm());
+        LocalDate teste = maisRecente(dataUltimoTesteHidrostatico, efeitos.testeHidrostaticoRealizadoEm());
+        Vencimentos vencimentos = CalculadoraVencimentos.calcular(
+                new ReferenciasVencimento(tipoAgente, dataFabricacao, recarga, teste, inspecao), parametros);
+        boolean continuaPendente = situacao == SituacaoExtintor.PENDENTE_RECARGA
+                && efeitos.recargaRealizadaEm() == null;
+        SituacaoExtintor novaSituacao = continuaPendente ? situacao : situacaoPorVencimentos(vencimentos, hoje);
+        return new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, recarga, teste, inspecao,
+                localizacao, posicaoX, posicaoY, novaSituacao, ativo, criadoEm);
+    }
+
+    private static LocalDate maisRecente(LocalDate atual, LocalDate informada) {
+        if (informada == null) {
+            return atual;
+        }
+        return atual == null || informada.isAfter(atual) ? informada : atual;
+    }
+
+    /**
      * Posição na planta, relativa à imagem (0 a 1 em cada eixo; 0,0 é o canto superior esquerdo). Substitui a anterior.
      */
     public Extintor posicionado(BigDecimal x, BigDecimal y) {
@@ -94,6 +120,17 @@ public final class Extintor {
                 situacao, ativo, criadoEm);
     }
 
+    /**
+     * Primeira posição na planta, marcada pelo Inspetor durante a inspeção (SIPE-31). Já posicionado → recusa:
+     * corrigir posição é do Gestor ({@link #posicionado(BigDecimal, BigDecimal)}).
+     */
+    public Extintor posicionadoPelaPrimeiraVez(BigDecimal x, BigDecimal y) {
+        if (posicionado()) {
+            throw new ExtintorJaPosicionadoException();
+        }
+        return posicionado(x, y);
+    }
+
     private static void validarCoordenada(BigDecimal valor, String campo, List<DetalheErro> problemas) {
         if (valor == null || valor.signum() < 0 || valor.compareTo(BigDecimal.ONE) > 0) {
             problemas.add(new DetalheErro(campo, "Informe um número entre 0 e 1."));
@@ -102,6 +139,28 @@ public final class Extintor {
 
     public boolean posicionado() {
         return posicaoX != null && posicaoY != null;
+    }
+
+    /**
+     * Situação atualizada pela passagem do tempo (rotina diária, RF14): vencido se algum vencimento passou; senão em
+     * dia. "Pendente de recarga" (vinda de ocorrência) não é sobrescrita.
+     */
+    public Extintor comSituacaoEm(Vencimentos vencimentos, LocalDate hoje) {
+        if (situacao == SituacaoExtintor.PENDENTE_RECARGA) {
+            return this;
+        }
+        SituacaoExtintor nova = situacaoPorVencimentos(vencimentos, hoje);
+        return nova == situacao ? this
+                : new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,
+                        dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao, posicaoX, posicaoY, nova, ativo,
+                        criadoEm);
+    }
+
+    /** Após uso emergencial (ocorrência): fica "pendente de recarga" até a recarga ser informada numa inspeção. */
+    public Extintor pendenteDeRecarga() {
+        return new Extintor(id, codExtintor, tipoAgente, capacidade, dataFabricacao, dataUltimaRecarga,
+                dataUltimoTesteHidrostatico, dataUltimaInspecao, localizacao, posicaoX, posicaoY,
+                SituacaoExtintor.PENDENTE_RECARGA, ativo, criadoEm);
     }
 
     /**

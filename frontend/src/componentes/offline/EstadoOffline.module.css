@@ -1,0 +1,39 @@
+.faixa {
+  display: grid;
+  gap: var(--e-2);
+  margin-bottom: var(--e-4);
+}
+
+.faixa :global(.aviso) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.semRede {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--raio-pilula);
+  background: var(--recarga-fundo);
+  color: var(--recarga);
+}
+
+.pendentes {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-min);
+  color: var(--acao);
+}

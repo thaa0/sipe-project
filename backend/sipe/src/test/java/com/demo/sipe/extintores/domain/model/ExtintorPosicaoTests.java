@@ -11,6 +11,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 import com.demo.sipe.configuracao.domain.model.TipoAgente;
+import com.demo.sipe.extintores.domain.exception.ExtintorJaPosicionadoException;
 import com.demo.sipe.extintores.domain.exception.PosicaoInvalidaException;
 
 class ExtintorPosicaoTests {
@@ -35,5 +36,16 @@ class ExtintorPosicaoTests {
 		assertThatThrownBy(() -> extintor.posicionado(new BigDecimal("-0.01"), new BigDecimal("1.2")))
 				.isInstanceOf(PosicaoInvalidaException.class)
 				.extracting("detalhes").asList().extracting("campo").containsExactly("posicao_x", "posicao_y");
+	}
+
+	@Test
+	void primeiraPosicaoSoParaQuemAindaNaoTemPonto() {
+		Extintor marcado = extintor.posicionadoPelaPrimeiraVez(new BigDecimal("0.25"), new BigDecimal("0.75"));
+
+		assertThat(marcado.posicionado()).isTrue();
+		assertThatThrownBy(() -> marcado.posicionadoPelaPrimeiraVez(BigDecimal.ONE, BigDecimal.ONE))
+				.isInstanceOf(ExtintorJaPosicionadoException.class);
+		assertThatThrownBy(() -> extintor.posicionadoPelaPrimeiraVez(new BigDecimal("1.5"), BigDecimal.ZERO))
+				.isInstanceOf(PosicaoInvalidaException.class);
 	}
 }

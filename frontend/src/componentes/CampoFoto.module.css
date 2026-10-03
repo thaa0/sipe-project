@@ -1,0 +1,31 @@
+.rotulo {
+  font-weight: 600;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.escolher {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.escolher:focus-within {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.foto {
+  display: grid;
+  gap: var(--e-2);
+  justify-items: start;
+}
+
+.foto img {
+  max-width: 100%;
+  max-height: 240px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-controle);
+}

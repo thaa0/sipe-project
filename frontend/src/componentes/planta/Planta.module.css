@@ -512,3 +512,9 @@ p.vazio {
 .mapa > * {
   min-width: 0;
 }
+
+/* Resumo do extintor para o Inspetor (SIPE-31) */
+.acoesInspetor {
+  display: grid;
+  gap: var(--e-2);
+}

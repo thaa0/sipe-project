@@ -31,11 +31,27 @@ services:
       SIPE_ADMIN_SENHA: ${SIPE_ADMIN_SENHA:-}
       SIPE_FREQUENCIA_INSPECAO_DIAS: ${SIPE_FREQUENCIA_INSPECAO_DIAS:-}
       SIPE_DIAS_ANTECEDENCIA_ALERTA: ${SIPE_DIAS_ANTECEDENCIA_ALERTA:-}
+      # E-mail: em desenvolvimento vai para o Mailpit (caixa de entrada em http://localhost:8025).
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_AUTH: ${SMTP_AUTH:-false}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+      SMTP_REMETENTE: ${SMTP_REMETENTE:-SIPE <nao-responda@sipe.local>}
     ports:
       - "${API_PORT_HOST:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  # SMTP de teste só para desenvolvimento (open-source). Em produção, use o SMTP institucional (SIPE-29).
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "${MAILPIT_PORT_HOST:-8025}:8025"
 
   frontend:
     build: ./frontend

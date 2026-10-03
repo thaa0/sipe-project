@@ -15,20 +15,23 @@ export default async function PaginaLogin({ searchParams }: Props) {
     <main className={estilos.pagina}>
       <section className={estilos.marca}>
         <span className={estilos.logo}>
-          <IconeExtintor width={44} height={44} />
+          <IconeExtintor width={40} height={40} />
         </span>
         <h1>SIPE</h1>
-        <p>Inspeção Preventiva de Extintores</p>
-        <span className={estilos.instituicao} aria-hidden="true">
-          IFBA
+        <p>Sistema de Inspeção Preventiva de Extintores</p>
+        <span className={estilos.instituicao}>
+          Instituto Federal de Educação, Ciência e Tecnologia da Bahia
         </span>
       </section>
       <div className={estilos.lado}>
         <section className={`cartao ${estilos.cartao}`}>
-          <h2>Entrar</h2>
+          <div className={estilos.cartaoTitulo}>
+            <h2>Entrar</h2>
+            <p>Use o e-mail institucional e a senha cadastrada.</p>
+          </div>
           <FormularioLogin destino={destinoSeguro(destino)} />
         </section>
-        <footer className={estilos.rodape}>IFBA</footer>
+        <footer className={estilos.rodape}>Instituto Federal de Educação, Ciência e Tecnologia da Bahia</footer>
       </div>
     </main>
   );

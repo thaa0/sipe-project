@@ -1,4 +1,14 @@
-# Perfil de produção: DB_URL, DB_USER e DB_PASSWORD são obrigatórios (sem valores padrão).
+# Perfil de produção: sem valores padrão de desenvolvimento. As variáveis obrigatórias são conferidas na
+# inicialização (VerificacaoAmbienteProducao, antes de conectar no banco): DB_URL, DB_USER, DB_PASSWORD, JWT_SECRET, SMTP_HOST, SMTP_PORT e
+# SMTP_REMETENTE. Lista completa e comentada: .env.example.
+spring:
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+
 logging:
   level:
     root: INFO

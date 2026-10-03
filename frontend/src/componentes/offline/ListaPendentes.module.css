@@ -1,0 +1,35 @@
+.lista {
+  display: grid;
+  gap: var(--e-2);
+  max-width: 720px;
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--e-1) var(--e-3);
+}
+
+.item > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.identificador {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.prazo {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--recarga);
+}

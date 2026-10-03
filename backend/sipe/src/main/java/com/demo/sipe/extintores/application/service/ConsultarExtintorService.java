@@ -36,4 +36,11 @@ public class ConsultarExtintorService implements ConsultarExtintorUseCase {
     public List<Extintor> buscarPorIds(Collection<UUID> ids) {
         return ids.isEmpty() ? List.of() : extintores.buscarPorIds(ids);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<Extintor> buscarPorCodigo(String codExtintor) {
+        return codExtintor == null || codExtintor.isBlank() ? Optional.empty()
+                : extintores.buscarPorCodigo(codExtintor.trim());
+    }
 }

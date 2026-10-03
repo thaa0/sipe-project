@@ -86,7 +86,9 @@ class ExtintoresController {
         return PaginaExtintoresResposta.de(listarExtintores.listar(filtro, new Paginacao(page, size)));
     }
 
+    /** Leitura também para o Inspetor: resumo do extintor ao tocar nele na planta (SIPE-31). */
     @GetMapping("/{idExtintor}")
+    @RequerPermissao(Permissao.CONSULTAR_EXTINTOR)
     ExtintorResposta consultar(@PathVariable UUID idExtintor) {
         return ExtintorResposta.de(consultarExtintor.buscarPorId(idExtintor)
                 .orElseThrow(ExtintorNaoEncontradoException::new));

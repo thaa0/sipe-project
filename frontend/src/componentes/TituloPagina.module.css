@@ -3,10 +3,12 @@
   display: grid;
   gap: var(--e-4);
   margin-bottom: var(--e-6);
+  padding-bottom: var(--e-5);
+  border-bottom: 1px solid var(--borda);
 }
 
 .textos h1 {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
 }
 
 .textos p {
@@ -26,7 +28,7 @@
   }
 
   .textos h1 {
-    font-size: var(--t-2xl);
+    font-size: 2rem;
   }
 
   .acao :global(.botao) {

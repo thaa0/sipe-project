@@ -60,7 +60,8 @@ class PlantaExtintoresTests {
 
 	@Test
 	void permissoes() throws Exception {
-		mockMvc.perform(get(URL).with(comoPerfil(Perfil.INSPETOR))).andExpect(status().isForbidden());
+		// SIPE-31: o Inspetor também vê os extintores na planta (somente leitura).
+		mockMvc.perform(get(URL).with(comoPerfil(Perfil.INSPETOR))).andExpect(status().isOk());
 		mockMvc.perform(get(URL).with(comoPerfil(Perfil.ADMIN))).andExpect(status().isForbidden());
 		mockMvc.perform(get(URL)).andExpect(status().isUnauthorized());
 	}

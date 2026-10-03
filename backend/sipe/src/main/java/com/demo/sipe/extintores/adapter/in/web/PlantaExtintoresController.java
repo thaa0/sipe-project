@@ -13,10 +13,11 @@ import com.demo.sipe.extintores.application.port.in.ListarExtintoresNaPlantaUseC
 import com.demo.sipe.extintores.domain.model.Extintor;
 
 /**
- * Consulta leve para desenhar os marcadores da planta (SIPE-18). O detalhe vem de GET /extintores/{id}.
+ * Consulta leve para desenhar os marcadores da planta (SIPE-18; Inspetor desde a SIPE-31). O resumo vem de
+ * GET /extintores/{id}.
  */
 @RestController
-@RequerPermissao(Permissao.GERENCIAR_EXTINTORES)
+@RequerPermissao(Permissao.CONSULTAR_EXTINTOR)
 class PlantaExtintoresController {
 
     record MarcadorResposta(UUID idExtintor, String codExtintor, BigDecimal posicaoX, BigDecimal posicaoY,

@@ -23,9 +23,14 @@ public interface ExtintorRepositoryPort {
 
     Optional<Extintor> buscarPorId(UUID idExtintor);
 
+    Optional<Extintor> buscarPorCodigo(String codExtintor);
+
     List<Extintor> buscarPorIds(Collection<UUID> ids);
 
     List<Extintor> listarAtivosPosicionados();
+
+    /** Todos os ativos, em ordem de código (rotina diária de vencimentos). */
+    List<Extintor> listarAtivos();
 
     /** Em ordem crescente de código. */
     Pagina<Extintor> listar(FiltroExtintores filtro, Paginacao paginacao);

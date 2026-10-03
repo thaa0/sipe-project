@@ -6,12 +6,13 @@ const MATRIZ: Record<string, Record<Perfil, boolean>> = {
   "/": { admin: true, gestor: true, inspetor: true },
   "/extintores": { admin: false, gestor: true, inspetor: false },
   "/extintores/novo": { admin: false, gestor: true, inspetor: false },
-  "/planta": { admin: true, gestor: true, inspetor: false },
+  "/planta": { admin: true, gestor: true, inspetor: true },
   "/configuracoes": { admin: true, gestor: false, inspetor: false },
   "/regras-vencimento": { admin: true, gestor: true, inspetor: false },
   "/gestores": { admin: true, gestor: false, inspetor: false },
   "/inspetores": { admin: false, gestor: true, inspetor: false },
   "/checklist": { admin: true, gestor: true, inspetor: false },
+  "/inspecoes/escanear": { admin: false, gestor: false, inspetor: true },
 };
 
 describe("podeAcessar", () => {
@@ -41,6 +42,6 @@ describe("rotasDoPerfil", () => {
   it("cada perfil vê só as suas rotas", () => {
     expect(rotasDoPerfil("admin").map((r) => r.caminho)).toEqual(["/", "/planta", "/gestores", "/checklist", "/configuracoes", "/regras-vencimento"]);
     expect(rotasDoPerfil("gestor").map((r) => r.caminho)).toEqual(["/", "/extintores", "/planta", "/inspetores", "/checklist", "/regras-vencimento"]);
-    expect(rotasDoPerfil("inspetor").map((r) => r.caminho)).toEqual(["/"]);
+    expect(rotasDoPerfil("inspetor").map((r) => r.caminho)).toEqual(["/", "/inspecoes/escanear", "/planta"]);
   });
 });
