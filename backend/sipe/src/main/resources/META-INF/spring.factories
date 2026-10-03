@@ -1,2 +1,5 @@
 org.springframework.boot.diagnostics.FailureAnalyzer=\
-com.demo.sipe.configuracao.adapter.in.inicializacao.CargaInicialFailureAnalyzer
+com.demo.sipe.configuracao.adapter.in.inicializacao.CargaInicialFailureAnalyzer,\
+com.demo.sipe.compartilhado.config.AmbienteIncompletoFailureAnalyzer
+org.springframework.boot.EnvironmentPostProcessor=\
+com.demo.sipe.compartilhado.config.VerificacaoAmbienteProducao

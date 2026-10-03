@@ -54,6 +54,8 @@ management:
       show-details: never
 
 sipe:
+  # Fuso do campus: define o "hoje" dos vencimentos e o horário dos e-mails.
+  fuso-horario: ${SIPE_FUSO_HORARIO:America/Bahia}
   alertas:
     # Rotina diária de alertas de vencimento (segundo minuto hora dia mês dia-da-semana), no fuso do campus.
     cron: ${SIPE_ALERTAS_CRON:0 0 7 * * *}

@@ -1,0 +1,91 @@
+# SIPE — implantação on-prem de um campus (SIPE-29). Guia: docs/implantacao-on-prem.md
+# Uso: cp .env.example .env  (preencher)  →  docker compose -f docker-compose.prod.yml up -d --build
+# Só o Nginx fica exposto (80 → 443). API, frontend e banco ficam na rede interna do Docker.
+name: ${SIPE_INSTANCIA:-sipe}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-sipe}
+      POSTGRES_USER: ${DB_USER:-sipe}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+    volumes:
+      - banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend/sipe
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-sipe}
+      DB_USER: ${DB_USER:-sipe}
+      DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env (openssl rand -base64 48)}
+      JWT_ACCESS_VALIDADE: ${JWT_ACCESS_VALIDADE:-15m}
+      JWT_REFRESH_VALIDADE: ${JWT_REFRESH_VALIDADE:-7d}
+      SIPE_ADMIN_NOME: ${SIPE_ADMIN_NOME:-}
+      SIPE_ADMIN_EMAIL: ${SIPE_ADMIN_EMAIL:-}
+      SIPE_ADMIN_SENHA: ${SIPE_ADMIN_SENHA:-}
+      SIPE_FREQUENCIA_INSPECAO_DIAS: ${SIPE_FREQUENCIA_INSPECAO_DIAS:-}
+      SIPE_DIAS_ANTECEDENCIA_ALERTA: ${SIPE_DIAS_ANTECEDENCIA_ALERTA:-}
+      SIPE_FUSO_HORARIO: ${SIPE_FUSO_HORARIO:-America/Bahia}
+      SIPE_ALERTAS_CRON: ${SIPE_ALERTAS_CRON:-0 0 7 * * *}
+      SMTP_HOST: ${SMTP_HOST:?defina SMTP_HOST no .env}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_AUTH: ${SMTP_AUTH:-true}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SMTP_REMETENTE: ${SMTP_REMETENTE:?defina SMTP_REMETENTE no .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/api/v1/saude"]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8080
+      COOKIE_SECURE: "true"
+      SESSAO_MAX_AGE_SEGUNDOS: ${SESSAO_MAX_AGE_SEGUNDOS:-604800}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/login"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      SIPE_DOMINIO: "${SIPE_DOMINIO:?defina SIPE_DOMINIO no .env, por exemplo sipe.campus.ifba.edu.br}"
+      HTTPS_PORT: ${HTTPS_PORT:-443}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/nginx/sipe.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+volumes:
+  banco:

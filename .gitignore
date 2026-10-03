@@ -7,3 +7,7 @@
 .vscode/
 *.iml
 .DS_Store
+
+# Certificados do HTTPS (implantação): nunca versionar a chave privada
+deploy/certs/*
+!deploy/certs/LEIA-ME.md

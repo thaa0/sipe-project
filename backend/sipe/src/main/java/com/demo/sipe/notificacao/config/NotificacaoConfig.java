@@ -1,17 +1,20 @@
 package com.demo.sipe.notificacao.config;
 
+import java.time.Clock;
 import java.time.ZoneId;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableAsync;
 
+import com.demo.sipe.notificacao.application.port.in.EnviarEmailTesteUseCase;
 import com.demo.sipe.notificacao.application.port.in.NotificarAlertasVencimentoUseCase;
 import com.demo.sipe.notificacao.application.port.in.NotificarInspecaoNaoRegistradaUseCase;
 import com.demo.sipe.notificacao.application.port.in.NotificarOcorrenciaUseCase;
 import com.demo.sipe.notificacao.application.port.out.EnvioEmailPort;
 import com.demo.sipe.notificacao.application.port.out.ExtintoresNotificacaoPort;
 import com.demo.sipe.notificacao.application.port.out.UsuariosNotificacaoPort;
+import com.demo.sipe.notificacao.application.service.EnviarEmailTesteService;
 import com.demo.sipe.notificacao.application.service.NotificarAlertasVencimentoService;
 import com.demo.sipe.notificacao.application.service.NotificarInspecaoNaoRegistradaService;
 import com.demo.sipe.notificacao.application.service.NotificarOcorrenciaService;
@@ -40,5 +43,11 @@ public class NotificacaoConfig {
     NotificarInspecaoNaoRegistradaUseCase notificarInspecaoNaoRegistradaUseCase(UsuariosNotificacaoPort usuarios,
             EnvioEmailPort envio, ZoneId fusoHorario) {
         return new NotificarInspecaoNaoRegistradaService(usuarios, envio, fusoHorario);
+    }
+
+    @Bean
+    EnviarEmailTesteUseCase enviarEmailTesteUseCase(UsuariosNotificacaoPort usuarios, EnvioEmailPort envio,
+            Clock relogio, ZoneId fusoHorario) {
+        return new EnviarEmailTesteService(usuarios, envio, relogio, fusoHorario);
     }
 }
