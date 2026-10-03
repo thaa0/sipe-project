@@ -31,6 +31,11 @@ class ExtintorPersistenceAdapter implements ExtintorRepositoryPort {
     }
 
     @Override
+    public boolean existePorCodigoEmOutro(String codExtintor, UUID idExtintor) {
+        return jpaRepository.existsByCodExtintorAndIdNot(codExtintor, idExtintor);
+    }
+
+    @Override
     public Set<String> codigosExistentes(Collection<String> codigos) {
         return codigos.isEmpty() ? Set.of() : new HashSet<>(jpaRepository.codigosExistentes(codigos));
     }

@@ -11,6 +11,8 @@ interface ExtintorJpaRepository extends JpaRepository<ExtintorJpaEntity, UUID> {
 
     boolean existsByCodExtintor(String codExtintor);
 
+    boolean existsByCodExtintorAndIdNot(String codExtintor, UUID id);
+
     @Query("select e.codExtintor from ExtintorJpaEntity e where e.codExtintor in :codigos")
     List<String> codigosExistentes(Collection<String> codigos);
 }

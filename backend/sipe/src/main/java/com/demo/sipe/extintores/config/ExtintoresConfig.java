@@ -8,12 +8,14 @@ import org.springframework.context.annotation.Configuration;
 
 import com.demo.sipe.extintores.application.port.in.CadastrarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ConsultarExtintorUseCase;
+import com.demo.sipe.extintores.application.port.in.EditarExtintorUseCase;
 import com.demo.sipe.extintores.application.port.in.ImportarExtintoresUseCase;
 import com.demo.sipe.extintores.application.port.out.ExtintorRepositoryPort;
 import com.demo.sipe.extintores.application.port.out.LeitorPlanilhaPort;
 import com.demo.sipe.extintores.application.port.out.ParametrosVencimentoPort;
 import com.demo.sipe.extintores.application.service.CadastrarExtintorService;
 import com.demo.sipe.extintores.application.service.ConsultarExtintorService;
+import com.demo.sipe.extintores.application.service.EditarExtintorService;
 import com.demo.sipe.extintores.application.service.ImportarExtintoresService;
 
 /**
@@ -38,5 +40,11 @@ public class ExtintoresConfig {
     ImportarExtintoresUseCase importarExtintoresUseCase(LeitorPlanilhaPort leitor, ExtintorRepositoryPort extintores,
             ParametrosVencimentoPort parametros, Clock relogio, ZoneId fusoHorario) {
         return new ImportarExtintoresService(leitor, extintores, parametros, relogio, fusoHorario);
+    }
+
+    @Bean
+    EditarExtintorUseCase editarExtintorUseCase(ExtintorRepositoryPort extintores, ParametrosVencimentoPort parametros,
+            Clock relogio, ZoneId fusoHorario) {
+        return new EditarExtintorService(extintores, parametros, relogio, fusoHorario);
     }
 }

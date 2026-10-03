@@ -52,11 +52,26 @@ public final class Extintor {
      * Novo extintor, ativo, com UUID gerado e situação inicial: vencido se algum vencimento já passou.
      */
     public static Extintor novo(DadosExtintor dados, Vencimentos vencimentos, LocalDate hoje, OffsetDateTime agora) {
-        SituacaoExtintor situacao = vencimentos.algumVencidoEm(hoje) ? SituacaoExtintor.VENCIDO
-                : SituacaoExtintor.EM_DIA;
         return new Extintor(UUID.randomUUID(), dados.codExtintor(), dados.tipoAgente(), dados.capacidade(),
                 dados.dataFabricacao(), dados.dataUltimaRecarga(), dados.dataUltimoTesteHidrostatico(),
-                dados.dataUltimaInspecao(), dados.localizacao(), null, null, situacao, true, agora);
+                dados.dataUltimaInspecao(), dados.localizacao(), null, null, situacaoPorVencimentos(vencimentos, hoje),
+                true, agora);
+    }
+
+    /**
+     * Mesmo extintor (o UUID do QR não muda) com os dados editados e a situação recalculada. A situação
+     * "pendente de recarga" (vinda de ocorrência) não é sobrescrita pela edição.
+     */
+    public Extintor editado(DadosExtintor dados, Vencimentos vencimentos, LocalDate hoje) {
+        SituacaoExtintor novaSituacao = situacao == SituacaoExtintor.PENDENTE_RECARGA ? situacao
+                : situacaoPorVencimentos(vencimentos, hoje);
+        return new Extintor(id, dados.codExtintor(), dados.tipoAgente(), dados.capacidade(), dados.dataFabricacao(),
+                dados.dataUltimaRecarga(), dados.dataUltimoTesteHidrostatico(), dados.dataUltimaInspecao(),
+                dados.localizacao(), posicaoX, posicaoY, novaSituacao, ativo, criadoEm);
+    }
+
+    private static SituacaoExtintor situacaoPorVencimentos(Vencimentos vencimentos, LocalDate hoje) {
+        return vencimentos.algumVencidoEm(hoje) ? SituacaoExtintor.VENCIDO : SituacaoExtintor.EM_DIA;
     }
 
     public static Extintor reconstituir(UUID id, String codExtintor, TipoAgente tipoAgente, String capacidade,

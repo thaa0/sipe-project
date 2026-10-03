@@ -12,6 +12,9 @@ public interface ExtintorRepositoryPort {
 
     boolean existePorCodigo(String codExtintor);
 
+    /** Se o código já é usado por outro extintor que não o informado. */
+    boolean existePorCodigoEmOutro(String codExtintor, UUID idExtintor);
+
     /** Dos códigos informados, os que já estão cadastrados. */
     Set<String> codigosExistentes(Collection<String> codigos);
 
